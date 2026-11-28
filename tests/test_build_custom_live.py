@@ -3,6 +3,7 @@ import json
 import sys
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
 from unittest import mock
 
@@ -254,6 +255,30 @@ new.m4s
         _, _, _, error = live._hls_targets(byte_range, "https://streams.test/live.m3u8")
         self.assertEqual(error, "byte-range-playlist-not-supported")
 
+    def test_source_fetch_retries_transient_failure_and_records_attempt_count(self):
+        entry = {"id": "feed", "name": "Feed", "url": "https://feed.test/live.txt",
+                 "format": "txt", "source": "https://repo.test/feed"}
+        with mock.patch.object(live, "fetch_source", side_effect=[OSError("temporary network failure"),
+                (b"CCTV1,https://stream.test/cctv.m3u8\n", "text/plain", 200)]):
+            with mock.patch.object(live.time, "sleep") as sleep:
+                body, content_type, status, attempts = live.fetch_source_with_retries(entry, object(), attempts=3)
+        self.assertEqual((body, content_type, status, attempts),
+                         (b"CCTV1,https://stream.test/cctv.m3u8\n", "text/plain", 200, 2))
+        self.assertEqual(sleep.call_count, 1)
+
+    def test_source_fetch_does_not_retry_nonretryable_http_error(self):
+        entry = {"id": "feed", "name": "Feed", "url": "https://feed.test/live.txt",
+                 "format": "txt", "source": "https://repo.test/feed"}
+        error = urllib.error.HTTPError(entry["url"], 403, "forbidden", {}, None)
+        with mock.patch.object(live, "fetch_source", side_effect=error) as fetch:
+            with mock.patch.object(live.time, "sleep") as sleep:
+                with self.assertRaises(live.SourceFetchError) as raised:
+                    live.fetch_source_with_retries(entry, object(), attempts=3)
+        self.assertEqual(raised.exception.attempts, 1)
+        self.assertIs(raised.exception.cause, error)
+        self.assertEqual(fetch.call_count, 1)
+        sleep.assert_not_called()
+
     def test_build_keeps_good_source_when_another_fails_and_reports_provenance(self):
         catalog = [
             {"id": "one", "name": "CN", "url": "https://source.test/a.m3u", "format": "m3u", "source": "https://repo.test/one", "license": "n/a", "notes": "test"},
@@ -282,7 +307,7 @@ new.m4s
             (root / "probe-report.json").write_text(json.dumps({"probes": [{"id": "one", "status": "ok"}]}), encoding="utf-8")
             config_path = root / "sources.json"
             config_path.write_text(json.dumps(config), encoding="utf-8")
-            with mock.patch.object(live, "fetch_source", side_effect=fetch):
+            with mock.patch.object(live, "fetch_source", side_effect=fetch), mock.patch.object(live.time, "sleep"):
                 result = live.build(config_path, catalog_dir, root / "dist", do_probe=False)
             self.assertTrue((root / "dist/custom-live.m3u").exists())
             self.assertTrue((root / "dist/custom-live.txt").exists())
@@ -290,6 +315,7 @@ new.m4s
         self.assertEqual(result["summary"]["playlist_channels_written"], 1)
         self.assertEqual(report["sources"][0]["fetch_status"], "ok")
         self.assertEqual(report["sources"][1]["fetch_status"], "failed")
+        self.assertEqual(report["sources"][1]["fetch_attempts"], 3)
         self.assertEqual(report["channels"][0]["group"], "央视")
         self.assertEqual(report["channels"][0]["channel_status"], "not-tested")
         self.assertEqual(report["channels"][0]["catalog_feed_reference"], "https://source.test/a.m3u")

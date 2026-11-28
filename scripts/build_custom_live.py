@@ -21,6 +21,7 @@ import sys
 import threading
 import time
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import defaultdict, deque
@@ -338,6 +339,41 @@ def fetch_source(entry: dict, opener, max_body: int = MAX_SOURCE_BYTES) -> tuple
     return check_catalog.fetch_bounded(entry["url"], opener=opener, max_body=max_body)
 
 
+class SourceFetchError(Exception):
+    def __init__(self, attempts: int, cause: Exception):
+        self.attempts = attempts
+        self.cause = cause
+        super().__init__(str(cause))
+
+
+def fetch_source_with_retries(entry: dict, opener, max_body: int = MAX_SOURCE_BYTES,
+                              attempts: int = 3, retry_delay: float = 0.5) -> tuple[bytes, str, int, int]:
+    """Retry transient list-fetch failures without retrying policy/format failures."""
+    if attempts < 1:
+        raise ValueError("attempts must be positive")
+    for attempt in range(1, attempts + 1):
+        try:
+            with _host_gate(entry["url"]):
+                body, content_type, http_status = fetch_source(entry, opener, max_body)
+            if 200 <= http_status < 300:
+                return body, content_type, http_status, attempt
+            retryable = http_status in {408, 425, 429} or 500 <= http_status <= 599
+            error = ValueError(f"HTTP status {http_status}")
+        except Exception as exc:
+            message = str(exc).lower()
+            if isinstance(exc, urllib.error.HTTPError):
+                retryable = exc.code in {408, 425, 429} or 500 <= exc.code <= 599
+            else:
+                transient_dns_failure = isinstance(exc, ValueError) and isinstance(exc.__cause__, OSError)
+                retryable = (isinstance(exc, (urllib.error.URLError, TimeoutError, OSError))
+                             or transient_dns_failure or "incomplete response" in message)
+            error = exc
+        if not retryable or attempt == attempts:
+            raise SourceFetchError(attempt, error) from error
+        time.sleep(retry_delay * attempt)
+    raise AssertionError("unreachable source retry state")
+
+
 def _fetch_source_job(entry: dict, status: str = "unknown",
                       max_source_bytes: int = MAX_SOURCE_BYTES) -> tuple[dict, list[Channel], dict]:
     opener = urllib.request.build_opener(check_catalog.PublicRedirectHandler())
@@ -350,8 +386,10 @@ def _fetch_source_job(entry: dict, status: str = "unknown",
     source_rows: list[Channel] = []
     try:
         # Share a small per-host gate between list fetches and channel probes.
-        with _host_gate(entry["url"]):
-            body, content_type, http_status = fetch_source(entry, opener, max_source_bytes)
+        body, content_type, http_status, attempts = fetch_source_with_retries(
+            entry, opener, max_source_bytes, attempts=3
+        )
+        item_report["fetch_attempts"] = attempts
         if not 200 <= http_status < 300:
             raise ValueError(f"HTTP status {http_status}")
         text = decode_playlist(body)
@@ -394,6 +432,11 @@ def _fetch_source_job(entry: dict, status: str = "unknown",
         item_report["rejected"] = dict(rejected)
     except Exception as exc:
         item_report["fetch_status"] = "failed"
+        if isinstance(exc, SourceFetchError):
+            item_report["fetch_attempts"] = exc.attempts
+            exc = exc.cause
+        else:
+            item_report.setdefault("fetch_attempts", 1)
         item_report["error"] = _safe_exception(exc)
     return item_report, source_rows, {}
 

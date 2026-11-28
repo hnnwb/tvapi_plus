@@ -130,9 +130,16 @@ def prepare(config_path: Path, catalog_dir: Path, output: Path, shard_count: int
     candidates, source_report = live.collect_candidates(config, catalog_dir, workers=workers)
     expected_sources = validated["selected_sources"]
     source_rows = source_report.get("sources", [])
-    if len(source_rows) != expected_sources or any(row.get("fetch_status") != "ok" for row in source_rows):
-        failed = [row.get("id", "?") for row in source_rows if row.get("fetch_status") != "ok"]
-        raise ValueError(f"refusing incomplete source snapshot: {len(source_rows)}/{expected_sources} selected feeds succeeded; failed={failed}")
+    source_successes = sum(row.get("fetch_status") == "ok" for row in source_rows)
+    if len(source_rows) != expected_sources or source_successes != expected_sources:
+        failed = [{"id": row.get("id", "?"),
+                   "attempts": row.get("fetch_attempts", 0),
+                   "error": row.get("error") or "source fetch did not complete"}
+                  for row in source_rows if row.get("fetch_status") != "ok"]
+        raise ValueError(
+            f"refusing incomplete source snapshot: {source_successes}/{expected_sources} selected feeds succeeded; "
+            f"source_rows={len(source_rows)}; failed={failed}"
+        )
     if not candidates:
         raise ValueError("selected source feeds produced no safe channel candidates")
     deduped, dedupe_summary = live.deduplicate(candidates, config["source_ids"])

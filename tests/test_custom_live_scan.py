@@ -57,6 +57,27 @@ class FrozenCustomLiveScanTests(unittest.TestCase):
         path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return path, snapshot
 
+    def test_prepare_reports_actual_incomplete_source_count_and_failure_details(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            config_path = root / "config.json"
+            config_path.write_text(json.dumps({"test": True}), encoding="utf-8")
+            source_rows = [
+                {"id": "feed-a", "fetch_status": "ok"},
+                {"id": "feed-b", "fetch_status": "failed", "fetch_attempts": 3,
+                 "error": "OSError: temporary DNS failure"},
+            ]
+            with mock.patch.object(prepare_custom_live_scan.live, "validate_config",
+                                   return_value={"selected_sources": 2}):
+                with mock.patch.object(prepare_custom_live_scan.live, "collect_candidates",
+                                       return_value=([], {"sources": source_rows})):
+                    with self.assertRaisesRegex(ValueError, "1/2 selected feeds succeeded") as raised:
+                        prepare_custom_live_scan.prepare(config_path, root / "catalog", root / "out",
+                                                         shard_count=2, workers=1)
+        self.assertIn("feed-b", str(raised.exception))
+        self.assertIn("temporary DNS failure", str(raised.exception))
+        self.assertIn("attempts': 3", str(raised.exception))
+
     def test_snapshot_validator_rejects_changed_source_manifest(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
