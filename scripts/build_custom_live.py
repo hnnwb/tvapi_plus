@@ -531,8 +531,11 @@ def collect_candidates(config: dict, catalog_dir: Path, workers: int = 8) -> tup
             except Exception as exc:
                 entry = by_id[source_id]
                 results[source_id] = ({"id": source_id, "name": entry["name"],
+                    "catalog_source_reference": safe_url(entry.get("source", "")),
+                    "catalog_feed_reference": safe_url(entry.get("url", "")),
                     "catalog_status": source_statuses.get(source_id, {}).get("status", "unknown"),
-                    "fetch_status": "failed", "parsed": 0, "accepted": 0, "rejected": {},
+                    "fetch_status": "failed", "fetch_attempts": 0,
+                    "parsed": 0, "accepted": 0, "rejected": {},
                     "error": _safe_exception(exc)}, [], {})
     source_rows: list[Channel] = []
     source_report: list[dict] = []

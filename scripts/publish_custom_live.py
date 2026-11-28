@@ -59,10 +59,32 @@ def publish(input_dir: Path, site_dir: Path) -> dict:
 
     source_rows = report.get("sources")
     expected_sources = report.get("limits", {}).get("selected_source_count")
+    selected_source_ids = report.get("selected_source_ids")
+    source_summary = report.get("source_summary")
     if (not isinstance(source_rows, list) or not isinstance(expected_sources, int)
-            or len(source_rows) != expected_sources or not source_rows
-            or any(not isinstance(row, dict) or row.get("fetch_status") != "ok" for row in source_rows)):
-        raise ValueError("refusing publication because selected source list coverage is incomplete")
+            or isinstance(expected_sources, bool) or len(source_rows) != expected_sources or not source_rows
+            or not isinstance(selected_source_ids, list) or len(selected_source_ids) != expected_sources
+            or len(set(selected_source_ids)) != expected_sources
+            or any(not isinstance(row, dict) or row.get("fetch_status") not in {"ok", "failed"}
+                   or not isinstance(row.get("id"), str) or not row.get("id") for row in source_rows)):
+        raise ValueError("refusing publication because selected source fetch results are not fully accounted for")
+    source_ids = [row["id"] for row in source_rows]
+    if len(set(source_ids)) != expected_sources or source_ids != selected_source_ids:
+        raise ValueError("refusing publication because source rows do not match the selected source manifest")
+    observed_source_summary: dict[str, int] = {}
+    for row in source_rows:
+        observed_source_summary[row["fetch_status"]] = observed_source_summary.get(row["fetch_status"], 0) + 1
+        if row["fetch_status"] == "ok" and (not isinstance(row.get("parsed"), int) or row["parsed"] < 1):
+            raise ValueError("refusing publication because a successful feed has no parsed rows")
+        if row["fetch_status"] == "failed" and (not isinstance(row.get("error"), str) or not row["error"]):
+            raise ValueError("refusing publication because a failed feed has no diagnostic")
+    if not isinstance(source_summary, dict) or source_summary != observed_source_summary:
+        raise ValueError("refusing publication because source summary does not match selected feed results")
+    source_failures = [
+        {"id": row["id"], "name": row.get("name", ""),
+         "attempts": row.get("fetch_attempts", 0), "error": row["error"]}
+        for row in source_rows if row["fetch_status"] == "failed"
+    ]
     if summary.get("shards_complete") != summary.get("shard_count") or not isinstance(summary.get("shard_count"), int):
         raise ValueError("refusing publication because probe shard coverage is incomplete")
 
@@ -109,6 +131,14 @@ def publish(input_dir: Path, site_dir: Path) -> dict:
         "sampled_success_count": summary.get("sample_decoded"),
         "sampled_failure_count": summary.get("failed"),
         "not_tested_count": untested,
+        "selected_source_count": expected_sources,
+        "successful_source_count": observed_source_summary.get("ok", 0),
+        "failed_source_count": observed_source_summary.get("failed", 0),
+        "source_failures": source_failures,
+        "source_coverage_note": (
+            "All candidates collected from successfully fetched and parsed selected feeds were scanned. "
+            "Failed source feeds are listed above and are not counted as scanned candidates."
+        ),
         "playlist_sha256": {
             "custom-live.m3u": hashlib.sha256(m3u_bytes).hexdigest(),
             "custom-live.txt": hashlib.sha256(txt_bytes).hexdigest(),

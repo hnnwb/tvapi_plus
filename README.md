@@ -102,7 +102,7 @@ python3 scripts/build_custom_live.py --output-dir /tmp/tvapi-custom-live
 python3 scripts/build_custom_live.py --probe-channels --max-probes 160 --output-dir /tmp/tvapi-custom-live
 ```
 
-频道来源在 `config/custom-live-sources.json` 中显式列出；输出按央视、卫视、地方、特色、港澳台、国际等分组，生成 M3U、TVBox TXT 与状态 JSON。GitHub Actions 每天 UTC 20:23 重新读取 34 个选定清单并探测全部去重候选（数量随上游清单变化；每轮先冻结输入，且只有全量扫描完成才会部署），只有有界公网响应样本经 GitHub Actions 运行器上的 FFmpeg 解码成功的频道进入稳定发布清单。未测与失败候选仅用于本轮内部完整性核对，不会发布或上传到公开清单。`sample-decoded` 仅说明该次有限字节样本成功解码，不等于持续直播、客户端兼容、版权或转载授权。成功清单地址：[`custom-live.m3u`](https://hnnwb.github.io/tvapi_plus/custom-live.m3u)、[`custom-live.txt`](https://hnnwb.github.io/tvapi_plus/custom-live.txt)；检查时间与数量见 [`custom-live-status.json`](https://hnnwb.github.io/tvapi_plus/custom-live-status.json)。部署前要求本轮扫描覆盖全部候选，否则拒绝发布。该任务只由 Actions 上传并部署结果，不提交生成文件或改写目录数据；其他 Pages 部署会保留上次的直播文件。源列表和频道 URL 属外部不可信输入，发布结果仍需按外部资源使用。
+频道来源在 `config/custom-live-sources.json` 中显式列出；输出按央视、卫视、地方、特色、港澳台、国际等分组，生成 M3U、TVBox TXT 与状态 JSON。GitHub Actions 每天 UTC 20:23 重新读取 34 个选定清单并探测本轮成功采集到的全部去重候选（数量随上游清单变化；每轮先冻结输入，且只有这些候选全部扫描完成才会部署）。临时取不到的清单会在状态 JSON 中列出，不会伪装成已扫描；这些清单里的频道自然不会进入本轮候选集。只有有界公网响应样本经 GitHub Actions 运行器上的 FFmpeg 解码成功的频道进入稳定发布清单。未测与失败频道候选仅用于本轮内部完整性核对，不会发布到清单。`sample-decoded` 仅说明该次有限字节样本成功解码，不等于持续直播、客户端兼容、版权或转载授权。成功清单地址：[`custom-live.m3u`](https://hnnwb.github.io/tvapi_plus/custom-live.m3u)、[`custom-live.txt`](https://hnnwb.github.io/tvapi_plus/custom-live.txt)；检查时间与数量见 [`custom-live-status.json`](https://hnnwb.github.io/tvapi_plus/custom-live-status.json)。部署前要求本轮扫描覆盖全部候选，否则拒绝发布。该任务只由 Actions 上传并部署结果，不提交生成文件或改写目录数据；其他 Pages 部署会保留上次的直播文件。源列表和频道 URL 属外部不可信输入，发布结果仍需按外部资源使用。
 
 ## GitHub Actions
 

@@ -38,11 +38,17 @@ class FrozenCustomLiveScanTests(unittest.TestCase):
         snapshot = {
             "schema_version": 1, "generated_at": "2026-11-28T00:00:00+00:00",
             "shard_count": 2, "candidate_count": 2, "shard_candidate_counts": [1, 1],
-            "source_summary": {"ok": 1}, "selected_source_count": 1,
-            "selected_source_ids": ["feed-a"],
-            "sources": [{"id": "feed-a", "name": "Feed A", "fetch_status": "ok",
-                         "catalog_source_reference": "https://repo.test/a",
-                         "catalog_feed_reference": "https://feed.test/a.m3u", "parsed": 2}],
+            "source_summary": {"ok": 1, "failed": 1}, "selected_source_count": 2,
+            "selected_source_ids": ["feed-a", "feed-b"],
+            "sources": [
+                {"id": "feed-a", "name": "Feed A", "fetch_status": "ok",
+                 "catalog_source_reference": "https://repo.test/a",
+                 "catalog_feed_reference": "https://feed.test/a.m3u", "parsed": 2},
+                {"id": "feed-b", "name": "Feed B", "fetch_status": "failed",
+                 "catalog_source_reference": "https://repo.test/b",
+                 "catalog_feed_reference": "https://feed.test/b.m3u", "parsed": 0,
+                 "fetch_attempts": 1, "error": "HTTPError: HTTP Error 403: Forbidden"},
+            ],
             "selection_policy": {
                 "channel_groups": live.GROUP_ORDER,
                 "channel_probe_budget_seconds": 15,
@@ -57,26 +63,67 @@ class FrozenCustomLiveScanTests(unittest.TestCase):
         path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return path, snapshot
 
-    def test_prepare_reports_actual_incomplete_source_count_and_failure_details(self):
+    def test_prepare_rejects_missing_source_report_rows(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             config_path = root / "config.json"
             config_path.write_text(json.dumps({"test": True}), encoding="utf-8")
-            source_rows = [
-                {"id": "feed-a", "fetch_status": "ok"},
-                {"id": "feed-b", "fetch_status": "failed", "fetch_attempts": 3,
-                 "error": "OSError: temporary DNS failure"},
-            ]
+            source_rows = [{"id": "feed-a", "fetch_status": "ok"}]
             with mock.patch.object(prepare_custom_live_scan.live, "validate_config",
                                    return_value={"selected_sources": 2}):
                 with mock.patch.object(prepare_custom_live_scan.live, "collect_candidates",
                                        return_value=([], {"sources": source_rows})):
-                    with self.assertRaisesRegex(ValueError, "1/2 selected feeds succeeded") as raised:
+                    with self.assertRaisesRegex(ValueError, "returned 1 reports for 2 selected feeds"):
                         prepare_custom_live_scan.prepare(config_path, root / "catalog", root / "out",
                                                          shard_count=2, workers=1)
-        self.assertIn("feed-b", str(raised.exception))
-        self.assertIn("temporary DNS failure", str(raised.exception))
-        self.assertIn("attempts': 3", str(raised.exception))
+
+    def test_snapshot_validator_accepts_reported_source_failure_but_keeps_full_candidate_coverage(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _, snapshot = self._snapshot(root)
+            validation = prepare_custom_live_scan.validate_snapshot(snapshot)
+            self.assertEqual(validation["candidate_count"], 2)
+            self.assertEqual(validation["selected_source_count"], 2)
+            self.assertEqual(snapshot["source_summary"], {"ok": 1, "failed": 1})
+            self.assertTrue(all(row["source_id"] == "feed-a" for row in snapshot["channels"]))
+
+    def test_prepare_freezes_successful_feeds_when_another_feed_is_unavailable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            config_path = root / "config.json"
+            config = {
+                "source_ids": ["feed-a", "feed-b"], "excluded_source_ids": {},
+                "policy": {"channel_groups": live.GROUP_ORDER,
+                           "channel_probe_budget_seconds": 15,
+                           "max_channel_probe_run_seconds": 12600},
+            }
+            config_path.write_text(json.dumps(config), encoding="utf-8")
+            source_rows = [
+                {"id": "feed-a", "name": "Feed A", "fetch_status": "ok",
+                 "catalog_source_reference": "https://repo.test/a",
+                 "catalog_feed_reference": "https://feed.test/a.m3u", "parsed": 2},
+                {"id": "feed-b", "name": "Feed B", "fetch_status": "failed",
+                 "catalog_source_reference": "https://repo.test/b",
+                 "catalog_feed_reference": "https://feed.test/b.m3u", "parsed": 0,
+                 "fetch_attempts": 3, "error": "HTTPError: HTTP Error 403: Forbidden"},
+            ]
+            candidate = live.Channel(
+                name="CCTV1", url="https://one.test/live.m3u8", source_id="feed-a",
+                source_name="Feed A", source_url="https://repo.test/a", catalog_status="ok",
+                group="央视", source_feed_url="https://feed.test/a.m3u",
+            )
+            with mock.patch.object(prepare_custom_live_scan.live, "validate_config",
+                                   return_value={"selected_sources": 2}):
+                with mock.patch.object(prepare_custom_live_scan.live, "collect_candidates",
+                                       return_value=([candidate], {"sources": source_rows,
+                                                                   "summary": {"ok": 1, "failed": 1}})):
+                    result = prepare_custom_live_scan.prepare(config_path, root / "catalog", root / "out",
+                                                              shard_count=1, workers=1)
+            snapshot = json.loads((root / "out/scan-input.json").read_text(encoding="utf-8"))
+            self.assertEqual(result["candidate_count"], 1)
+            self.assertEqual(snapshot["source_summary"], {"ok": 1, "failed": 1})
+            self.assertEqual(snapshot["sources"][1]["fetch_status"], "failed")
+            self.assertEqual(prepare_custom_live_scan.validate_snapshot(snapshot)["candidate_count"], 1)
 
     def test_snapshot_validator_rejects_changed_source_manifest(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -122,7 +169,8 @@ class FrozenCustomLiveScanTests(unittest.TestCase):
 
             merged_dir = root / "merged"
             merged = merge_custom_live_shards.merge(snapshot_path, shard_dir, merged_dir, expected_shards=2)
-            self.assertEqual(merged["limits"]["selected_source_count"], 1)
+            self.assertEqual(merged["limits"]["selected_source_count"], 2)
+            self.assertEqual(merged["source_summary"], {"ok": 1, "failed": 1})
             self.assertEqual(merged["summary"]["not_tested"], 0)
             self.assertEqual(merged["summary"]["sample_decoded"], 1)
             site_dir = root / "site"

@@ -52,27 +52,38 @@ def validate_snapshot(snapshot: dict) -> dict:
     selected_ids = snapshot.get("selected_source_ids")
     if selected_ids != source_ids:
         raise ValueError("snapshot selected source IDs do not match the frozen source manifest")
-    if any(not isinstance(row, dict) or row.get("fetch_status") != "ok"
-           or not isinstance(row.get("name"), str) or not row.get("name")
-           or not isinstance(row.get("catalog_source_reference"), str)
-           or not isinstance(row.get("catalog_feed_reference"), str)
-           or row.get("parsed", 0) < 1 for row in sources):
-        raise ValueError("snapshot contains a failed or incomplete selected feed report")
+    observed_source_summary: dict[str, int] = defaultdict(int)
+    for row in sources:
+        if not isinstance(row, dict):
+            raise ValueError("snapshot contains a malformed selected feed report")
+        status = row.get("fetch_status")
+        if status not in {"ok", "failed"}:
+            raise ValueError("snapshot selected feed report is not terminal")
+        if not isinstance(row.get("name"), str) or not row.get("name"):
+            raise ValueError("snapshot selected feed report is missing its name")
+        if not isinstance(row.get("catalog_source_reference"), str) or not isinstance(row.get("catalog_feed_reference"), str):
+            raise ValueError("snapshot selected feed report is missing provenance")
+        if status == "ok":
+            if not isinstance(row.get("parsed"), int) or row["parsed"] < 1:
+                raise ValueError("successful source report has no parsed channel rows")
+        elif not isinstance(row.get("error"), str) or not row["error"]:
+            raise ValueError("failed source report has no diagnostic")
+        observed_source_summary[status] += 1
     source_summary = snapshot.get("source_summary")
-    if not isinstance(source_summary, dict) or source_summary != {"ok": source_count}:
-        raise ValueError("snapshot source summary does not confirm every selected feed succeeded")
+    if not isinstance(source_summary, dict) or source_summary != dict(observed_source_summary):
+        raise ValueError("snapshot source summary does not match selected feed results")
     actual_loads = [0] * shard_count
     host_shards: dict[str, int] = {}
     seen: set[str] = set()
-    selected_source_set = set(source_ids)
+    successful_source_set = {row["id"] for row in sources if row["fetch_status"] == "ok"}
     required_fields = {"name", "url", "source_id", "source_name", "source_url", "source_feed_url", "catalog_status", "group", "alternatives"}
     for row in channels:
         if not isinstance(row, dict) or not required_fields.issubset(row):
             raise ValueError("snapshot contains a malformed candidate")
         if not all(isinstance(row.get(field), str) and row[field] for field in ("name", "url", "source_id", "source_name", "source_url", "source_feed_url", "group")):
             raise ValueError("snapshot candidate has missing provenance or display metadata")
-        if row["source_id"] not in selected_source_set:
-            raise ValueError("snapshot candidate references an unselected source")
+        if row["source_id"] not in successful_source_set:
+            raise ValueError("snapshot candidate references a source whose feed was not collected successfully")
         if not isinstance(row.get("alternatives"), list) or not all(isinstance(item, dict) for item in row["alternatives"]):
             raise ValueError("snapshot candidate alternatives are malformed")
         fp = row.get("fingerprint")
@@ -130,18 +141,20 @@ def prepare(config_path: Path, catalog_dir: Path, output: Path, shard_count: int
     candidates, source_report = live.collect_candidates(config, catalog_dir, workers=workers)
     expected_sources = validated["selected_sources"]
     source_rows = source_report.get("sources", [])
+    if len(source_rows) != expected_sources:
+        raise ValueError(
+            f"source collection returned {len(source_rows)} reports for {expected_sources} selected feeds; "
+            "refusing a snapshot with unaccounted-for sources"
+        )
     source_successes = sum(row.get("fetch_status") == "ok" for row in source_rows)
-    if len(source_rows) != expected_sources or source_successes != expected_sources:
+    if source_successes == 0:
         failed = [{"id": row.get("id", "?"),
                    "attempts": row.get("fetch_attempts", 0),
                    "error": row.get("error") or "source fetch did not complete"}
                   for row in source_rows if row.get("fetch_status") != "ok"]
-        raise ValueError(
-            f"refusing incomplete source snapshot: {source_successes}/{expected_sources} selected feeds succeeded; "
-            f"source_rows={len(source_rows)}; failed={failed}"
-        )
+        raise ValueError(f"no selected source feeds could be collected; failed={failed}")
     if not candidates:
-        raise ValueError("selected source feeds produced no safe channel candidates")
+        raise ValueError("successfully collected source feeds produced no safe channel candidates")
     deduped, dedupe_summary = live.deduplicate(candidates, config["source_ids"])
     if not deduped:
         raise ValueError("candidate deduplication produced an empty scan")

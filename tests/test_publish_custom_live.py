@@ -28,9 +28,14 @@ class PublishCustomLiveTests(unittest.TestCase):
             "schema_version": 1,
             "scan_id": "test-scan",
             "generated_at": "now",
-            "limits": {"selected_source_count": 2},
-            "selection_policy": {"selected_sources": 2},
-            "sources": [{"id": "one", "fetch_status": "ok"}, {"id": "two", "fetch_status": "ok"}],
+            "limits": {"selected_source_count": 3},
+            "selection_policy": {"selected_sources": 3},
+            "source_summary": {"ok": 2, "failed": 1},
+            "selected_source_ids": ["one", "two", "three"],
+            "sources": [{"id": "one", "fetch_status": "ok", "parsed": 4},
+                        {"id": "two", "fetch_status": "ok", "parsed": 3},
+                        {"id": "three", "fetch_status": "failed", "name": "Unavailable feed",
+                         "fetch_attempts": 3, "error": "HTTPError: HTTP Error 403: Forbidden"}],
             "summary": {"unique_channels": 3, "selected_for_probe": 3, "not_tested": 0,
                         "sample_decoded": 2, "sample_decoded_playlist_channels": 2,
                         "failed": 1, "probe_method": "bounded decode",
@@ -51,6 +56,20 @@ class PublishCustomLiveTests(unittest.TestCase):
             self.assertEqual(status["playlist_sha256"]["custom-live.txt"], __import__("hashlib").sha256((site / "custom-live.txt").read_bytes()).hexdigest())
             self.assertEqual(publish_custom_live.m3u_urls(site / "custom-live.m3u"), urls)
             self.assertEqual(publish_custom_live.txt_urls(site / "custom-live.txt"), urls)
+            self.assertEqual(status["selected_source_count"], 3)
+            self.assertEqual(status["successful_source_count"], 2)
+            self.assertEqual(status["failed_source_count"], 1)
+            self.assertEqual(status["source_failures"][0]["id"], "three")
+            self.assertIn("not counted as scanned", status["source_coverage_note"])
+
+    def test_refuses_inconsistent_source_status_summary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, _, report = self._fixtures(root)
+            report["source_summary"] = {"ok": 3}
+            (source / "reports/custom-live-status.json").write_text(json.dumps(report), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "source summary"):
+                publish_custom_live.publish(source, root / "site")
 
     def test_refuses_incomplete_scan(self):
         with tempfile.TemporaryDirectory() as tmp:

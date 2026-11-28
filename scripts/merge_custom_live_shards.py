@@ -110,6 +110,7 @@ def merge(snapshot_path: Path, shard_root: Path, output_dir: Path, expected_shar
                     "shard_count": expected_shards, "shards_complete": expected_shards,
                     "probe_method": "all frozen unique candidates assigned to hostname-exclusive shards; bounded public HTTP media sample decoded locally with FFmpeg; not client playback"},
         "source_summary": snapshot["source_summary"],
+        "selected_source_ids": snapshot["selected_source_ids"],
         "sources": snapshot["sources"],
         "channels": [live.row_document(row) for row in all_rows],
     }
