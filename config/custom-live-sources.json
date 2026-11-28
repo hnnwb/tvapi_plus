@@ -4,13 +4,21 @@
   "updated_at": "2026-11-28",
   "policy": {
     "description": "Collect public-channel candidates from readable lists already in catalog/live.json. Exclude social-room/replay/PPV-only feeds, expiring credentials, obvious VOD/promotional records, and private destinations. A readable list or a bounded media sample decoded by local FFmpeg is not proof of sustained live playback, client compatibility, or redistribution rights.",
-    "channel_groups": ["央视", "卫视", "地方频道", "特色频道", "港澳台", "国际频道", "其他频道"],
+    "channel_groups": [
+      "央视",
+      "卫视",
+      "地方频道",
+      "特色频道",
+      "港澳台",
+      "国际频道",
+      "其他频道"
+    ],
     "max_source_bytes": 4194304,
     "max_channel_probe_bytes": 262144,
-    "channel_probe_timeout_seconds": 4,
-    "channel_probe_budget_seconds": 12,
-    "max_channel_probe_run_seconds": 1200,
-    "max_channel_probes_per_run": 160
+    "channel_probe_timeout_seconds": 12,
+    "channel_probe_budget_seconds": 30,
+    "max_channel_probe_run_seconds": 18000,
+    "max_channel_probes_per_run": 50000
   },
   "source_ids": [
     "free-tv-global-playlist",

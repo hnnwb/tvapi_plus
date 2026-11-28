@@ -11,6 +11,7 @@ import concurrent.futures
 import contextlib
 import datetime as dt
 import html
+import hashlib
 import ipaddress
 import json
 import re
@@ -35,13 +36,13 @@ DEFAULT_CATALOG = ROOT / "catalog"
 DEFAULT_OUTPUT = ROOT / "dist"
 MAX_SOURCE_BYTES = 4 * 1024 * 1024
 MAX_CHANNEL_BYTES = 256 * 1024
-TIMEOUT_SECONDS = 4
+TIMEOUT_SECONDS = 12
 DECODE_TIMEOUT_SECONDS = 5
-MAX_CONCURRENT_PER_HOST = 2
-MAX_CHANNEL_PROBES_PER_HOST = 12
-MAX_PROBES_PER_RUN = 500
-PROBE_BUDGET_SECONDS = 12
-PROBE_RUN_BUDGET_SECONDS = 20 * 60
+MAX_CONCURRENT_PER_HOST = 4
+MAX_CHANNEL_PROBES_PER_HOST = 50_000
+MAX_PROBES_PER_RUN = 50_000
+PROBE_BUDGET_SECONDS = 30
+PROBE_RUN_BUDGET_SECONDS = 5 * 60 * 60
 MAX_PROBE_BYTES = 256 * 1024
 MAX_FFMPEG_OUTPUT_BYTES = 64 * 1024
 _probe_lock = threading.Lock()
@@ -343,6 +344,7 @@ def _fetch_source_job(entry: dict, status: str = "unknown",
     source_id = entry["id"]
     item_report = {"id": source_id, "name": entry["name"],
                    "catalog_source_reference": safe_url(entry.get("source", "")),
+                   "catalog_feed_reference": safe_url(entry.get("url", "")),
                    "catalog_status": status, "fetch_status": "not-tested",
                    "parsed": 0, "accepted": 0, "rejected": {}, "error": None}
     source_rows: list[Channel] = []
@@ -925,7 +927,7 @@ def probe_channels(channels: list[Channel], max_probes: int = 160, workers: int 
     if not 1 <= workers <= MAX_CONCURRENT_PER_HOST * 8:
         raise ValueError("workers exceed configured safety limit")
     if not 1 <= budget_seconds <= PROBE_RUN_BUDGET_SECONDS:
-        raise ValueError(f"budget_seconds must be 1..{PROBE_RUN_BUDGET_SECONDS}")
+        raise ValueError(f"budget_seconds must be 1..{int(PROBE_RUN_BUDGET_SECONDS)}")
     if not 1 <= per_channel_budget_seconds <= PROBE_BUDGET_SECONDS:
         raise ValueError(f"per_channel_budget_seconds must be 1..{PROBE_BUDGET_SECONDS}")
     if not 1 <= probe_timeout <= TIMEOUT_SECONDS:
@@ -933,73 +935,118 @@ def probe_channels(channels: list[Channel], max_probes: int = 160, workers: int 
     if not 1 <= max_probe_bytes <= MAX_PROBE_BYTES:
         raise ValueError(f"max_probe_bytes must be 1..{MAX_PROBE_BYTES}")
     run_deadline = time.monotonic() + budget_seconds
-    # Deduplicate endpoints first, so duplicate aliases cannot consume the daily probe quota.
     unique: dict[str, Channel] = {}
     for row in channels:
         unique.setdefault(_normalized_channel_url(row.url), row)
-    queues = {group: deque() for group in GROUP_ORDER}
-    for row in unique.values():
-        queues.setdefault(row.group, deque()).append(row)
-
-    # Select a rotating, stable daily sample. This spreads a 160-channel budget over large catalogs
-    # rather than checking the same first 160 rows every day.
+    # Preserve deterministic group rotation, then distribute work to per-host queues. A worker
+    # only claims a host when its bounded semaphore can be acquired, preventing the executor from
+    # filling all worker slots with one slow CDN and starving every other hostname.
     day_index = dt.datetime.now(dt.timezone.utc).date().toordinal()
-    for group, queue in queues.items():
-        items = list(queue)
-        if items:
-            offset = (day_index * max(1, max_probes // max(1, len(queues)))) % len(items)
-            queues[group] = deque(items[offset:] + items[:offset])
-
+    queues: dict[str, deque[Channel]] = defaultdict(deque)
+    ordered_groups = [group for group in GROUP_ORDER if any(row.group == group for row in unique.values())]
+    for group in unique.values():
+        if group.group not in ordered_groups:
+            ordered_groups.append(group.group)
+    for group_name in ordered_groups:
+        group_rows = [row for row in unique.values() if row.group == group_name]
+        if group_rows:
+            offset = (day_index * max(1, max_probes // max(1, len(ordered_groups)))) % len(group_rows)
+            group_rows = group_rows[offset:] + group_rows[:offset]
+            for row in group_rows:
+                host = (urllib.parse.urlsplit(row.url).hostname or "").lower().rstrip(".")
+                queues[host].append(row)
+    host_names = sorted(queues)
     selected: list[Channel] = []
-    host_counts: dict[str, int] = defaultdict(int)
     group_counts: dict[str, int] = defaultdict(int)
-    while len(selected) < max_probes:
+    host_counts: dict[str, int] = defaultdict(int)
+    while len(selected) < max_probes and host_names:
         progressed = False
-        for group in list(queues):
-            queue = queues[group]
-            while queue:
-                row = queue.popleft()
-                host = (urllib.parse.urlsplit(row.url).hostname or "").lower()
-                if host_counts[host] >= MAX_CHANNEL_PROBES_PER_HOST:
-                    continue
-                selected.append(row)
-                host_counts[host] += 1
-                group_counts[row.group] += 1
-                progressed = True
-                break
+        for host in list(host_names):
+            queue = queues[host]
+            if not queue:
+                host_names.remove(host)
+                continue
+            row = queue.popleft()
+            if host_counts[host] >= MAX_CHANNEL_PROBES_PER_HOST:
+                host_names.remove(host)
+                continue
+            selected.append(row)
+            host_counts[host] += 1
+            group_counts[row.group] += 1
+            progressed = True
             if len(selected) >= max_probes:
                 break
         if not progressed:
             break
     selected_urls = {_normalized_channel_url(row.url) for row in selected}
-    pending = [row for row in channels if _normalized_channel_url(row.url) not in selected_urls]
+    pending_count = len(set(unique) - selected_urls)
+    work_queues: dict[str, deque[Channel]] = defaultdict(deque)
+    for row in selected:
+        host = (urllib.parse.urlsplit(row.url).hostname or "").lower().rstrip(".")
+        work_queues[host].append(row)
     results: dict[str, tuple[str, str]] = {}
+    completed_count = 0
+    host_ring = deque(host for host in sorted(work_queues) if work_queues[host])
+    hosts_in_ring = set(host_ring)
+    inflight_by_host: dict[str, int] = defaultdict(int)
+    futures: dict[concurrent.futures.Future, tuple[str, Channel]] = {}
     pool = concurrent.futures.ThreadPoolExecutor(max_workers=workers)
 
-    def run_probe(url: str) -> tuple[str, str]:
-        # Start the per-channel deadline when a worker actually begins, not while queued.
+    def run_probe(row: Channel) -> tuple[str, str]:
         deadline = min(run_deadline, time.monotonic() + per_channel_budget_seconds)
-        return probe_channel(url, timeout=probe_timeout, max_bytes=max_probe_bytes, deadline=deadline)
+        return probe_channel(row.url, timeout=probe_timeout, max_bytes=max_probe_bytes, deadline=deadline)
 
-    futures = {pool.submit(run_probe, row.url): row for row in selected}
+    def schedule_available() -> None:
+        while len(futures) < workers and host_ring and time.monotonic() < run_deadline:
+            scheduled = False
+            for _ in range(len(host_ring)):
+                host = host_ring.popleft()
+                hosts_in_ring.discard(host)
+                if not work_queues[host]:
+                    continue
+                if inflight_by_host[host] >= MAX_CONCURRENT_PER_HOST:
+                    host_ring.append(host)
+                    hosts_in_ring.add(host)
+                    continue
+                row = work_queues[host].popleft()
+                inflight_by_host[host] += 1
+                future = pool.submit(run_probe, row)
+                futures[future] = (host, row)
+                if work_queues[host]:
+                    host_ring.append(host)
+                    hosts_in_ring.add(host)
+                scheduled = True
+                break
+            if not scheduled:
+                return
+
     try:
-        remaining = max(0.0, run_deadline - time.monotonic())
-        for future in concurrent.futures.as_completed(futures, timeout=remaining):
-            row = futures[future]
-            key = _normalized_channel_url(row.url)
-            try:
-                results[key] = future.result()
-            except Exception as exc:
-                results[key] = ("failed", _safe_exception(exc))
-    except concurrent.futures.TimeoutError:
-        pass
+        schedule_available()
+        while futures and time.monotonic() < run_deadline:
+            remaining = max(0.0, run_deadline - time.monotonic())
+            done, _ = concurrent.futures.wait(
+                futures, timeout=remaining, return_when=concurrent.futures.FIRST_COMPLETED
+            )
+            if not done:
+                break
+            for future in done:
+                host, row = futures.pop(future)
+                try:
+                    results[_normalized_channel_url(row.url)] = future.result()
+                except Exception as exc:
+                    results[_normalized_channel_url(row.url)] = ("failed", _safe_exception(exc))
+                completed_count += 1
+                inflight_by_host[host] -= 1
+                if work_queues[host] and inflight_by_host[host] < MAX_CONCURRENT_PER_HOST and host not in hosts_in_ring:
+                    host_ring.append(host)
+                    hosts_in_ring.add(host)
+            schedule_available()
     finally:
         for future in futures:
-            if not future.done():
-                future.cancel()
+            future.cancel()
         pool.shutdown(wait=False, cancel_futures=True)
 
-    passed = failed = timed_out = 0
+    timed_out = 0
     for row in selected:
         result = results.get(_normalized_channel_url(row.url))
         if result is None:
@@ -1007,18 +1054,17 @@ def probe_channels(channels: list[Channel], max_probes: int = 160, workers: int 
             timed_out += 1
         else:
             row.status, row.status_detail = result
-            passed += row.status == "sample-decoded"
-            failed += row.status == "failed"
-    selected_url_keys = {_normalized_channel_url(row.url) for row in selected}
     for row in channels:
-        key = _normalized_channel_url(row.url)
-        if key in results:
-            row.status, row.status_detail = results[key]
-        elif key not in selected_url_keys:
-            row.status = "not-tested"
-            row.status_detail = "daily probe selection limit or per-host cap reached"
-    return {"selected_for_probe": len(selected), "sample_decoded": passed, "failed": failed,
-            "not_tested": len(pending) + timed_out, "timed_out": timed_out,
+        result = results.get(_normalized_channel_url(row.url))
+        if result is not None:
+            row.status, row.status_detail = result
+        else:
+            row.status, row.status_detail = "not-tested", "daily probe selection limit, per-host cap, or run budget reached"
+    passed = sum(1 for row in selected if row.status == "sample-decoded")
+    failed = sum(1 for row in selected if row.status == "failed")
+    return {"selected_for_probe": len(selected), "completed_probes": completed_count,
+            "sample_decoded": passed, "failed": failed,
+            "not_tested": pending_count + timed_out, "timed_out": timed_out,
             "probes_by_group": dict(group_counts), "daily_rotation_ordinal": day_index,
             "probe_budget_seconds": budget_seconds,
             "per_channel_probe_budget_seconds": per_channel_budget_seconds,
@@ -1045,12 +1091,15 @@ def txt_text(channels: list[Channel]) -> str:
         if not items:
             continue
         lines.append(f"{group},#genre#")
-        lines.extend(f"{row.name},{row.url}" for row in items)
+        for row in items:
+            name = row.name.replace("\r", " ").replace("\n", " ").replace(",", " ")
+            lines.append(f"{name},{row.url}")
     return "\n".join(lines) + "\n"
 
 
 def row_document(row: Channel) -> dict:
     return {"name": row.name, "group": row.group, "url": safe_url(row.url),
+            "url_fingerprint": hashlib.sha256(_normalized_channel_url(row.url).encode("utf-8")).hexdigest(),
             "tvg_id": row.tvg_id, "catalog_source_id": row.source_id,
             "catalog_source_name": row.source_name,
             "catalog_feed_reference": safe_url(row.source_feed_url),
@@ -1077,8 +1126,8 @@ def build(config_path: Path = DEFAULT_CONFIG, catalog_dir: Path = DEFAULT_CATALO
     ) if do_probe else {
         "selected_for_probe": 0, "sample_decoded": 0, "failed": 0, "not_tested": len(channels),
         "probes_by_group": {}, "probe_method": "not requested; channel-level reachability/playback not tested"}
-    # Probes are diagnostics only; one transient failure never removes a channel automatically.
-    # All source-list candidates remain in generated files, and per-channel status stays in the report.
+    # Candidate files remain available for audit; shard workers report only their partition status.
+    # A complete successful-only publication is created by merge_custom_live_shards.py.
     playlist_rows = channels
     output_dir.mkdir(parents=True, exist_ok=True)
     generated_at = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
@@ -1120,7 +1169,7 @@ def main() -> int:
     parser.add_argument("--catalog", type=Path, default=DEFAULT_CATALOG)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--probe-channels", action="store_true", help="sample bounded HTTP media and locally decode with ffmpeg; not client playback")
-    parser.add_argument("--max-probes", type=int, default=160, help="maximum unique channel endpoints to sample-decode (default: 160; config may impose a lower cap)")
+    parser.add_argument("--max-probes", type=int, default=160, help="maximum unique channel endpoints per shard to sample-decode")
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--validate-only", action="store_true", help="validate source selection without network requests or output")
     args = parser.parse_args()

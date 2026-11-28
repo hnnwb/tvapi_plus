@@ -1,21 +1,24 @@
-name: Custom live playlist
+name: Publish verified custom live playlist
 
 on:
   schedule:
-    - cron: "23 6 * * *"
+    - cron: "23 20 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: custom-live-playlist
-  cancel-in-progress: false
-
 jobs:
-  build:
+  scan:
+    concurrency:
+      group: custom-live-full-scan
+      cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 360
+    outputs:
+      scan_id: ${{ steps.scan-meta.outputs.scan_id }}
+      candidate_count: ${{ steps.scan-meta.outputs.candidate_count }}
+      published_count: ${{ steps.scan-meta.outputs.published_count }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,31 +26,150 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate catalog and source selection
+      - name: Validate catalog and tests
         run: |
           python scripts/check_catalog.py
           python scripts/build_custom_live.py --validate-only
+          python -m unittest discover -s tests
       - name: Install FFmpeg
         run: |
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends ffmpeg
-      - name: Build grouped playlists and probe a bounded sample
-        run: >-
-          python scripts/build_custom_live.py
-          --probe-channels
-          --max-probes 160
-          --workers 8
-          --output-dir dist/custom-live
-      - name: Upload generated playlists and redacted status report
-        if: ${{ !cancelled() && hashFiles('dist/custom-live/reports/custom-live-status.json') != '' }}
-        uses: actions/upload-artifact@v4
+      - name: Freeze all selected sources and unique candidates
+        run: python scripts/prepare_custom_live_scan.py --shards 1 --workers 32 --output-dir dist/custom-live-scan
+      - name: Probe every frozen candidate with bounded FFmpeg sample decoding
+        run: |
+          python scripts/probe_custom_live_shard.py \
+            --snapshot dist/custom-live-scan/scan-input.json \
+            --output-dir dist/custom-live-shards \
+            --shard-index 0 \
+            --workers 32
+      - name: Require complete scan coverage and merge only sample-decoded endpoints
+        run: |
+          python scripts/merge_custom_live_shards.py \
+            --snapshot dist/custom-live-scan/scan-input.json \
+            --shard-root dist/custom-live-shards \
+            --shard-count 1 \
+            --output-dir dist/custom-live
+      - name: Create successful-only public playlists
+        run: python scripts/publish_custom_live.py --input-dir dist/custom-live --site-dir dist/custom-live-public
+      - name: Export scan identity for exact post-deploy verification
+        id: scan-meta
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          status = json.loads(Path("dist/custom-live-public/custom-live-status.json").read_text(encoding="utf-8"))
+          print(f"scan_id={status['scan_id']}")
+          print(f"candidate_count={status['candidate_channel_count']}")
+          print(f"published_count={status['published_channel_count']}")
+          PY
+      - uses: actions/upload-artifact@v4
         with:
-          name: custom-live-${{ github.run_number }}-${{ github.run_attempt }}
+          name: custom-live-public-${{ github.run_number }}
           path: |
-            dist/custom-live/custom-live.m3u
-            dist/custom-live/custom-live.txt
-            dist/custom-live/custom-live-sample-decoded.m3u
-            dist/custom-live/custom-live-sample-decoded.txt
-            dist/custom-live/reports/custom-live-status.json
-          if-no-files-found: warn
-          retention-days: 14
+            dist/custom-live-public/custom-live.m3u
+            dist/custom-live-public/custom-live.txt
+            dist/custom-live-public/custom-live-status.json
+          retention-days: 1
+          if-no-files-found: error
+
+  deploy:
+    needs: scan
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      # Check out the latest default branch only after the Pages lock is acquired, so a scan
+      # that ran for hours cannot roll the catalog site back to its older triggering commit.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: custom-live-public-${{ github.run_number }}
+          path: dist/custom-live-public
+      - name: Assemble latest complete Pages site and add this scan's verified playlists
+        run: |
+          mkdir -p _site/reports
+          cp index.html styles.css app.js _site/
+          cp -R catalog _site/catalog
+          if [ -f probe-report.json ]; then cp probe-report.json _site/; fi
+          cp reports/upstream-changes.json _site/reports/
+          cp reports/verification-report.json _site/reports/
+          cp reports/interface-screening.json _site/reports/
+          cp reports/single-source-audit.json _site/reports/
+          python scripts/build_subscriptions.py --output-dir _site
+          cp dist/custom-live-public/custom-live.m3u _site/
+          cp dist/custom-live-public/custom-live.txt _site/
+          cp dist/custom-live-public/custom-live-status.json _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy latest catalog plus verified live playlists
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify stable public playlists match this exact scan and content
+        env:
+          EXPECTED_CANDIDATES: ${{ needs.scan.outputs.candidate_count }}
+          EXPECTED_PUBLISHED: ${{ needs.scan.outputs.published_count }}
+          SCAN_ID: ${{ needs.scan.outputs.scan_id }}
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import time
+          import urllib.request
+          base = "https://hnnwb.github.io/tvapi_plus/"
+          expected_scan = os.environ["SCAN_ID"]
+          expected_candidates = int(os.environ["EXPECTED_CANDIDATES"])
+          expected_published = int(os.environ["EXPECTED_PUBLISHED"])
+          for attempt in range(18):
+              try:
+                  req = urllib.request.Request(base + "custom-live-status.json?scan=" + expected_scan + "&t=" + str(time.time_ns()), headers={"Cache-Control": "no-cache"})
+                  with urllib.request.urlopen(req, timeout=20) as response:
+                      status_body = response.read(1024 * 1024 + 1)
+                  if len(status_body) > 1024 * 1024:
+                      raise SystemExit("public status exceeds verification size cap")
+                  status = json.loads(status_body.decode("utf-8"))
+                  if (status.get("scan_id") == expected_scan
+                          and status.get("candidate_channel_count") == expected_candidates
+                          and status.get("published_channel_count") == expected_published):
+                      break
+              except (OSError, ValueError, KeyError, UnicodeDecodeError):
+                  pass
+              time.sleep(10)
+          else:
+              raise SystemExit("public status URL did not converge to this exact scan")
+          for name in ("custom-live.m3u", "custom-live.txt"):
+              req = urllib.request.Request(base + name + "?scan=" + expected_scan + "&t=" + str(time.time_ns()), headers={"Cache-Control": "no-cache"})
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  body = response.read(16 * 1024 * 1024 + 1)
+              if len(body) > 16 * 1024 * 1024:
+                  raise SystemExit(name + " exceeds verification size cap")
+              expected_hash = status.get("playlist_sha256", {}).get(name)
+              if not isinstance(expected_hash, str) or hashlib.sha256(body).hexdigest() != expected_hash:
+                  raise SystemExit(name + " bytes do not match the exact verified scan")
+              text = body.decode("utf-8")
+              if name.endswith(".m3u"):
+                  actual = sum(line.startswith("#EXTINF:") for line in text.splitlines())
+              else:
+                  actual = sum(bool(line.strip()) and not line.rstrip().endswith(",#genre#") for line in text.splitlines())
+              if actual != expected_published:
+                  raise SystemExit(f"{name} has {actual} channels, expected {expected_published}")
+          print(json.dumps({"status": status, "verified_urls": [base + "custom-live.m3u", base + "custom-live.txt"]}, ensure_ascii=False))
+          PY

@@ -140,15 +140,15 @@ class CustomLiveParserTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             live.probe_channels(rows, max_probes=0)
 
-    def test_probe_limit_is_per_host_and_duplicates_do_not_consume_quota(self):
+    def test_duplicate_endpoints_do_not_consume_probe_quota(self):
         rows = [live.Channel(f"CCTV {i}", f"https://same.test/{i}.m3u8", "s", "S", "https://repo.test", "ok", group="央视") for i in range(15)]
         rows.append(live.Channel("CCTV alias", "https://same.test/0.m3u8", "other", "Other", "https://repo.test/other", "ok", group="央视"))
         with mock.patch.object(live, "probe_channel", return_value=("sample-decoded", "ok")) as probe:
             report = live.probe_channels(rows, max_probes=20, workers=4, budget_seconds=1)
-        self.assertEqual(report["selected_for_probe"], live.MAX_CHANNEL_PROBES_PER_HOST)
-        self.assertEqual(probe.call_count, live.MAX_CHANNEL_PROBES_PER_HOST)
-        self.assertEqual(report["sample_decoded"], live.MAX_CHANNEL_PROBES_PER_HOST)
-        self.assertEqual(report["not_tested"], 3)
+        self.assertEqual(report["selected_for_probe"], 15)
+        self.assertEqual(probe.call_count, 15)
+        self.assertEqual(report["sample_decoded"], 15)
+        self.assertEqual(report["not_tested"], 0)
 
     def test_deduplicates_identical_streams_but_preserves_distinct_labels_as_alternatives(self):
         rows = [
@@ -161,26 +161,30 @@ class CustomLiveParserTests(unittest.TestCase):
         self.assertEqual(stats["duplicate_channel_urls_removed"], 2)
         self.assertEqual(len(selected[0].alternatives), 2)
 
-    def test_daily_workflow_is_read_only_and_uploads_only_generated_outputs(self):
+    def test_daily_workflow_scans_all_and_deploys_verified_results(self):
         workflow = ROOT / ".github" / "workflows" / "custom-live.yml"
         text = workflow.read_text(encoding="utf-8")
-        self.assertIn('cron: "23 6 * * *"', text)
+        self.assertIn('cron: "23 20 * * *"', text)
         self.assertIn("workflow_dispatch:", text)
         self.assertIn("contents: read", text)
-        self.assertIn('timeout-minutes: 45', text)
+        self.assertIn('timeout-minutes: 360', text)
         self.assertIn("persist-credentials: false", text)
         self.assertIn("ffmpeg", text.lower())
-        self.assertIn("actions/upload-artifact@v4", text)
-        self.assertIn("retention-days: 14", text)
-        self.assertIn("!cancelled()", text)
+        self.assertIn("--shards 1", text)
+        self.assertIn("--workers 32", text)
+        self.assertIn("merge_custom_live_shards.py", text)
+        self.assertIn("group: custom-live-full-scan", text)
+        self.assertIn("pages: write", text)
+        self.assertIn("actions/deploy-pages@v4", text)
+        self.assertIn("scripts/publish_custom_live.py", text)
         self.assertNotIn("git push", text.lower())
-        self.assertNotIn("pages", text.lower())
         pages_workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
-        self.assertIn("[skip-pages]", pages_workflow)
-        self.assertIn("github.event.head_commit.message", pages_workflow)
-        for filename in ("custom-live.m3u", "custom-live.txt", "custom-live-sample-decoded.m3u",
-                         "custom-live-sample-decoded.txt", "custom-live-status.json"):
-            self.assertIn(filename, text)
+        catalog_workflow = (ROOT / ".github" / "workflows" / "catalog-check.yml").read_text(encoding="utf-8")
+        self.assertIn("scripts/preserve_custom_live.py", pages_workflow)
+        self.assertIn("scripts/preserve_custom_live.py", catalog_workflow)
+        self.assertIn("group: github-pages", text)
+        self.assertIn("group: github-pages", pages_workflow)
+        self.assertIn("group: github-pages", catalog_workflow)
 
     def test_outputs_keep_grouped_channels_and_redact_secret_queries_from_report(self):
         row = live.Channel("CCTV1 综合", "https://x.test/live.m3u8?token=secret", "src", "Source", "https://repo.test", "ok", group="央视", status="not-tested")

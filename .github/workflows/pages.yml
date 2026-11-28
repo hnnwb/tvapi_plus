@@ -24,6 +24,14 @@ on:
       - "README.md"
       - "README.en.md"
       - ".github/workflows/catalog-check.yml"
+      - "config/custom-live-sources.json"
+      - "scripts/build_custom_live.py"
+      - "scripts/publish_custom_live.py"
+      - "scripts/preserve_custom_live.py"
+      - "scripts/prepare_custom_live_scan.py"
+      - "scripts/probe_custom_live_shard.py"
+      - "scripts/merge_custom_live_shards.py"
+      - ".github/workflows/custom-live.yml"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -34,7 +42,7 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -57,6 +65,7 @@ jobs:
           cp reports/interface-screening.json _site/reports/
           cp reports/single-source-audit.json _site/reports/
           python3 scripts/build_subscriptions.py --output-dir _site
+          python3 scripts/preserve_custom_live.py --site-dir _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

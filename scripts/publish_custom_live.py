@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Publish only unique channels whose bounded local media sample decoded."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from build_custom_live import _normalized_channel_url  # noqa: E402
+
+
+def fingerprint(url: str) -> str:
+    return hashlib.sha256(_normalized_channel_url(url).encode("utf-8")).hexdigest()
+
+
+def m3u_urls(path: Path) -> list[str]:
+    lines = path.read_text(encoding="utf-8").splitlines()
+    urls: list[str] = []
+    for index, line in enumerate(lines):
+        if line.startswith("#EXTINF:"):
+            if index + 1 >= len(lines) or not lines[index + 1].strip() or lines[index + 1].startswith("#"):
+                raise ValueError("M3U entry is missing its URL")
+            urls.append(lines[index + 1].strip())
+    return urls
+
+
+def txt_urls(path: Path) -> list[str]:
+    urls: list[str] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.rstrip().endswith(",#genre#"):
+            continue
+        if "," not in line:
+            raise ValueError("TXT channel row is missing its URL separator")
+        urls.append(line.split(",", 1)[1].strip())
+    return urls
+
+
+def publish(input_dir: Path, site_dir: Path) -> dict:
+    report_path = input_dir / "reports" / "custom-live-status.json"
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    summary = report.get("summary")
+    channels = report.get("channels")
+    if not isinstance(summary, dict) or not isinstance(channels, list):
+        raise ValueError("custom-live report has no summary/channels")
+    if report.get("schema_version") != 1 or not isinstance(report.get("scan_id"), str):
+        raise ValueError("custom-live report has no validated frozen scan identity")
+
+    unique_candidates = summary.get("unique_channels")
+    selected = summary.get("selected_for_probe")
+    untested = summary.get("not_tested")
+    if not isinstance(unique_candidates, int) or unique_candidates < 1:
+        raise ValueError("report has no unique candidate channels")
+    if selected != unique_candidates or untested != 0:
+        raise ValueError(f"refusing partial scan: unique={unique_candidates}, probed={selected}, not_tested={untested}")
+
+    source_rows = report.get("sources")
+    expected_sources = report.get("limits", {}).get("selected_source_count")
+    if (not isinstance(source_rows, list) or not isinstance(expected_sources, int)
+            or len(source_rows) != expected_sources or not source_rows
+            or any(not isinstance(row, dict) or row.get("fetch_status") != "ok" for row in source_rows)):
+        raise ValueError("refusing publication because selected source list coverage is incomplete")
+    if summary.get("shards_complete") != summary.get("shard_count") or not isinstance(summary.get("shard_count"), int):
+        raise ValueError("refusing publication because probe shard coverage is incomplete")
+
+    successes = [row for row in channels if row.get("channel_status") == "sample-decoded"]
+    terminal_rows = [row for row in channels if row.get("channel_status") in {"sample-decoded", "failed"}]
+    if len(terminal_rows) != unique_candidates:
+        raise ValueError("refusing publication because channel report does not cover every candidate")
+    expected = summary.get("sample_decoded_playlist_channels")
+    if not isinstance(expected, int) or expected < 1 or len(successes) != expected:
+        raise ValueError("refusing to publish an empty or inconsistent successful-only list")
+    if summary.get("sample_decoded") != expected:
+        raise ValueError("sample-decoded summary counters disagree")
+    success_fingerprints = {row.get("url_fingerprint") for row in successes}
+    if None in success_fingerprints or len(success_fingerprints) != expected:
+        raise ValueError("successful report rows lack unique endpoint fingerprints")
+
+    m3u_source = input_dir / "custom-live-sample-decoded.m3u"
+    txt_source = input_dir / "custom-live-sample-decoded.txt"
+    m3u_values = m3u_urls(m3u_source)
+    txt_values = txt_urls(txt_source)
+    m3u_fingerprints = [fingerprint(url) for url in m3u_values]
+    txt_fingerprints = [fingerprint(url) for url in txt_values]
+    if len(m3u_values) != expected or len(txt_values) != expected:
+        raise ValueError("sample-decoded M3U/TXT row counts disagree with report")
+    if len(set(m3u_fingerprints)) != expected or len(set(txt_fingerprints)) != expected:
+        raise ValueError("refusing to publish duplicate stream URLs")
+    if set(m3u_fingerprints) != success_fingerprints or set(txt_fingerprints) != success_fingerprints:
+        raise ValueError("playlist endpoints do not exactly match the sample-decoded report rows")
+    if set(m3u_fingerprints) != set(txt_fingerprints):
+        raise ValueError("sample-decoded M3U and TXT contain different channel URLs")
+
+    site_dir.mkdir(parents=True, exist_ok=True)
+    m3u_bytes = m3u_source.read_bytes()
+    txt_bytes = txt_source.read_bytes()
+    (site_dir / "custom-live.m3u").write_bytes(m3u_bytes)
+    (site_dir / "custom-live.txt").write_bytes(txt_bytes)
+    status = {
+        "schema_version": 1,
+        "scan_id": report.get("scan_id"),
+        "generated_at": report.get("generated_at"),
+        "candidate_channel_count": unique_candidates,
+        "probed_channel_count": selected,
+        "published_channel_count": expected,
+        "sampled_success_count": summary.get("sample_decoded"),
+        "sampled_failure_count": summary.get("failed"),
+        "not_tested_count": untested,
+        "playlist_sha256": {
+            "custom-live.m3u": hashlib.sha256(m3u_bytes).hexdigest(),
+            "custom-live.txt": hashlib.sha256(txt_bytes).hexdigest(),
+        },
+        "probe_method": summary.get("probe_method"),
+        "note": "Only unique channels whose bounded media sample decoded locally are listed. This does not establish sustained availability or client playback compatibility.",
+    }
+    (site_dir / "custom-live-status.json").write_text(
+        json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    return status
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input-dir", type=Path, required=True)
+    parser.add_argument("--site-dir", type=Path, required=True)
+    args = parser.parse_args()
+    try:
+        status = publish(args.input_dir, args.site_dir)
+    except (OSError, ValueError, TypeError, json.JSONDecodeError) as exc:
+        parser.error(str(exc))
+    print(f"Published {status['published_channel_count']} unique sample-decoded channels")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
