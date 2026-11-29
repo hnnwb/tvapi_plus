@@ -119,9 +119,15 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # Artifact propagation on GitHub's side can lag a second or two right after upload;
+      # retry a few times instead of failing the whole publication on that transient error.
       - name: Deploy latest catalog plus verified live playlists
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          timeout: 900000
+          error_count: 30
+          reporting_interval: 10000
       - name: Verify stable public playlists match this exact scan and content
         env:
           EXPECTED_CANDIDATES: ${{ needs.scan.outputs.candidate_count }}
