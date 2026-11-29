@@ -117,5 +117,58 @@ class PublishCustomLiveTests(unittest.TestCase):
                     preserve_custom_live.preserve(root / "other")
 
 
+    def _snapshot(self, root: Path, entries: list[dict]) -> Path:
+        path = root / "local-verified.json"
+        payload = {"schema_version": 1, "verified_at": "2026-11-29T07:00:00+00:00",
+                   "network": "mainland network (test)", "entries": entries}
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        return path
+
+    def test_merges_dated_local_verified_channels_into_publication(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, urls, _ = self._fixtures(root)
+            extra = "https://stream.test/hunan.m3u8"
+            snapshot = self._snapshot(root, [{
+                "name": "湖南卫视", "group": "卫视", "url": extra, "tvg_id": "",
+                "url_fingerprint": publish_custom_live.fingerprint(extra),
+                "channel_status": "sample-decoded", "channel_status_detail": "bounded decode",
+                "catalog_source_id": "x"}])
+            site = root / "site"
+            status = publish_custom_live.publish(source, site, snapshot)
+            self.assertEqual(status["published_channel_count"], 3)
+            self.assertEqual(status["ci_sample_decoded_count"], 2)
+            self.assertEqual(status["local_verified_count"], 1)
+            self.assertEqual(status["local_verified_at"], "2026-11-29T07:00:00+00:00")
+            published = publish_custom_live.m3u_urls(site / "custom-live.m3u")
+            self.assertIn(extra, published)
+            self.assertEqual(len(published), 3)
+            self.assertEqual(published, publish_custom_live.txt_urls(site / "custom-live.txt"))
+            self.assertEqual(status["group_counts"], {"卫视": 2, "央视": 1})
+
+    def test_ignores_local_snapshot_channels_already_published_by_the_scan(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, urls, _ = self._fixtures(root)
+            snapshot = self._snapshot(root, [{
+                "name": "CCTV1", "group": "央视", "url": urls[0], "tvg_id": "",
+                "url_fingerprint": publish_custom_live.fingerprint(urls[0]),
+                "channel_status": "sample-decoded", "channel_status_detail": "bounded decode"}])
+            status = publish_custom_live.publish(source, root / "site", snapshot)
+            self.assertEqual(status["published_channel_count"], 2)
+            self.assertEqual(status["local_verified_count"], 0)
+
+    def test_refuses_local_snapshot_with_mismatched_fingerprint(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, _, _ = self._fixtures(root)
+            snapshot = self._snapshot(root, [{
+                "name": "湖南卫视", "group": "卫视", "url": "https://stream.test/hunan.m3u8", "tvg_id": "",
+                "url_fingerprint": "0" * 64, "channel_status": "sample-decoded",
+                "channel_status_detail": "bounded decode"}])
+            with self.assertRaisesRegex(ValueError, "fingerprint"):
+                publish_custom_live.publish(source, root / "site", snapshot)
+
+
 if __name__ == "__main__":
     unittest.main()

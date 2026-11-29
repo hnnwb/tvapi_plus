@@ -118,8 +118,9 @@ class CustomLiveParserTests(unittest.TestCase):
     def test_default_source_config_accounts_for_every_catalog_feed(self):
         config = json.loads(live.DEFAULT_CONFIG.read_text(encoding="utf-8"))
         summary = live.validate_config(config, live.DEFAULT_CATALOG)
-        self.assertEqual(summary["catalog_sources"], 50)
-        self.assertEqual(summary["selected_sources"] + summary["excluded_sources"], 50)
+        entries = json.loads((live.DEFAULT_CATALOG / "live.json").read_text(encoding="utf-8"))
+        self.assertEqual(summary["catalog_sources"], len(entries))
+        self.assertEqual(summary["selected_sources"] + summary["excluded_sources"], len(entries))
 
     def test_source_config_rejects_unknown_ids_and_unsafe_urls(self):
         catalog = [{"id": "one", "name": "One", "url": "https://feed.test/list.m3u",

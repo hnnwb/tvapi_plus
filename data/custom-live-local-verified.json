@@ -1,0 +1,2422 @@
+{
+  "schema_version": 1,
+  "verified_at": "2026-11-29T07:48:19+00:00",
+  "network": "mainland network (China Telecom Qingdao AS4134 CHINANET)",
+  "method": "bounded public HTTP fetch; HLS playlist/variant/latest segment and optional init map; forced-demuxer FFmpeg decode from pipe-only bytes; not client playback",
+  "groups": [
+    "央视",
+    "卫视",
+    "地方频道",
+    "特色频道",
+    "港澳台"
+  ],
+  "candidate_rows": 865,
+  "probed_urls": 1730,
+  "max_urls_per_channel": 4,
+  "sample_decoded": 235,
+  "group_counts": {
+    "央视": 44,
+    "卫视": 45,
+    "地方频道": 72,
+    "特色频道": 7,
+    "港澳台": 67,
+    "国际频道": 0,
+    "其他频道": 0
+  },
+  "probe_counts": {
+    "央视": {
+      "tested": 77,
+      "failed": 29,
+      "sample-decoded": 44,
+      "not-tested": 4
+    },
+    "卫视": {
+      "tested": 113,
+      "failed": 67,
+      "sample-decoded": 45,
+      "not-tested": 1
+    },
+    "地方频道": {
+      "tested": 418,
+      "failed": 340,
+      "sample-decoded": 72,
+      "not-tested": 6
+    },
+    "特色频道": {
+      "tested": 13,
+      "failed": 5,
+      "sample-decoded": 8
+    },
+    "港澳台": {
+      "tested": 244,
+      "sample-decoded": 67,
+      "failed": 171,
+      "not-tested": 6
+    }
+  },
+  "source_summary": {
+    "ok": 38,
+    "failed": 1
+  },
+  "dedupe": {
+    "candidate_rows": 43212,
+    "unique_channels": 17162,
+    "duplicate_source_rows_removed": 26050,
+    "duplicate_channel_urls_removed": 2651,
+    "duplicate_name_rows_merged": 21899,
+    "shared_url_name_conflicts_merged": 4506,
+    "channels_with_alternatives": 5390
+  },
+  "entries": [
+    {
+      "name": "CCTV",
+      "group": "央视",
+      "url": "http://192.151.150.154/live/cctv8k.m3u8",
+      "tvg_id": "CCTV8K",
+      "url_fingerprint": "da88c9f419e7045bf374d6cdf4a41c02186f2f203af755de3aa6acd664e4735a",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "CCTV+ 1",
+      "group": "央视",
+      "url": "https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL2.smil/playlist.m3u8",
+      "tvg_id": "CCTV+ 1",
+      "url_fingerprint": "739d063ea58da2cb4a1974382209d55a95b8ef22035dc33067fda92bd648ee61",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "CCTV-央视高网",
+      "group": "央视",
+      "url": "http://dassby.qqff.top:99/live/高尔夫网球/index.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "c6c234d3daa142afbb3e9bdc7c3016f56ba4f6d77ccd558b3d419d2dbe997d23",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "CCTV10576",
+      "group": "央视",
+      "url": "https://cdn4.skygo.mn/live/disk1/CCTV-10/HLSv3-FTA/CCTV-10.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "0495fdbfeb15ea4aeb7e3a0722028ddd9c20968e381dc843cb9ec251e72ac461",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "CCTV10科教",
+      "group": "央视",
+      "url": "https://iptv.yang-1989.xyz/cn/zw89w3.m3u8",
+      "tvg_id": "CCTV10",
+      "url_fingerprint": "ab48a31018897282114778540c2a38621aa4283ea669d25a0010616fe3dee51b",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "CCTV11戏曲",
+      "group": "央视",
+      "url": "https://iptv.yang-1989.xyz/cn/t4m7jw.m3u8",
+      "tvg_id": "CCTV11",
+      "url_fingerprint": "a15945ea14ba33c6237361c90fb4097dec7935b2d76b650c554cd8dd3c4bf443",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "CCTV11戲曲",
+      "group": "央视",
+      "url": "http://173.208.234.146/live/cctv11.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "103b49cef75583b90f7083687a6e981796c0131d829a91ef8ee3056d9c38df87",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-wangziduoqing-zb"
+    },
+    {
+      "name": "CCTV12社会与法",
+      "group": "央视",
+      "url": "https://iptv.yang-1989.xyz/cn/6e3vna.m3u8",
+      "tvg_id": "CCTV12",
+      "url_fingerprint": "4310fe6f2d57e38be3a754171e140f2346f6b2ef1d3ead7fc984a2b10b27dabd",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "CCTV12社會與法",
+      "group": "央视",
+      "url": "http://173.208.234.146/live/cctv12.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "95f148d6a802a64e457def7b18d8162092115c055fbc124d91243eea02fd5334",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-wangziduoqing-zb"
+    },
+    {
+      "name": "CCTV14少兒",
+      "group": "央视",
+      "url": "http://173.208.234.146/live/cctv14.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "b2f1a0dccce354f0b9f78dcb2104b84b2b7ff73f1e0a0a03c7dc733d023d49fc",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-wangziduoqing-zb"
+    },
+    {
+      "name": "CCTV15音樂",
+      "group": "央视",
+      "url": "http://173.208.234.146/live/cctv15.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "e0126a17a0b5614ede251738552efef9d7be86720a66871f410110708223f5ae",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-wangziduoqing-zb"
+    },
+    {
+      "name": "CCTV16奥林匹克",
+      "group": "央视",
+      "url": "https://iptv.yang-1989.xyz/cn/59xp6p.m3u8",
+      "tvg_id": "CCTV16",
+      "url_fingerprint": "68cff6001fb0d59277d42f226a5f284166dc8a05d73fefe451668f9fab8f0737",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "CCTV16奧利匹克",
+      "group": "央视",
+      "url": "http://173.208.234.146/live/cctv16.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "79befd0b543031f080042f5c0540c0bae5f209c827ef51caa4fd21482e873c32",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-wangziduoqing-zb"
+    },
+    {
+      "name": "CCTV17农业农村",
+      "group": "央视",
+      "url": "https://iptv.yang-1989.xyz/cn/znxw23.m3u8",
+      "tvg_id": "CCTV17",
+      "url_fingerprint": "57ad5135ad9395edcd2e3b1321e855a41b99c342243338f9af7e49ac2d52884d",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "CCTV17農業農村",
+      "group": "央视",
+      "url": "http://173.208.234.146/live/cctv17.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "ac2dcf9b7bf30f45602b5576a23573bcb9edb282bd3664743878bb19579f866f",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-wangziduoqing-zb"
+    },
+    {
+      "name": "CCTV1綜合",
+      "group": "央视",
+      "url": "http://173.208.234.146/live/cctv1.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "b205686ad8ede1cfc3b77a5d96fb4c72410d3d6af1cf7ad1d667b9880c58d650",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-wangziduoqing-zb"
+    },
+    {
+      "name": "CCTV1综合",
+      "group": "央视",
+      "url": "https://rthktv33-live.akamaized.net/hls/live/2101641/RTHKTV33/stream05/streamPlaylist.m3u8",
+      "tvg_id": "CCTV1",
+      "url_fingerprint": "8539dccd743cd784c04a16cd265ffac933c8443232b5419e5ebb7fb4d88eea12",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "CCTV2財經",
+      "group": "央视",
+      "url": "http://173.208.234.146/live/cctv2.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "8506572a6f0884f1a7c96b33866bc7e52fa9e6dca451c373896fcacd14ca9b62",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-wangziduoqing-zb"
+    },
+    {
+      "name": "CCTV2财经",
+      "group": "央视",
+      "url": "https://iptv.yang-1989.xyz/cn/vg6f44.m3u8",
+      "tvg_id": "CCTV2",
+      "url_fingerprint": "19988b22dfea2d89d6521198b02a3c91ed16ff528cf212d9dfdb6794258416cf",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "CCTV3綜藝",
+      "group": "央视",
+      "url": "http://173.208.234.146/live/cctv3.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "99e9a145aec9339cf453b8a4e64dbf8ca43f11af728bef602d8be0766dbf95e7",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-wangziduoqing-zb"
+    },
+    {
+      "name": "CCTV3综艺",
+      "group": "央视",
+      "url": "https://iptv.yang-1989.xyz/cn/7zymes.m3u8",
+      "tvg_id": "CCTV3",
+      "url_fingerprint": "c5a7d7492fc9ea7a708fc44c450c740f7f29296e844e8f4133add978e3fad381",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "CCTV4 America",
+      "group": "央视",
+      "url": "https://h5cul1yar48um3t.wcetv.com/hls/cctv4.m3u8",
+      "tvg_id": "CCTV4America.cn@SD",
+      "url_fingerprint": "4f7a756c09477061775163742c944575b4a1f851e55e7d169252601ccfeffe6c",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "iptv-org-global"
+    },
+    {
+      "name": "CCTV4 Asia",
+      "group": "央视",
+      "url": "http://74.91.26.218:82/live/cctv4hd.m3u8",
+      "tvg_id": "CCTV4Asia.cn@SD",
+      "url_fingerprint": "03998edf801a34d9db30978b3aa42f057ed5ecdc7a80a3743bd25b36666e1c41",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "iptv-org-global"
+    },
+    {
+      "name": "CCTV4 中文国际(欧)",
+      "group": "央视",
+      "url": "https://dash2.antik.sk/live/test_cctv_tizen/playlist.m3u8",
+      "tvg_id": "CCTV4Europe.cn",
+      "url_fingerprint": "e180c6c50af76d9d1823e944032fc5530ee25fceae6f8964ff3210b74d06c88f",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "free-tv-global-playlist"
+    },
+    {
+      "name": "CCTV4US",
+      "group": "央视",
+      "url": "http://at0sat.tulix.tv:4542/bysid/882,236.5.3.114:49152",
+      "tvg_id": "",
+      "url_fingerprint": "1b04046ee71e0d2e625ccb857642dcc97238573de523c0362d99bac3b1243a2c",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-yifa-tv"
+    },
+    {
+      "name": "CCTV4中文國際",
+      "group": "央视",
+      "url": "http://173.208.234.146/live/cctv4.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "1e12158fb871c9dcb50d48883c6a889a5e078fd14e379586dda6df65622fb082",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-wangziduoqing-zb"
+    },
+    {
+      "name": "CCTV5+體育賽事",
+      "group": "央视",
+      "url": "http://173.208.234.146/live/cctv5p.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "c004d542ed467e083141f5337729ed3719697c4c06253d247ef1399465fe4bf3",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-wangziduoqing-zb"
+    },
+    {
+      "name": "CCTV5体育",
+      "group": "央视",
+      "url": "https://iptv.yang-1989.xyz/cn/sd8wmk.m3u8",
+      "tvg_id": "CCTV5",
+      "url_fingerprint": "83ba63784edc9b35df70850ae242cc2b434f485d345d02649e0711dddcb45c98",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "CCTV5體育",
+      "group": "央视",
+      "url": "http://173.208.234.146/live/cctv5.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "fa58d05632791ccbd8a2c19c4b4cf2892ba1792ae5eb793ebac17b578cadc46f",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-wangziduoqing-zb"
+    },
+    {
+      "name": "CCTV6電影",
+      "group": "央视",
+      "url": "http://173.208.234.146/live/cctv6.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "c0af22e138b843ce8ff824726f069149ef913e5848e3702438b7948fd4460630",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-wangziduoqing-zb"
+    },
+    {
+      "name": "CCTV7国防军事",
+      "group": "央视",
+      "url": "https://ldocctvwbcdtxy.liveplay.myqcloud.com/ldocctvwbcd/cdrmldcctv7_1_td.m3u8",
+      "tvg_id": "CCTV7",
+      "url_fingerprint": "79467bd9768159b4c9248f0545655258b4169964c401acf20f52459c690b178d",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "CCTV7國防軍事",
+      "group": "央视",
+      "url": "http://173.208.234.146/live/cctv7.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "a5780e2682889db1ae14c438431b0beeeb5fb3855df513446c75b923fa0d27da",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-wangziduoqing-zb"
+    },
+    {
+      "name": "CCTV8电视剧",
+      "group": "央视",
+      "url": "https://iptv.yang-1989.xyz/cn/jbgdsm.m3u8",
+      "tvg_id": "CCTV8",
+      "url_fingerprint": "bf5b96a79723c48134339de98b9f4bfce29eab42df80c2b6b3d97eae5e0c60ff",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "CCTV8電視劇",
+      "group": "央视",
+      "url": "http://173.208.234.146/live/cctv8.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "27e91bf86bea9819e5946975111729d9b9916555a68fea5ccd6ecc71d8597cef",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-wangziduoqing-zb"
+    },
+    {
+      "name": "CCTV9紀錄",
+      "group": "央视",
+      "url": "http://173.208.234.146/live/cctv9.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "b8b2e7ef496eabf648a32b4566b087c2a4bca992d86875a04cd15e1cccaebf61",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-wangziduoqing-zb"
+    },
+    {
+      "name": "CCTV央视文化精品",
+      "group": "央视",
+      "url": "http://173.208.212.130:8181/720p/ysjp.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "b3529b271abd8afd3f89edc1f07d7ab9a8e5dffc706991cb3a5b858e20926fad",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-zhoujck-ext-mobile"
+    },
+    {
+      "name": "HCCTV1港澳版",
+      "group": "央视",
+      "url": "https://cc.123.rr.kg/163189/cctv1",
+      "tvg_id": "",
+      "url_fingerprint": "96be7486ececf6a43983b82fa91aeea9373275101c9e38e89d59ddf056bf329f",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-yifa-tv"
+    },
+    {
+      "name": "央视台球",
+      "group": "央视",
+      "url": "http://107.150.60.122/live/ystq.m3u8",
+      "tvg_id": "央视台球",
+      "url_fingerprint": "ba0a632cfad759102d2d7ba94e75b2b432ff39caf256fa32175af174b4280a31",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-guovin-iptv"
+    },
+    {
+      "name": "央视网",
+      "group": "央视",
+      "url": "http://cfss.cc/cdn/dy/cctv.com.flv",
+      "tvg_id": "",
+      "url_fingerprint": "2639a17ba0fd8dfd7fbc3a1196bad16350497bb648890cb3e1defe72c55aa469",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-yifa-tv"
+    },
+    {
+      "name": "央视网CCTV11",
+      "group": "央视",
+      "url": "http://14.145.143.166:14022/rtp/239.77.0.100:5146",
+      "tvg_id": "",
+      "url_fingerprint": "33d1384947921892dc4edbaadaeaae519fde09d669586b29c52c5758ae57a7d1",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-vinkerq-iptv"
+    },
+    {
+      "name": "央视网CCTV12",
+      "group": "央视",
+      "url": "http://14.145.143.166:14022/rtp/239.77.0.102:5146",
+      "tvg_id": "",
+      "url_fingerprint": "a0c6d572759549bd9ff131138d71177e8f6ac6e26707632004b45e30dc8cc6c7",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-vinkerq-iptv"
+    },
+    {
+      "name": "央视网CCTV3",
+      "group": "央视",
+      "url": "http://14.145.143.166:14022/rtp/239.77.0.107:5146",
+      "tvg_id": "",
+      "url_fingerprint": "7780cb2767d8f1c90fea2b0c78165a58d338af01df9535f762fb4c29980cc105",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-vinkerq-iptv"
+    },
+    {
+      "name": "央视网CCTV5",
+      "group": "央视",
+      "url": "http://14.145.143.166:14022/rtp/239.77.1.77:5146",
+      "tvg_id": "",
+      "url_fingerprint": "2db7b05d0219e8c9ccbfa44f961f898e0d010c06746615db31af396802dfe94c",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-vinkerq-iptv"
+    },
+    {
+      "name": "小央视频",
+      "group": "央视",
+      "url": "http://cfss.cc/cdn/dy/cctv_video.flv",
+      "tvg_id": "",
+      "url_fingerprint": "149bac88aeef16e4b56a018005eca9c63fd0e323ce8e0d1e86d289753fd72619",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-yifa-tv"
+    },
+    {
+      "name": "Guangdong Satellite TV",
+      "group": "卫视",
+      "url": "https://h5cul1yar48um3t.wcetv.com/hls/gdsatellite.m3u8",
+      "tvg_id": "GuangdongSatelliteTV.cn@SD",
+      "url_fingerprint": "f7e63987ad217f8e2684aeb4e52093372e49e176a23e562e75f2bd70baef3330",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "iptv-org-global"
+    },
+    {
+      "name": "三沙卫视",
+      "group": "卫视",
+      "url": "http://107.150.60.122/live/ssws.m3u8",
+      "tvg_id": "三沙卫视",
+      "url_fingerprint": "9467491be7cdf90dc0bd632e28d5f3d0a5b11df5e45114f47713aa84def5dc46",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "东南卫视",
+      "group": "卫视",
+      "url": "http://live.zohi.tv/video/s10001-fztv-3/index.m3u8",
+      "tvg_id": "东南卫视",
+      "url_fingerprint": "7ef7d7b1b5ce1a28c6fb44462a58d23cbc38abcf41150db2a5b0802e9b721329",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "东方卫视",
+      "group": "卫视",
+      "url": "http://bp-resource-dfl.bestv.cn/148/3/video.m3u8",
+      "tvg_id": "东方卫视4K",
+      "url_fingerprint": "df141b0ab89541654fafb0a15879a9cd831ff6363868223372bed520e67708bc",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "东方卫视",
+      "group": "卫视",
+      "url": "http://bp-resource-dfl.bestv.cn/155/3/video.m3u8",
+      "tvg_id": "东方卫视",
+      "url_fingerprint": "5c9651ac243f24b7a9cc6d5b6f48c8528e7b021b4fac9d901f4231e9bd574e50",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "兵团卫视",
+      "group": "卫视",
+      "url": "http://60.220.167.80:9003/hls/26/index.m3u8",
+      "tvg_id": "兵团卫视",
+      "url_fingerprint": "978f9002a35e7cd06f055f5ff3392f6b2caf131e0bacb9cdd0791aa58d401102",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "内蒙古卫视",
+      "group": "卫视",
+      "url": "http://107.150.60.122/live/nmgws.m3u8",
+      "tvg_id": "内蒙古卫视",
+      "url_fingerprint": "7a3b78a884cc6b8b5b27c4848bb2aa74c1864e4248a3951247718b7efc569632",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "农林卫视",
+      "group": "卫视",
+      "url": "http://sagrad.org:8181/3m1080p/snnl.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "a0dbfc4d952e2836f0bed83776cd2c6ed7a0d13e2917c9fcdf2f020c0d172281",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-xiaoma-live"
+    },
+    {
+      "name": "北京卫视",
+      "group": "卫视",
+      "url": "http://204.12.221.218:8181/3m1080p/bjws.m3u8",
+      "tvg_id": "北京卫视",
+      "url_fingerprint": "d271335ae8fc5cd20d3afec21614cad5f2f10bf05c009309b35c2390ec9d2fdd",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "厦门卫视",
+      "group": "卫视",
+      "url": "http://107.150.60.122/live/xmws.m3u8",
+      "tvg_id": "厦门卫视",
+      "url_fingerprint": "dbd855ff2ede55e6a1ad35d823946924a846532d8e49d8fe4a90460df4a7761c",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "厦门卫视",
+      "group": "卫视",
+      "url": "https://iptv.catvod.com/catvod.php?id=xmws",
+      "tvg_id": "",
+      "url_fingerprint": "597fadae20ac72605008a87fcc17921dbbd3873112b07d94f3ea7912c2f237db",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "吉林卫视",
+      "group": "卫视",
+      "url": "http://222.89.19.13:808/hls/51/index.m3u8",
+      "tvg_id": "吉林卫视",
+      "url_fingerprint": "568678d08de6a1fe12f66044adfb7c31fdba406c5f8047a21596a94d0d8eff22",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "四川卫视",
+      "group": "卫视",
+      "url": "http://60.220.167.102:9003/hls/39/index.m3u8",
+      "tvg_id": "四川卫视",
+      "url_fingerprint": "9f2543607b68bce4c2f2be17901d0d5839cc8dce484423ac67694b029b38306a",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "大湾区卫视",
+      "group": "卫视",
+      "url": "http://107.150.60.122/live/nfws.m3u8",
+      "tvg_id": "大湾区卫视",
+      "url_fingerprint": "e39bef4d16621c9ffb90b2c8843059e427eb60e4867ea74e0400efc948b8107a",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-guovin-iptv"
+    },
+    {
+      "name": "大湾区卫视",
+      "group": "卫视",
+      "url": "http://gmxw.7766.org:808/hls/132/index.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "cd179a1dfcfb9e1db4ee47ba25acfd14456efb9e39980b4ea0264e74db7e55e1",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "宁夏卫视",
+      "group": "卫视",
+      "url": "http://110.72.84.44:808/hls/50/index.m3u8",
+      "tvg_id": "宁夏卫视",
+      "url_fingerprint": "9ae40bb7d4239517d0143b63ae4d0fb16de7e7cb2a978ad1fc75890f955922ce",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "安多卫视",
+      "group": "卫视",
+      "url": "https://liveout.xntv.tv/a65jur/96iln2.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "75195251fede266a859dadf62c8d01c4fa25c2656dd5a1bf35f24a1f1bbc407e",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-mlzlzj-tv"
+    },
+    {
+      "name": "安徽卫视",
+      "group": "卫视",
+      "url": "http://221.226.51.220:50081/newlive/live/hls/36/live.m3u8",
+      "tvg_id": "安徽卫视",
+      "url_fingerprint": "984ded110822a60df395d4575e79f0d9dec76d7213fe50055da1f531cf6eb4e6",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "山东卫视",
+      "group": "卫视",
+      "url": "http://l.cztvcloud.com/channels/lantian/SXshengzhou1/720p.m3u8",
+      "tvg_id": "山东卫视",
+      "url_fingerprint": "f4736922987ecd661bfeb70dde4296c59f6cf9df42e23162497d5ed1c6f22870",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "山西卫视",
+      "group": "卫视",
+      "url": "http://m3u8.channel.wsrtv.com.cn/cms/videos/nmip-media/channellive/channel7/playlist.m3u8",
+      "tvg_id": "山西卫视",
+      "url_fingerprint": "762b5c219763daf10f312e0be56a11a71fb88f974b21c4afe795b639b27fb7cf",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "广东卫视",
+      "group": "卫视",
+      "url": "https://h5cdn3.kylintv.tv/live/gdtvhd_iphone.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "adfc5d3584e24bbc0f92635a40685bcf0924402b04654ed664ee751a4120769d",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-suxuang-ipv4"
+    },
+    {
+      "name": "广西卫视",
+      "group": "卫视",
+      "url": "http://107.150.60.122/live/gxwshd.m3u8",
+      "tvg_id": "广西卫视",
+      "url_fingerprint": "bcefc78a171bb08c767174c352fc00953017bb7ede657d67e388f9c2f3106cc4",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "延边卫视",
+      "group": "卫视",
+      "url": "https://srs.iyb983.cn:443/video/CYS/index.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "57f29fb1be8b120787bf09f9df82738743e73f6ffb4c30beafe3a82d00e716f6",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-mlzlzj-tv"
+    },
+    {
+      "name": "新疆卫视",
+      "group": "卫视",
+      "url": "http://live.wjyanghu.com/live/CH1.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "adbc729db0234f71a59c3b476969b4bf603d6f9537968a716589efadb00319cf",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "江苏卫视",
+      "group": "卫视",
+      "url": "http://107.150.60.122/live/jswshd.m3u8",
+      "tvg_id": "江苏卫视",
+      "url_fingerprint": "f781c31c44f196a4bfa740b94c1a9394e6a9f03cdd463b6118d84ade10b5b853",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "江西卫视",
+      "group": "卫视",
+      "url": "http://sagrad.org:8181/3m1080p/jxws.m3u8",
+      "tvg_id": "江西卫视",
+      "url_fingerprint": "6302fa3b5a1ef42a21c5e43d16b1e36639a6580eb9f1ad524c792e98dc4ab67a",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "河北卫视",
+      "group": "卫视",
+      "url": "http://222.89.19.13:808/hls/42/index.m3u8",
+      "tvg_id": "河北卫视",
+      "url_fingerprint": "e7595c5defbc6dcf601648b35105cca8fbf69ddffd3b60bd97486470d0c2f556",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "河南卫视",
+      "group": "卫视",
+      "url": "http://107.150.60.122/live/hawshd.m3u8",
+      "tvg_id": "河南卫视",
+      "url_fingerprint": "416767c824eae6afe7bdd4afcf0b7badad6ea1a57bb79de0cf9f3943f2785c50",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "浙江卫视",
+      "group": "卫视",
+      "url": "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8",
+      "tvg_id": "浙江卫视",
+      "url_fingerprint": "a723224ec6febc7e749e6a1004b41e8988a2caa7733acc8da94a57388f43fb3f",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "海南卫视",
+      "group": "卫视",
+      "url": "http://110.72.84.44:808/hls/1/index.m3u8",
+      "tvg_id": "海南卫视",
+      "url_fingerprint": "589d9a17dfe34ca7a037b07bcf6ecd14ab62d520d4ab1de296fead56fddb3446",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "海南卫视",
+      "group": "卫视",
+      "url": "http://a.xiongnas.top:8888/rtp/239.3.1.45:8304",
+      "tvg_id": "",
+      "url_fingerprint": "598db85447a7375ff902a850bd7fc3fb43ca829cef1e452e4ac37d10ba1605c7",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-suxuang-ipv4"
+    },
+    {
+      "name": "海峡卫视",
+      "group": "卫视",
+      "url": "https://10.fast.hidns.vip/163189/hxws/",
+      "tvg_id": "",
+      "url_fingerprint": "0df0f5c1396702c926540caa0b564d89307ff8f94217ae0bcb10000fc5de1579",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-yifa-tv"
+    },
+    {
+      "name": "深圳卫视",
+      "group": "卫视",
+      "url": "http://204.12.221.218:8181/3m1080p/szws.m3u8",
+      "tvg_id": "深圳卫视",
+      "url_fingerprint": "b2917ebbeea9c664bec8d4d3f78990ef26e24beaad6200879ac86d166cb6c839",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "深圳卫视",
+      "group": "卫视",
+      "url": "http://yncbn.ks-cdn.gitv.tv/gitv_live/G_SHENZHEN-HQ/G_SHENZHEN-HQ.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "0b203eb5632f084f7f7ae98e6ec65dacca96b2922151eeacb1fb1d23ae06be29",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-suxuang-ipv4"
+    },
+    {
+      "name": "湖北卫视",
+      "group": "卫视",
+      "url": "http://222.89.19.13:808/hls/47/index.m3u8",
+      "tvg_id": "湖北卫视",
+      "url_fingerprint": "b7084432b5e95431f7059e3938dcde0f5618a27106b6fe8a0c03f664e3de4c6f",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "湖南卫视",
+      "group": "卫视",
+      "url": "http://221.226.51.220:50081/newlive/live/hls/29/live.m3u8",
+      "tvg_id": "湖南卫视",
+      "url_fingerprint": "8e5b4252628e446a102b083a6d18caa01896f4e5927e61ee4f2af0f88be6f31d",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "澳视卫星",
+      "group": "卫视",
+      "url": "https://cc.123.rr.kg/163189/as",
+      "tvg_id": "",
+      "url_fingerprint": "28bc54cef07d4eed70f077cece8856ae8b8e1aea779834a1ccecf863aaeea9fd",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-suxuang-ipv4"
+    },
+    {
+      "name": "西藏卫视",
+      "group": "卫视",
+      "url": "http://107.150.60.122/live/xzws.m3u8",
+      "tvg_id": "西藏卫视",
+      "url_fingerprint": "ddd6e4b594e08e1f0b1b08c85af6c1efe9a067a4bc88d09cd6e09031796f5b16",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "西藏卫视",
+      "group": "卫视",
+      "url": "https://iptv.catvod.com/catvod.php?id=xzws",
+      "tvg_id": "",
+      "url_fingerprint": "04adbf163be83dea8da8faeeaa8dbff40cab6760d505fabde1b0209f50e44a5b",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "贵州卫视",
+      "group": "卫视",
+      "url": "http://221.226.51.220:50081/newlive/live/hls/39/live.m3u8",
+      "tvg_id": "贵州卫视",
+      "url_fingerprint": "98ddfc0ee8850c7ed5db85ebc0c819d1418565f3f3d2f20ecd03e28d1c37c514",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "辽宁卫视",
+      "group": "卫视",
+      "url": "http://204.12.221.218:8181/3m1080p/lnws.m3u8",
+      "tvg_id": "辽宁卫视",
+      "url_fingerprint": "8032122d07f6284550d249c99c6bb2f4b5505e4bdd63177e7dc00d5c219e2ace",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "重庆卫视",
+      "group": "卫视",
+      "url": "http://110.72.84.44:808/hls/33/index.m3u8",
+      "tvg_id": "重庆卫视",
+      "url_fingerprint": "2f9ae85a57c6d6092f66ec22e30aa5bfbed6f1c7003f499a94f4e9a164733969",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "陕西卫视",
+      "group": "卫视",
+      "url": "http://110.72.84.47:808/hls/17/index.m3u8",
+      "tvg_id": "陕西卫视",
+      "url_fingerprint": "5934d70bc9af42560876405fc967b387a44229f356c0f0bd0d2a7a4d6a8176b3",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "青海卫视",
+      "group": "卫视",
+      "url": "http://60.220.167.102:9003/hls/22/index.m3u8",
+      "tvg_id": "青海卫视",
+      "url_fingerprint": "6026078c16b8043f39e9cbdfddb4875d650c07e692e38eef50a074a66801e282",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "黑龙江卫视",
+      "group": "卫视",
+      "url": "https://idclive.hljtv.com:4430/live/hljws_own.m3u8",
+      "tvg_id": "黑龙江卫视",
+      "url_fingerprint": "d0095d3c519d2689e95801c00527737f9dc2ca82a7264737cb7e473da14c8c7a",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "Chaozhou Public Channel",
+      "group": "地方频道",
+      "url": "http://113.64.146.48:1688/hls/4/index.m3u8",
+      "tvg_id": "ChaozhouPublicChannel.cn@SD",
+      "url_fingerprint": "7fef200762a75bf276a79f719be9dee9a448ea422257d168d67a6f8385d7a8f4",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "iptv-org-global"
+    },
+    {
+      "name": "Dongguan Comprehensive News Channel",
+      "group": "地方频道",
+      "url": "http://stream.sun0769.com/dgrtv1/mp4tv1_1500.flv",
+      "tvg_id": "DongguanComprehensiveNewsChannel.cn@SD",
+      "url_fingerprint": "bee122cb2fafe98280263f40d961fea24cb91b0e54d6973ed1ae7b9a94c980fe",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "iptv-org-global"
+    },
+    {
+      "name": "Harbin Movie Channel",
+      "group": "地方频道",
+      "url": "https://stream.hrbtv.net/yspd/playlist.m3u8",
+      "tvg_id": "HarbinMovieChannel.cn@SD",
+      "url_fingerprint": "2a9bc73bea45247cd1724180568b2de24e91c27d332f9dfd01ca06d92d0fa981",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "iptv-org-global"
+    },
+    {
+      "name": "Lanzhou Comprehensive News Channel",
+      "group": "地方频道",
+      "url": "https://liveplus.lzr.com.cn/xwzh/HD/live.m3u8",
+      "tvg_id": "LanzhouComprehensiveNewsChannel.cn@SD",
+      "url_fingerprint": "267c11cd1912bd5fec6fcba1247362f1e4b4ca1c0a6e80539a79dc81c97125ac",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "iptv-org-global"
+    },
+    {
+      "name": "Lanzhou Culture & Tourism Channel",
+      "group": "地方频道",
+      "url": "https://liveplus.lzr.com.cn/wlpd/HD/live.m3u8",
+      "tvg_id": "LanzhouCultureTourismChannel.cn@SD",
+      "url_fingerprint": "9ae44805ac5d9b3b3024c5121a79a4e7bf04acba2474f56af4d4e582d2e2a9b3",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "iptv-org-global"
+    },
+    {
+      "name": "Xinjiang TV 3",
+      "group": "地方频道",
+      "url": "https://st-video.xjmty.com/fs/livedit/e55abfa37af26e19/8ce9971c2177b3dd.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "3c2220c28dca804242c25c906b6b8d48f27c816a91dbc9f4c8dfeb0a539da495",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-shandong-difang"
+    },
+    {
+      "name": "Yichang Sanxia General Channel",
+      "group": "地方频道",
+      "url": "https://liveplay.ycrmt.cn/sxgd/zhpd.m3u8",
+      "tvg_id": "YichangSanxiaGeneralChannel.cn@SD",
+      "url_fingerprint": "63ae983319fd2b5444210ff583e4f7cb39ef8f9d24c3ce1ae58a1a2a34daaf77",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "iptv-org-global"
+    },
+    {
+      "name": "Yichang Sanxia Travel & Life Channel",
+      "group": "地方频道",
+      "url": "https://liveplay.ycrmt.cn/sxgd/lysh.m3u8",
+      "tvg_id": "YichangSanxiaTravelLifeChannel.cn@SD",
+      "url_fingerprint": "34e39179e47b2e86136da9f4750441e06d717d12f1c671de44c9cb2e73b277cd",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "iptv-org-global"
+    },
+    {
+      "name": "Zhejiang International Channel",
+      "group": "地方频道",
+      "url": "https://ali-m-l.cztv.com/channels/lantian/channel10/1080p.m3u8",
+      "tvg_id": "ZhejiangInternationalChannel.cn@SD",
+      "url_fingerprint": "257069a55a66a3e38354c987903edd2d9723601b439964edd98b7c68f4c47c81",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "iptv-org-global"
+    },
+    {
+      "name": "中山综合",
+      "group": "地方频道",
+      "url": "http://v.zsbtv.com.cn/lsdream/qTl38me/1000/live.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "02eda4ebedefc7eeadbb71a6f86de1ec631cf6e689b6f60114e7fc542b791d3b",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-xiaoma-live"
+    },
+    {
+      "name": "五大连综合",
+      "group": "地方频道",
+      "url": "https://masterpull.hljtv.com/live/6ic4FFgF.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "9510acf8954b1d0dd0b23f52701c49d4a2713bea06a6ee73b2761a6cfe9df609",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-xiaoma-live"
+    },
+    {
+      "name": "北京体育休闲",
+      "group": "地方频道",
+      "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=btv6",
+      "tvg_id": "",
+      "url_fingerprint": "2b5c614985fabfdebe03766342b395a3077b967212b835069f393e387513aa58",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "live-ccsh-iptv"
+    },
+    {
+      "name": "北京卡酷少儿",
+      "group": "地方频道",
+      "url": "http://sagrad.org:8181/3m1080p/btvkk.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "4690bdf8413cecc4381a03b5b09e6f582a44a31b05f89df3e7f6ebb1f53fa9d9",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-yifa-tv"
+    },
+    {
+      "name": "北京新闻",
+      "group": "地方频道",
+      "url": "https://brtv-radiolive.rbc.cn/alive/fm945.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "759fe294f2f102423f06432084078d97e7e62027e49756042c08e53eb4706859",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-mlzlzj-tv"
+    },
+    {
+      "name": "北京生活",
+      "group": "地方频道",
+      "url": "http://qqdwtypm.f3322.org:64022/rtp/239.3.1.117:8000",
+      "tvg_id": "",
+      "url_fingerprint": "1aa4c9a60c529bea0cb8a1c094efa52b57550f89b558552cdd9842ba3676ce16",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-xiaoma-live"
+    },
+    {
+      "name": "吉林生活",
+      "group": "地方频道",
+      "url": "http://107.150.60.122/live/jlsh.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "e5ef0ef34c18663c70577edf7d7a6b40864ed89efcc6ffd4c765e0bcfcb3a5e0",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-yifa-tv"
+    },
+    {
+      "name": "吉林都市",
+      "group": "地方频道",
+      "url": "http://107.150.60.122/live/jlds.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "62ea9873c927efa2ee681a898ff722583a888173ae2b2bc5b1c3c9ab8565a69e",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-yifa-tv"
+    },
+    {
+      "name": "哈尔滨新闻综合",
+      "group": "地方频道",
+      "url": "https://stream.hrbtv.net/xwzh/playlist.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "709d6062237aaf7065927e3d7e4bb2d6fda8373b35722e24c7a20652034b92a1",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-mlzlzj-tv"
+    },
+    {
+      "name": "哈尔滨生活",
+      "group": "地方频道",
+      "url": "https://stream.hrbtv.net/shpd/playlist.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "01863fa8c6116ced9454b76d103098688f03ca40740d5a2640860bdf356655c5",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-mlzlzj-tv"
+    },
+    {
+      "name": "天津体育",
+      "group": "地方频道",
+      "url": "http://192.151.150.154/live/tjtv5.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "be447057a5f3ccde3bb1c485859bc4b3ab34c684e6a2ad93684e9843e9e6981c",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-shandong-difang"
+    },
+    {
+      "name": "天津体育",
+      "group": "地方频道",
+      "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=tjtv5",
+      "tvg_id": "天津体育",
+      "url_fingerprint": "c98ba0f7a8a29feb39af9f2c13f7d52a7d35fca0228aab982b8c17c7919e7712",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-guovin-iptv"
+    },
+    {
+      "name": "天津教育",
+      "group": "地方频道",
+      "url": "http://192.151.150.154/live/tjtv6.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "900db6067ce173f4274ab53b0e4ee14ce47af33766e653256fd3340714589718",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-shandong-difang"
+    },
+    {
+      "name": "天津文艺",
+      "group": "地方频道",
+      "url": "http://192.151.150.154/live/tjtv2.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "3f5abfa1ca5dcbf214c35a27dc8cc65d416920667921402d9ab9c584f42cd7d5",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-shandong-difang"
+    },
+    {
+      "name": "天津新闻",
+      "group": "地方频道",
+      "url": "http://192.151.150.154/live/tjtv1.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "7e9d719ba224e1fea348871bcd1346a2f618cee0c4579e55cdd11f595079048b",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-shandong-difang"
+    },
+    {
+      "name": "天津都市",
+      "group": "地方频道",
+      "url": "http://192.151.150.154/live/tjtv4.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "e399e5e3f6e6712c0fb407ad80a42126e4b35e484656b7865599d68a518b450e",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-shandong-difang"
+    },
+    {
+      "name": "山东教育",
+      "group": "地方频道",
+      "url": "http://dassby.qqff.top:99/live/山东教育卫视/index.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "9d72b71010ea374950c12d7e24f6353a552bfe7ff8df2ba45f415adbf318261c",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-suxuang-ipv4"
+    },
+    {
+      "name": "山西文体生活",
+      "group": "地方频道",
+      "url": "http://113.26.251.182:8009/hls/23/index.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "224099425efe6555746e0fb169b023505cebe95f1ac31f774e854878efbab215",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-xiaoma-live"
+    },
+    {
+      "name": "山西社会与法治",
+      "group": "地方频道",
+      "url": "http://113.26.251.182:8009/hls/22/index.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "dd085c20fa096123702e35a69ed91717f42331751d924a575897026c21f3ed70",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-xiaoma-live"
+    },
+    {
+      "name": "广东少儿",
+      "group": "地方频道",
+      "url": "http://gmxw.7766.org:808/hls/175/index.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "efee6c2d12fdcee84d3c8c82ff81e9a34c8d55f2f5a2fdf6069d3359d5dccbb1",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-yoursmile-live"
+    },
+    {
+      "name": "广西新闻",
+      "group": "地方频道",
+      "url": "http://107.150.60.122/live/gxxw.m3u8",
+      "tvg_id": "广西新闻",
+      "url_fingerprint": "67ca1b2f897260b1b1076938ce9959eb6d369b03ea2491ea993e63a98f801db1",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-guovin-iptv"
+    },
+    {
+      "name": "广西综艺旅游",
+      "group": "地方频道",
+      "url": "http://107.150.60.122/live/gxzy.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "820aa2ae7e01c8fddf7ae3b978aaa0e1606aef00201e66394d38c20813178658",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-xiaoma-live"
+    },
+    {
+      "name": "广西都市",
+      "group": "地方频道",
+      "url": "http://107.150.60.122/live/gxds.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "502061276e35bf4ca67ab19151c063da5cb5b3c545e6dc9ea8ed18ecbaed25e3",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-xiaoma-live"
+    },
+    {
+      "name": "延边朝鲜语综合",
+      "group": "地方频道",
+      "url": "https://srs.iyb983.cn/video/ybtv1/index.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "7c2aa780f5d8c720dd6a0944d5012705a6e7a02f51153e3cb8256ed88e1fda3b",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "live-ccsh-iptv"
+    },
+    {
+      "name": "延边汉语综合",
+      "group": "地方频道",
+      "url": "https://srs.iyb983.cn/video/ybtv2/index.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "ff488b0161e6eb53608a70da97ec8961177f4f520f5a3f0ff7672e10d7199816",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "live-ccsh-iptv"
+    },
+    {
+      "name": "徐州公共频道",
+      "group": "地方频道",
+      "url": "http://stream3.huaihai.tv/xz4t/sd/live.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "da2513254c2a5496e45829c15d807b57e7ba7788e049c76fc1dc550093a340b5",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-zhoujck-ext-mobile"
+    },
+    {
+      "name": "徐州经济生活",
+      "group": "地方频道",
+      "url": "http://stream3.huaihai.tv/xz2t/sd/live.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "2f8264edb9626f551e262da989a5b746e5e0d801f4b8611386dce7b57f086a73",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-zhoujck-ext-mobile"
+    },
+    {
+      "name": "拉萨汉语综合",
+      "group": "地方频道",
+      "url": "http://file.lasatv.cn/cms/videos/nmip-media/channellive/channel1/playlist.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "33d922318c0847dc7f8051394701a5a058c188d0fce6619483b5ccd89ed4d724",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-xiaoma-live"
+    },
+    {
+      "name": "杭州萧山综合",
+      "group": "地方频道",
+      "url": "http://l.cztvcloud.com/channels/lantian/SXxiaoshan3/720p.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "aa06873a9e8da7fe562b8347216e4f4631c111b39722679848aaac8f47f5e1d7",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "汕尾文化生活",
+      "group": "地方频道",
+      "url": "http://xhyx.gz.cn:1698/hls/61/index.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "ed5bf20d9d258cb65925d90c4f1d26e1b34f1b6eeb68e43b1c1ed2f58246134e",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "江西公共农业",
+      "group": "地方频道",
+      "url": "http://192.151.150.154/live/jxtv5.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "0dd39eb4c139e478ad739ac09bdb57bb1859d6bb372ca0d2bf59eae83c24bb00",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-shandong-difang"
+    },
+    {
+      "name": "江西少儿家庭",
+      "group": "地方频道",
+      "url": "http://107.150.60.122/live/jxtv6.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "c51ba1a7923e46e2619605d6340154533084afd6d67b681016605d3e15f91976",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-yifa-tv"
+    },
+    {
+      "name": "江西新闻频道",
+      "group": "地方频道",
+      "url": "http://107.150.60.122/live/jxtv7.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "6012ad6b77ab8003438d8d7645f9f82101d20262668295b5caef9d08cb3021c5",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-yifa-tv"
+    },
+    {
+      "name": "江西经济生活",
+      "group": "地方频道",
+      "url": "http://192.151.150.154/live/jxtv3.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "87cce8837227fc816e61e9ac4c8bf00d5790758ee70d1d5932adfd007ea6aaef",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-shandong-difang"
+    },
+    {
+      "name": "江西都市频道",
+      "group": "地方频道",
+      "url": "http://192.151.150.154/live/jxtv2.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "2765c50bd6a6d4df71b86d2bbcfec8be6e3537daa3006081c6b61d886e5a9a4b",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-shandong-difang"
+    },
+    {
+      "name": "江西陶瓷频道",
+      "group": "地方频道",
+      "url": "http://192.151.150.154/live/jxtv10.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "ebaed493ef2fee671593067cfae398a40ca8f5002c9ef7af081fc8498a94ae65",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-shandong-difang"
+    },
+    {
+      "name": "浙江少儿",
+      "group": "地方频道",
+      "url": "https://ali-m-l.cztv.com/channels/lantian/channel008/1080p.m3u8",
+      "tvg_id": "浙江少儿",
+      "url_fingerprint": "c423829b1247ae1354b629a9400785687f2d514ad3322064b1cd739780b5c06a",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "浙江教育",
+      "group": "地方频道",
+      "url": "http://ali-m-l.cztv.com/channels/lantian/channel04/720p.m3u8",
+      "tvg_id": "浙江教育",
+      "url_fingerprint": "7183dbc8d3ff98901e697aa828a1fc298a0c612cebf2368cfed1ad3c91c5c570",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "浙江新闻",
+      "group": "地方频道",
+      "url": "https://ali-m-l.cztv.com/channels/lantian/channel007/1080p.m3u8",
+      "tvg_id": "浙江新闻",
+      "url_fingerprint": "363b7d6b752a8ecfcab67614b394f0bb822921d4ec657174a23291483962dbc6",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "浙江生活",
+      "group": "地方频道",
+      "url": "https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8\\r\\n",
+      "tvg_id": "",
+      "url_fingerprint": "acad708fbb4eaea52cf4e38b3e33a0089f861a1844b700793a161d3160cb1334",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-mlzlzj-tv"
+    },
+    {
+      "name": "浙江经济",
+      "group": "地方频道",
+      "url": "http://ali-m-l.cztv.com/channels/lantian/channel03/720p.m3u8",
+      "tvg_id": "浙江经济",
+      "url_fingerprint": "445c88d8335f1f7231ee1bf3734e58c895e2cb58caa9d585803903e8b7a3492a",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "浙江钱江频道",
+      "group": "地方频道",
+      "url": "http://ali-m-l.cztv.com/channels/lantian/channel02/1080p.m3u8",
+      "tvg_id": "1",
+      "url_fingerprint": "92d8cf1dfce0b529ae2477459073268c48b2ca309c524d5d929410b278310278",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "live-zhi35-iptv"
+    },
+    {
+      "name": "温州新闻综合",
+      "group": "地方频道",
+      "url": "https://ali-xwl.cztv.com/live/wenzhouds.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "a604a717840c258641b3a842819ad81f2caabe15d24900dc32597e8a59b30217",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "湛江新闻",
+      "group": "地方频道",
+      "url": "http://14.157.24.38:2345/rtp/239.77.0.141:5146",
+      "tvg_id": "",
+      "url_fingerprint": "a76d6ba317b2e4b4135e2be84913cd1489b7578deff374fb19a0e2d915555e11",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-vinkerq-iptv"
+    },
+    {
+      "name": "福建少儿",
+      "group": "地方频道",
+      "url": "http://183.250.156.180:9999/newlive/live/hls/26/live.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "388a8758f537391d3919a75fa370bf3786d07847f4962ca4f6d99c1428178800",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-suxuang-ipv4"
+    },
+    {
+      "name": "福建经济",
+      "group": "地方频道",
+      "url": "http://183.250.156.180:9999/newlive/live/hls/25/live.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "1984b2f745725790ff9b97b557ad989a8da082980678c7374d9d92f173542d59",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-mlzlzj-tv"
+    },
+    {
+      "name": "福建综合",
+      "group": "地方频道",
+      "url": "http://8.138.7.223/tv/fjtv1.php?id=fjzh",
+      "tvg_id": "",
+      "url_fingerprint": "bc2b6231d18267855bf31c3bd71b42b4860fa7424d14cdcce1162f5c9ff4d1f1",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-suxuang-ipv4"
+    },
+    {
+      "name": "肇庆综合",
+      "group": "地方频道",
+      "url": "http://14.157.24.38:2345/rtp/239.253.43.1:5146",
+      "tvg_id": "",
+      "url_fingerprint": "799a205b0c0bc0e93371a176f0fd047aacede7542973d808eed0a5eddeabb757",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-xiaoma-live"
+    },
+    {
+      "name": "荆门公共",
+      "group": "地方频道",
+      "url": "http://stream.jmtv.com.cn/ngpd/sd/live.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "ccf09697d06f30054366025663dbf8e22d2424447a58407b4ff145ef570075a7",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-xiaoma-live"
+    },
+    {
+      "name": "西安新闻",
+      "group": "地方频道",
+      "url": "http://112.46.105.20:8009/hls/28/index.m3u8",
+      "tvg_id": "西安新闻",
+      "url_fingerprint": "9fa134ad604d8df3b83c81ec8280863de3816285c78296c556624d790551cd3e",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "西安都市",
+      "group": "地方频道",
+      "url": "http://112.46.105.20:8009/hls/29/index.m3u8",
+      "tvg_id": "西安都市",
+      "url_fingerprint": "b0a63cb0e465c9c70d6d825c5b8afc2ce0eee1f60a6d5cf681505807c832dd6c",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "live-zhi35-iptv"
+    },
+    {
+      "name": "辽宁体育",
+      "group": "地方频道",
+      "url": "http://dassby.qqff.top:99/live/辽宁体育/index.m3u8",
+      "tvg_id": "辽宁体育",
+      "url_fingerprint": "958e31dd65a759f8d299daae852c2f93b7354fee63e61c01141bf0d91f7bb9ca",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "辽宁公共",
+      "group": "地方频道",
+      "url": "http://dassby.qqff.top:99/live/辽宁公共/index.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "549bf66a584aca6dd086f872918b55a4d5b7c28f0c1f330fa5e20bcc2bcddee0",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-suxuang-ipv4"
+    },
+    {
+      "name": "辽宁生活",
+      "group": "地方频道",
+      "url": "http://dassby.qqff.top:99/live/辽宁生活/index.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "a38a40d285d6e27574f883f08ae5b4b33b11a3c90f02851421be34ebcfe4e841",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-suxuang-ipv4"
+    },
+    {
+      "name": "辽宁经济",
+      "group": "地方频道",
+      "url": "http://dassby.qqff.top:99/live/辽宁经济/index.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "58337010f37b5daee524b2136b76db2f500a34074e61afd5e6961f4d0b900810",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-mlzlzj-tv"
+    },
+    {
+      "name": "辽宁都市",
+      "group": "地方频道",
+      "url": "http://dassby.qqff.top:99/live/辽宁都市/index.m3u8",
+      "tvg_id": "辽宁都市",
+      "url_fingerprint": "b751b43077137c11d16bc2d65818f2d612982b43c1ea3f0f1466dd0e8d8d6ef5",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-guovin-iptv"
+    },
+    {
+      "name": "邯郸公共",
+      "group": "地方频道",
+      "url": "https://jwcdnqx.hebyun.com.cn/live/hdgg/1500k/tzwj_video.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "4f6b20b1b08778c35d2265b020edf3bd64fc91a8abd9b743addcc0d58c342306",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-xiaoma-live"
+    },
+    {
+      "name": "邯郸新闻",
+      "group": "地方频道",
+      "url": "https://jwcdnqx.hebyun.com.cn/live/hdxwzh/1500k/tzwj_video.m3u8",
+      "tvg_id": "邯郸新闻综合",
+      "url_fingerprint": "1c77448b4263c050c4016d23480a7165d8c695d67dd21a0117ea280b6398c968",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-guovin-iptv"
+    },
+    {
+      "name": "邯郸科技教育",
+      "group": "地方频道",
+      "url": "https://jwcdnqx.hebyun.com.cn/live/hdkj/1500k/tzwj_video.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "05f84f22318cdc17038f176520399244ebd9182f4ea1731d6ce4e75192b6515e",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-suxuang-ipv4"
+    },
+    {
+      "name": "陕西新闻资讯",
+      "group": "地方频道",
+      "url": "http://112.46.105.20:8009/hls/18/index.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "63d39c54f731808122d4cf8947d3c88c18e7bd4fa9e71d4ba78e59d3728eae33",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-xhz-live"
+    },
+    {
+      "name": "陕西都市青春",
+      "group": "地方频道",
+      "url": "http://112.46.105.20:8009/hls/19/index.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "7f07fe9d88dc0fca1bd29963385e08f38a92c17eb37106eef03300ffa4fee7c5",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-xhz-live"
+    },
+    {
+      "name": "韶关综合",
+      "group": "地方频道",
+      "url": "http://14.145.143.166:14022/rtp/239.77.0.117:5146",
+      "tvg_id": "",
+      "url_fingerprint": "022cbabf0cec2e7f4732401a1f3f7b5c96e772bfd9a785271a21bc2993326bb4",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-yifa-tv"
+    },
+    {
+      "name": "黑龙江都市",
+      "group": "地方频道",
+      "url": "https://idclive.hljtv.com:4430/live/dushi_hd.m3u8",
+      "tvg_id": "黑龙江都市",
+      "url_fingerprint": "1da0549aead321cdf29464b2ad0b867932754c3cc961c6addd1358f4bccc6cb0",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "CHC动作电影",
+      "group": "特色频道",
+      "url": "http://107.150.60.122/live/chcdz.m3u8",
+      "tvg_id": "CHC动作电影",
+      "url_fingerprint": "00584602a54fd518c8de1f68fba7a8c7526a6d06467985dfdf0e1dd57b3b76fc",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-guovin-iptv"
+    },
+    {
+      "name": "CHC动作电影",
+      "group": "特色频道",
+      "url": "http://dassby.qqff.top:99/live/CHC动作电影/index.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "dbb5fee3d5176e1ddb03f33a954e68d6c89d19b6117475eacd7e379d5d83dab6",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "CHC家庭影院",
+      "group": "特色频道",
+      "url": "http://107.150.60.122/live/chcjt.m3u8",
+      "tvg_id": "CHC家庭影院",
+      "url_fingerprint": "11e1086b16504eeecaa77b0ddeb1308aefc0e6de9adf9f1c3a3c1b26d91bc737",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-guovin-iptv"
+    },
+    {
+      "name": "CHC家庭影院",
+      "group": "特色频道",
+      "url": "http://dassby.qqff.top:99/live/CHC家庭影院/index.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "4365a293754362f84a745fe4e1b733b743d9f4d4993cd487f690327309c40aa6",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "CHC高清电影",
+      "group": "特色频道",
+      "url": "http://dassby.qqff.top:99/live/CHC高清/index.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "e26a2075caced20a9fbcdcc119b94c5dedd60fc71c09333e560bcc9a49530413",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-mlzlzj-tv"
+    },
+    {
+      "name": "FZTV-1 News 新闻综合频道",
+      "group": "特色频道",
+      "url": "http://live.zohi.tv/video/s10001-fztv-1/index.m3u8",
+      "tvg_id": "FZTV1.cn",
+      "url_fingerprint": "1b31923a750663b489bcd1fccd699540a3321e3762be2d7d0e977d0a0165d38f",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "free-tv-global-playlist"
+    },
+    {
+      "name": "FZTV-4 Children 少儿频道",
+      "group": "特色频道",
+      "url": "http://live.zohi.tv/video/s10001-fztv-4/index.m3u8",
+      "tvg_id": "FZTVkids.cn",
+      "url_fingerprint": "a66da25422fb781c54ceed84277ab24f7a41efc1037ba73020155d0e96134556",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "free-tv-global-playlist"
+    },
+    {
+      "name": "Animax Asia Taiwan",
+      "group": "港澳台",
+      "url": "http://125.227.210.55:3056/VideoInput/play.ts",
+      "tvg_id": "AnimaxAsia.sg@Taiwan",
+      "url_fingerprint": "9053f77a3d3f91b51b680165efd369422a2f0c84850a0051f38114944a919524",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "iptv-org-global"
+    },
+    {
+      "name": "Beautiful Life TV",
+      "group": "港澳台",
+      "url": "https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/playlist.m3u8",
+      "tvg_id": "BeautifulLifeTV.tw@SD",
+      "url_fingerprint": "63206b269a028bb5bb70fae63f5b1af77b263528228483615bf1bbfba7fb2142",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "iptv-org-global"
+    },
+    {
+      "name": "Bloomberg",
+      "group": "港澳台",
+      "url": "https://bloomberg.com/media-manifest/streams/aus.m3u8",
+      "tvg_id": "Bloomberg",
+      "url_fingerprint": "7773cd3f6619f34fbeaad426b77d50e87b0830c8488b3dbafce7603bd64cf362",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "Bloomberg TV Asia",
+      "group": "港澳台",
+      "url": "https://bloomberg.com/media-manifest/streams/asia-event.m3u8",
+      "tvg_id": "Bloomberg TV Asia",
+      "url_fingerprint": "24bb773408d0d0beff5479fc32a34e8090ff7dba1b1a3cacd40b44c1fc1902f2",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "Discovery Asia Taiwan",
+      "group": "港澳台",
+      "url": "http://125.227.210.55:1004/VideoInput/play.ts",
+      "tvg_id": "DiscoveryAsiaTaiwan.tw@SD",
+      "url_fingerprint": "1276549d185f8d110adbd0369eb145b93aedad5a0862a6e60f59771b3fb913e1",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "iptv-org-global"
+    },
+    {
+      "name": "HISTORY",
+      "group": "港澳台",
+      "url": "http://37.27.111.214:8080/live/27/hls.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "891805cda6d13b6b6e2dcd22279ca5a6d781418b96e418a66ad2f243468e0809",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "Hakka TV",
+      "group": "港澳台",
+      "url": "https://h5cul1yar48um3t.wcetv.com/hls/hakkatv.m3u8",
+      "tvg_id": "HakkaTV.tw@SD",
+      "url_fingerprint": "9f49ce4f1fd44bc7e1119809d1e4d3cc146b0ad1024940ae03e48a0151b11439",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "iptv-org-global"
+    },
+    {
+      "name": "NHK World-Japan",
+      "group": "港澳台",
+      "url": "https://cdn.pishow.tv/ott/live/455/master.m3u8",
+      "tvg_id": "NHK WorldJapan",
+      "url_fingerprint": "245aedf02646503be57e41dbba92976d46a62cf8867e0c33ea1d66a4c4bde97c",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "Nick Jr",
+      "group": "港澳台",
+      "url": "https://streaming.onnethn.com/NICK_JR/playlist.m3u8",
+      "tvg_id": "Nick Jr",
+      "url_fingerprint": "8375bcc9ba3fe160113b7991484ced043a56ef5895e19b5c6893a410760e3a1c",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "Pet Club TV",
+      "group": "港澳台",
+      "url": "https://petclub-samsungaus.amagi.tv/playlist.m3u8",
+      "tvg_id": "PetClubTV.hk@SD",
+      "url_fingerprint": "f0c8e27a669b084ae20898b87048c76bac74a7af5aa442fc53b0b0109ad5f367",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "iptv-org-global"
+    },
+    {
+      "name": "RTHK TV 31",
+      "group": "港澳台",
+      "url": "https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8",
+      "tvg_id": "RTHKTV31.hk",
+      "url_fingerprint": "7705ddf887add3c328d7903befb293d1c4c2ca82c93b3e0c4770d82d5fb00484",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "free-tv-global-playlist"
+    },
+    {
+      "name": "RTHK TV 32",
+      "group": "港澳台",
+      "url": "https://rthktv32-live.akamaized.net/hls/live/2036819/RTHKTV32/master.m3u8",
+      "tvg_id": "RTHKTV32.hk",
+      "url_fingerprint": "8829f66e1ad60f47e4f83c850e070000e7c8fb539d1c7b62aad0f5aa3d5f8cfd",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "free-tv-global-playlist"
+    },
+    {
+      "name": "TTV News",
+      "group": "港澳台",
+      "url": "https://live.wcetv.com/hls/master-ttvnews.m3u8",
+      "tvg_id": "TTV News",
+      "url_fingerprint": "f2758381083b07faad5a2927c7bb516b8f969cbe2a503e0e9eaf5dee1973dcd6",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "TV8",
+      "group": "港澳台",
+      "url": "https://1740288887.rsc.cdn77.org/1740288887/index.m3u8",
+      "tvg_id": "TV8",
+      "url_fingerprint": "3d0cc2648dc4064f03ae6b096d48b068cdf84fcd08b6b1f07216f41f89a9e879",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "TVBPearl",
+      "group": "港澳台",
+      "url": "https://cdn.qd.je/163189/mztvtt",
+      "tvg_id": "",
+      "url_fingerprint": "31d18837867d6535cd4c5c00e8046624af1012c732f8c3c2668cd118f3067c8c",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "live-ccsh-iptv"
+    },
+    {
+      "name": "TVBS",
+      "group": "港澳台",
+      "url": "http://61.221.215.25:8800/hls/9/index.m3u8",
+      "tvg_id": "TVBS",
+      "url_fingerprint": "d282191abe2c9e2844097fceb1ac23834514e311c37a1f5b58e23cfedf386214",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "TVB亚洲武侠",
+      "group": "港澳台",
+      "url": "https://cc.123.rr.kg/163189/yzwx",
+      "tvg_id": "",
+      "url_fingerprint": "a77cb93f64638968fd6460ec2de651fd7d46f8eaaf2e594d30c2dd65b8cdd0c9",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-xiaoma-live"
+    },
+    {
+      "name": "TVB娱乐新闻台",
+      "group": "港澳台",
+      "url": "https://cc.123.rr.kg/163189/ylxw",
+      "tvg_id": "",
+      "url_fingerprint": "ed85c4e6538e2b77bc3da923c9fa04f9c7902f9f395667a1c415af0d8d4fb159",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-xiaoma-live"
+    },
+    {
+      "name": "TVB星河",
+      "group": "港澳台",
+      "url": "https://live.metshop.top/huya/23734169",
+      "tvg_id": "TVB星河",
+      "url_fingerprint": "2fd2f0bfc83265255eb719338366cf56de6f844f39fb8bb10b082f95ff4b37ef",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "ViuTV",
+      "group": "港澳台",
+      "url": "http://php.jdshipin.com/TVOD/iptv.php?id=viutv",
+      "tvg_id": "ViuTV.hk@SD",
+      "url_fingerprint": "a8e842f81188f0fd8ca63cb34f44d489c4f2177bea3d20084b397d8428049a7c",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "iptv-org-global"
+    },
+    {
+      "name": "Viutv",
+      "group": "港澳台",
+      "url": "http://r.jdshipin.com/TcKr2",
+      "tvg_id": "Viutv",
+      "url_fingerprint": "1898f12ff9474d0c8e503de92096c3a8e938c4693a625aa4ecac1203ae9b4da0",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "tvN",
+      "group": "港澳台",
+      "url": "http://tvn.obix.tv:1935/TVN/CH14.stream_720p/playlist.m3u8",
+      "tvg_id": "tvN",
+      "url_fingerprint": "7969eaa1704e832841c476781af943417d96454ad5798119496e6976158d7649",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "三立戏剧",
+      "group": "港澳台",
+      "url": "http://61.221.215.25:8800/hls/41/index.m3u8",
+      "tvg_id": "三立戏剧",
+      "url_fingerprint": "23a79084dfa3bffaae1bc25b3000d19e0d014418e21b2916de9b8b679477a1c3",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "东森新闻",
+      "group": "港澳台",
+      "url": "http://211.72.174.95:8138/0.ts",
+      "tvg_id": "",
+      "url_fingerprint": "9c59cc11f4c101de3304acfa815d4af1a26406f5b00b28899154266bf5dfb466",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "东森新闻美洲",
+      "group": "港澳台",
+      "url": "http://38.64.72.148:80/hls/modn/list/2015/chunklist0.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "4f127ea5a804654aeb00527ce585596ec46e19d108bbb4b657eb8c254fc3949e",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "东森美洲2",
+      "group": "港澳台",
+      "url": "http://38.64.72.148:80/hls/modn/list/2015/chunklist1.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "3922540a5004d68e8899110f2fc31545296cde8143d04144a48781ee6c247c82",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "中天亚洲台",
+      "group": "港澳台",
+      "url": "http://50.7.233.114:8278/ctiasia_twn/playlist.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "ed441d06b3a265dd1833c8d50ee2b123617d625d44ea05646db5c2a2295a8446",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "live-ccsh-iptv"
+    },
+    {
+      "name": "中天娱乐",
+      "group": "港澳台",
+      "url": "http://61.221.215.25:8800/hls/47/index.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "f4c219405626ace3d37fc2ee66bd5492871017816f5243131ada65dba122bd33",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "中视箐采",
+      "group": "港澳台",
+      "url": "http://167.88.62.43:64009/0.ts",
+      "tvg_id": "",
+      "url_fingerprint": "61fd46fa887defec4306787921c3a036b0673d2b97972137b5e6aac6ba04ed16",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-yifa-tv"
+    },
+    {
+      "name": "中视经典",
+      "group": "港澳台",
+      "url": "http://167.88.62.43:64008/0.ts",
+      "tvg_id": "",
+      "url_fingerprint": "6298ce16a340e96928623b3bf60be4b912031194b12b1919c876b470f8405f92",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "公视",
+      "group": "港澳台",
+      "url": "http://211.72.174.95:8116/0.ts",
+      "tvg_id": "",
+      "url_fingerprint": "91e41482ee8ff206b7f8094c9ac4adaaf7dd3d56d2c139447c229a0282c1143c",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "凤凰香港",
+      "group": "港澳台",
+      "url": "http://43.152.224.209/qctv.fengshows.cn/live/0701phk72.flv",
+      "tvg_id": "凤凰香港",
+      "url_fingerprint": "052d52487babb206510003717d2026e898b58f82ffc410eba2ededdfc879374a",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-guovin-iptv"
+    },
+    {
+      "name": "凤凰香港480p",
+      "group": "港澳台",
+      "url": "http://ccav.zone.id/php/fh.php?id=3",
+      "tvg_id": "",
+      "url_fingerprint": "2390ebe4716b330b34423bb564b71675e3494c96e2792c84039e21f160923e9f",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-yifa-tv"
+    },
+    {
+      "name": "台视",
+      "group": "港澳台",
+      "url": "http://38.64.72.148/hls/modn/list/4013/chunklist1.m3u8",
+      "tvg_id": "台视",
+      "url_fingerprint": "c5bf409aaa39035394fa57ed47a83c5fce2b613246c986ec8476be43c144e7f8",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "寰宇新闻",
+      "group": "港澳台",
+      "url": "http://128.14.206.166/pull-f5.flive.douyincdn.com/live/hyxw.flv",
+      "tvg_id": "",
+      "url_fingerprint": "53e3304811f6cf5a85260f32a13f1c0900b77821d9489645212fae06ee9adbbd",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "東森綜合2台",
+      "group": "港澳台",
+      "url": "https://h5cdn3.kylintv.tv/live/ebcvtv_iphone.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "a4d44a53848ca3491b5ed9067689c09bbb426937301f17f67e2448f4f2ab5b0a",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "東森美洲",
+      "group": "港澳台",
+      "url": "http://38.64.72.148/hls/modn/list/2016/playlist.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "c8dfe0fe14fa34b7a23746853ee6bf9376f8ac88c0b38db09513ba45a3c7b6b8",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "東森美洲衛視",
+      "group": "港澳台",
+      "url": "http://38.64.72.148/hls/modn/list/2015/playlist.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "f53a65ebffd249da58a566bfb9eb1fbb07075232e91ebc2cacd44517722c0545",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "東森超視美洲台",
+      "group": "港澳台",
+      "url": "http://38.64.72.148/hls/modn/list/2013/playlist.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "11b2e378f942c8df0bf829d0713f0bee816274fa54cbee38dd5a1806a6e4ab3b",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "民视",
+      "group": "港澳台",
+      "url": "http://211.72.174.95:8115/0.ts",
+      "tvg_id": "",
+      "url_fingerprint": "077b020e67391add63cc904d8f6d8aee25807ce48f846db192e3b854c3d8ebd8",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "民视台湾台",
+      "group": "港澳台",
+      "url": "http://50.7.233.114:8278/ftvtaiwan_twn/playlist.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "1f447a00ae13a6d48331ddb12f153fce5568f69cd2186ebc87fe91a511dfc90e",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "live-ccsh-iptv"
+    },
+    {
+      "name": "民视新闻",
+      "group": "港澳台",
+      "url": "http://38.64.72.148:80/hls/modn/list/4012/chunklist1.m3u8",
+      "tvg_id": "民视新闻",
+      "url_fingerprint": "06a90d872e026d1dfc162c7599aa5babd07acdb8303b34840bf156c67f894660",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "港台电视34",
+      "group": "港澳台",
+      "url": "https://rthktv34-live.akamaized.net/hls/live/2101642/RTHKTV34/stream05/streamPlaylist.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "4d00ccf3793697e90f056ebecf2ff631f0d220fc3b7943d885cd3404a2221621",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-xiaoma-live"
+    },
+    {
+      "name": "漢天衛視",
+      "group": "港澳台",
+      "url": "http://38.64.72.148/hls/modn/list/4025/playlist.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "4492d83840383972fd5c5459c1e7a5d396178876d7207af542f4043fb8e5ef27",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "澳视澳门",
+      "group": "港澳台",
+      "url": "https://cc.123.rr.kg/163189/asam",
+      "tvg_id": "",
+      "url_fingerprint": "b614045b1ff21348796cba2f208701cc2c16a424e32e8e55080256f4bd35a5f6",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-suxuang-ipv4"
+    },
+    {
+      "name": "澳门体育",
+      "group": "港澳台",
+      "url": "https://cc.123.rr.kg/163189/amty",
+      "tvg_id": "",
+      "url_fingerprint": "50de13e6b96a0c1dce2c36cec49371ab7f5944911a987e6a11a61a8b998f4d1f",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-yifa-tv"
+    },
+    {
+      "name": "澳门综艺",
+      "group": "港澳台",
+      "url": "https://cc.123.rr.kg/163189/amzy",
+      "tvg_id": "",
+      "url_fingerprint": "4fb24d3637e8a7d1f72ee4f8af8eaf2d348796d051322343ea41b6f55b36e211",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-yifa-tv"
+    },
+    {
+      "name": "澳门莲花",
+      "group": "港澳台",
+      "url": "https://cc.123.rr.kg/163189/amlh",
+      "tvg_id": "",
+      "url_fingerprint": "f16b99b62466c5faf65746ce5adf54f1960d261f7e0fae06ee0edfbbf84d77c0",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-xiaoma-live"
+    },
+    {
+      "name": "澳门资讯",
+      "group": "港澳台",
+      "url": "https://live5.tdm.com.mo/ch5/info_ch5.live/playlist.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "f8f7a2fc82cc0def2c761dcb17af898ecbfb60b804e33f8c202dcc81c8672a24",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "环球电视",
+      "group": "港澳台",
+      "url": "http://utv1.hqtvzb.com:9999/hls/world.m3u8",
+      "tvg_id": "环球电视",
+      "url_fingerprint": "920c470da7d878ea53c6b6e71e8e4ae5d35eec660677c98b0ed45d999cb94ec7",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "生命电视",
+      "group": "港澳台",
+      "url": "http://61.216.67.119:1935/lifetv/lifetv.stream/manifest.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "1c6f6280737f02a8753f673e3596ff661fe2e62b4a773c720121038b5b8fdb90",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "纬来精彩台",
+      "group": "港澳台",
+      "url": "http://61.221.215.25:8800/hls/48/index.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "b56a6e98cc7e4b7b498eea28f6c47c46e9ffe91e1e3adb9e5ad3ebc12cb1ca6b",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "live-ccsh-iptv"
+    },
+    {
+      "name": "纬来育乐台",
+      "group": "港澳台",
+      "url": "https://live.catvod.com/live.php?id=videolandmax",
+      "tvg_id": "",
+      "url_fingerprint": "25b94b295000f5fa7df4331c793cead92ecf7a978b4c416d9fdceef5cd8ce71b",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "live-ccsh-iptv"
+    },
+    {
+      "name": "美亚C+",
+      "group": "港澳台",
+      "url": "http://ottproxy2.ist.ooo/livehls/MOB-U1-NO/03.m3u8",
+      "tvg_id": "美亚C+",
+      "url_fingerprint": "839cf22e357d2557c6594d01d8feaa7b0eea04990afb41d8c7f8204868493748",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "美食星球",
+      "group": "港澳台",
+      "url": "http://167.88.62.43:64017/0.ts",
+      "tvg_id": "",
+      "url_fingerprint": "67042b4f9aa2310c28a2669f714a9e503fa11f26c6885a264ae8592a5e31e41f",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-yifa-tv"
+    },
+    {
+      "name": "非凡新闻",
+      "group": "港澳台",
+      "url": "http://167.88.62.43:64018/0.ts",
+      "tvg_id": "",
+      "url_fingerprint": "3111ce0b2b0de9350fc0ea9769daa85424ab1c6cb23e1fe49de6283cb103338e",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-youhun-zb"
+    },
+    {
+      "name": "香港33台",
+      "group": "港澳台",
+      "url": "https://rthktv33-live.akamaized.net/hls/live/2101641/RTHKTV33/stream03/streamPlaylist.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "4e8089cba54cd639c05369bfa3fa400c13dd355d9e539c3c11cccc386aa35d38",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-yifa-tv"
+    },
+    {
+      "name": "香港34台",
+      "group": "港澳台",
+      "url": "https://rthktv34-live.akamaized.net/hls/live/2101642/RTHKTV34/stream02/streamPlaylist.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "2a86dda5fcc5dc8ce37d466beb6957082c06405c5c383896b163f19e3255f468",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-yifa-tv"
+    },
+    {
+      "name": "香港C+",
+      "group": "港澳台",
+      "url": "http://ottproxy2.ist.ooo/livehls/MOB-U1-NO/index.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "53a91c575cd621d6559485ce76498134cae9c75cb3e98037629c873b807df6b8",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-yifa-tv"
+    },
+    {
+      "name": "香港卫视",
+      "group": "港澳台",
+      "url": "https://piccpndali.v.myalicdn.com/audio/xianggangweishi_2.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "e3eb1f79a0b3787bfe02f1caee4310f2813a6a7179964c27da58070214ee2c7c",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-mlzlzj-tv"
+    },
+    {
+      "name": "香港电台普通話台",
+      "group": "港澳台",
+      "url": "http://rthkaudio6-lh.akamaihd.net/i/radiopth_1@355869/master.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "159b1c73602107df783d3eb89cf3cb4c4773cdd4eb86c188fe62f752f6f5b6c4",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-huashi-tv"
+    },
+    {
+      "name": "香港电台第一台",
+      "group": "港澳台",
+      "url": "http://rthkaudio1-lh.akamaihd.net/i/radio1_1@355864/master.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "32846efa8f391816a6f4f13935768955b7f3f2ba14486271dbc2fcfd91c2a7e7",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-huashi-tv"
+    },
+    {
+      "name": "香港电台第三台",
+      "group": "港澳台",
+      "url": "http://rthkaudio3-lh.akamaihd.net/i/radio3_1@355866/master.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "3deac040eed7db5f8490dd981d21f80e68ec750365106d30f00c99897c7952cc",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-huashi-tv"
+    },
+    {
+      "name": "香港电台第二台",
+      "group": "港澳台",
+      "url": "http://rthkaudio2-lh.akamaihd.net/i/radio2_1@355865/master.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "88cac7701d9817d7a40445ab49afe69e7e8e9437e5fcbfd40b59d1ebf5cf99c8",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-huashi-tv"
+    },
+    {
+      "name": "香港电台第五台",
+      "group": "港澳台",
+      "url": "http://rthkaudio5-lh.akamaihd.net/i/radio5_1@355868/master.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "2e29e73948550cabe59b534a63f9e359564d4e6e4d68ee1dd73e5e6725d6e431",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-huashi-tv"
+    },
+    {
+      "name": "香港电台第四台",
+      "group": "港澳台",
+      "url": "http://rthkaudio4-lh.akamaihd.net/i/radio4_1@355867/master.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "3375a0c722fc379186d58d2fb50756681c0fd3445fdaee1dd7c2388bc74ad566",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-huashi-tv"
+    },
+    {
+      "name": "香港第三台",
+      "group": "港澳台",
+      "url": "https://rthkaudio3-lh.akamaihd.net/i/radio3_1@355866/master.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "9dfa71b1201a0da311c5b63595cf65466dcc6440468fcadde4602cb0f160d359",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-yifa-tv"
+    }
+  ]
+}

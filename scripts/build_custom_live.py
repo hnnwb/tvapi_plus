@@ -125,7 +125,7 @@ def safe_url(url: str) -> str:
         return "[REDACTED_URL]"
 
 
-def channel_url_allowed(url: str, reject_vod_path: bool = True) -> tuple[bool, str]:
+def channel_url_allowed(url: str, reject_vod_path: bool = True, strict_path: bool = True) -> tuple[bool, str]:
     if not check_catalog.is_http_url(url):
         return False, "non-http-url"
     parsed = urllib.parse.urlsplit(url)
@@ -151,7 +151,9 @@ def channel_url_allowed(url: str, reject_vod_path: bool = True) -> tuple[bool, s
     decoded_path = urllib.parse.unquote(parsed.path)
     if any(segment in {".", ".."} for segment in decoded_path.split("/")):
         return False, "path-traversal-segment"
-    if any(sensitive_path_segment(part) for part in decoded_path.split("/") if part):
+    # HLS children (variant/segment/init-map) legitimately carry hash-like path
+    # segments; the parent playlist already passed the strict published-URL check.
+    if strict_path and any(sensitive_path_segment(part) for part in decoded_path.split("/") if part):
         return False, "opaque-or-signed-path-segment"
     if parsed.scheme not in {"http", "https"}:
         return False, "unsupported-scheme"
@@ -203,6 +205,10 @@ def parse_m3u(text: str) -> tuple[list[dict], dict]:
             continue
         elif metadata is not None:
             name, attrs = _extinf_fields(metadata)
+            # TVBox line markers look like "https://host/live.m3u8$LR•IPV4•2『线路1』";
+            # the marker is not part of the stream address.
+            if "$" in line:
+                line = line.split("$", 1)[0].strip()
             if name and check_catalog.is_http_url(line):
                 rows.append({"name": name, "url": line, "group": attrs.get("group-title", "") or extgrp,
                              "tvg_id": attrs.get("tvg-id", ""), "logo": attrs.get("tvg-logo", ""),
@@ -842,7 +848,7 @@ def _hls_targets(body: bytes, base_url: str) -> tuple[str | None, str | None, st
             for child in lines[index + 1:]:
                 if not child.startswith("#"):
                     variant = urllib.parse.urljoin(base_url, child)
-                    allowed, _ = channel_url_allowed(variant)
+                    allowed, _ = channel_url_allowed(variant, reject_vod_path=False, strict_path=False)
                     return (variant, None, None, None) if allowed else (None, None, None, "invalid-variant-url")
     init_map = None
     for line in lines:
@@ -851,7 +857,7 @@ def _hls_targets(body: bytes, base_url: str) -> tuple[str | None, str | None, st
             if not match:
                 return None, None, None, "invalid-init-map-tag"
             candidate = urllib.parse.urljoin(base_url, match.group(1))
-            allowed, _ = channel_url_allowed(candidate, reject_vod_path=False)
+            allowed, _ = channel_url_allowed(candidate, reject_vod_path=False, strict_path=False)
             if not allowed:
                 return None, None, None, "invalid-init-map-url"
             init_map = candidate
@@ -866,7 +872,7 @@ def _hls_targets(body: bytes, base_url: str) -> tuple[str | None, str | None, st
     if not segment_lines:
         return None, init_map, None, "media-playlist-without-segment"
     segment = urllib.parse.urljoin(base_url, segment_lines[-1])
-    allowed, _ = channel_url_allowed(segment, reject_vod_path=False)
+    allowed, _ = channel_url_allowed(segment, reject_vod_path=False, strict_path=False)
     if not allowed:
         return None, init_map, None, "invalid-segment-url"
     return None, init_map, segment, None

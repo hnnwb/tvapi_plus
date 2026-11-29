@@ -54,7 +54,66 @@ def _group_counts_from_m3u(path: Path) -> dict[str, int]:
     return counts
 
 
-def publish(input_dir: Path, site_dir: Path) -> dict:
+LOCAL_SNAPSHOT_SCHEMA = 1
+
+
+def load_local_verified(path: Path | None) -> tuple[list[dict], dict | None]:
+    """Load an optional dated snapshot verified on a mainland network."""
+    if path is None or not path.exists():
+        return [], None
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict) or payload.get("schema_version") != LOCAL_SNAPSHOT_SCHEMA:
+        raise ValueError("local verification snapshot has an unsupported schema")
+    entries = payload.get("entries")
+    if not isinstance(entries, list):
+        raise ValueError("local verification snapshot has no entries")
+    verified_at = payload.get("verified_at")
+    if not isinstance(verified_at, str) or not verified_at:
+        raise ValueError("local verification snapshot has no verification timestamp")
+    checked: list[dict] = []
+    for row in entries:
+        if not isinstance(row, dict):
+            raise ValueError("local verification snapshot entry is not an object")
+        url, group, name = row.get("url"), row.get("group"), row.get("name")
+        if not isinstance(url, str) or not isinstance(group, str) or not isinstance(name, str) or not name.strip():
+            raise ValueError("local verification snapshot entry is incomplete")
+        if row.get("channel_status") != "sample-decoded":
+            raise ValueError("local verification snapshot contains a non-decoded entry")
+        allowed, reason = live.channel_url_allowed(url)
+        if not allowed:
+            raise ValueError(f"local verification snapshot entry fails URL checks: {reason}")
+        if group not in live.GROUP_ORDER:
+            raise ValueError(f"local verification snapshot entry has an unknown group: {group}")
+        if row.get("url_fingerprint") != fingerprint(url):
+            raise ValueError("local verification snapshot entry fingerprint does not match its URL")
+        checked.append(row)
+    fingerprints = [row["url_fingerprint"] for row in checked]
+    if len(set(fingerprints)) != len(fingerprints):
+        raise ValueError("local verification snapshot contains duplicate endpoints")
+    return checked, payload
+
+
+def merge_local_verified(primary: list[live.Channel], local_rows: list[dict]) -> tuple[list[live.Channel], int]:
+    """Add dated mainland-verified channels that the current scan could not decode."""
+    seen = {fingerprint(row.url) for row in primary}
+    merged = list(primary)
+    added = 0
+    for row in local_rows:
+        if row["url_fingerprint"] in seen:
+            continue
+        seen.add(row["url_fingerprint"])
+        merged.append(live.Channel(
+            name=row["name"], url=row["url"], source_id=str(row.get("catalog_source_id", "local-verified")),
+            source_name="本地大陆网络已验证", source_url="", catalog_status="ok",
+            tvg_id=row.get("tvg_id", ""), group=row["group"], status="sample-decoded",
+            status_detail=row.get("channel_status_detail", "")))
+        added += 1
+    order = {group: index for index, group in enumerate(live.GROUP_ORDER)}
+    merged.sort(key=lambda item: (order.get(item.group, len(order)), item.name, item.url))
+    return merged, added
+
+
+def publish(input_dir: Path, site_dir: Path, local_snapshot: Path | None = None) -> dict:
     report_path = input_dir / "reports" / "custom-live-status.json"
     report = json.loads(report_path.read_text(encoding="utf-8"))
     summary = report.get("summary")
@@ -104,6 +163,7 @@ def publish(input_dir: Path, site_dir: Path) -> dict:
         raise ValueError("refusing publication because probe shard coverage is incomplete")
 
     successes = [row for row in channels if row.get("channel_status") == "sample-decoded"]
+    success_rows = successes
     terminal_rows = [row for row in channels if row.get("channel_status") in {"sample-decoded", "failed"}]
     if len(terminal_rows) != unique_candidates:
         raise ValueError("refusing publication because channel report does not cover every candidate")
@@ -131,20 +191,45 @@ def publish(input_dir: Path, site_dir: Path) -> dict:
     if set(m3u_fingerprints) != set(txt_fingerprints):
         raise ValueError("sample-decoded M3U and TXT contain different channel URLs")
 
+    local_rows, local_meta = load_local_verified(local_snapshot)
     site_dir.mkdir(parents=True, exist_ok=True)
-    m3u_bytes = m3u_source.read_bytes()
-    txt_bytes = txt_source.read_bytes()
+    if local_rows:
+        parsed_rows: list[live.Channel] = []
+        for row in success_rows:
+            parsed_rows.append(live.Channel(
+                name=row.get("name", ""), url=row["url"], source_id=str(row.get("catalog_source_id", "")),
+                source_name=str(row.get("catalog_source_name", "")), source_url="", catalog_status="ok",
+                tvg_id=row.get("tvg_id", ""), group=row.get("group", "其他频道"), status="sample-decoded",
+                status_detail=row.get("channel_status_detail", "")))
+        merged_rows, local_added = merge_local_verified(parsed_rows, local_rows)
+        generated_at = str(report.get("generated_at", ""))
+        m3u_bytes = live.m3u_text(merged_rows, generated_at).encode("utf-8")
+        txt_bytes = live.txt_text(merged_rows).encode("utf-8")
+        group_counts: dict[str, int] = {}
+        for row in merged_rows:
+            group_counts[row.group] = group_counts.get(row.group, 0) + 1
+        published_count = len(merged_rows)
+    else:
+        local_added = 0
+        group_counts = _group_counts_from_m3u(m3u_source)
+        m3u_bytes = m3u_source.read_bytes()
+        txt_bytes = txt_source.read_bytes()
+        published_count = expected
     (site_dir / "custom-live.m3u").write_bytes(m3u_bytes)
     (site_dir / "custom-live.txt").write_bytes(txt_bytes)
     status = {
         "schema_version": 1,
         "classification_version": live.CLASSIFICATION_VERSION,
-        "group_counts": _group_counts_from_m3u(m3u_source),
+        "group_counts": group_counts,
         "scan_id": report.get("scan_id"),
         "generated_at": report.get("generated_at"),
         "candidate_channel_count": unique_candidates,
         "probed_channel_count": selected,
-        "published_channel_count": expected,
+        "published_channel_count": published_count,
+        "ci_sample_decoded_count": expected,
+        "local_verified_count": local_added,
+        "local_verified_at": (local_meta or {}).get("verified_at"),
+        "local_verified_network": (local_meta or {}).get("network"),
         "sampled_success_count": summary.get("sample_decoded"),
         "sampled_failure_count": summary.get("failed"),
         "not_tested_count": untested,
@@ -173,9 +258,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input-dir", type=Path, required=True)
     parser.add_argument("--site-dir", type=Path, required=True)
+    parser.add_argument("--local-verified", type=Path, default=ROOT / "data" / "custom-live-local-verified.json",
+                        help="optional dated snapshot verified on a mainland network")
     args = parser.parse_args()
     try:
-        status = publish(args.input_dir, args.site_dir)
+        status = publish(args.input_dir, args.site_dir, args.local_verified)
     except (OSError, ValueError, TypeError, json.JSONDecodeError) as exc:
         parser.error(str(exc))
     print(f"Published {status['published_channel_count']} unique sample-decoded channels")

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "TVAPI Plus custom live playlist source selection",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-11-29",
   "policy": {
     "description": "Collect public-channel candidates from readable lists already in catalog/live.json. Exclude social-room/replay/PPV-only feeds, expiring credentials, obvious VOD/promotional records, and private destinations. A readable list or a bounded media sample decoded by local FFmpeg is not proof of sustained live playback, client compatibility, or redistribution rights.",
     "channel_groups": [
@@ -54,7 +54,11 @@
     "backup-shandong-difang",
     "backup-yifa-tv",
     "backup-huashi-tv",
-    "backup-panda-kr"
+    "backup-panda-kr",
+    "live-zhi35-iptv",
+    "live-vbskycn-iptv",
+    "live-hujingguang-chinaiptv",
+    "live-zwc456baby-iptv-alive"
   ],
   "excluded_source_ids": {
     "zhuiju-fan-tai-ying-iptv": "Image response, not a parseable plain playlist.",
@@ -72,6 +76,7 @@
     "backup-ottiptv-mgtv": "Event/program-specific temporary list; not a stable general channel feed.",
     "backup-wula-tv": "URL contains an operator-issued access path; do not copy it into generated playlists or reports.",
     "zhuiju-vma-iptv-source": "Download path resembles an opaque token/hash and is rejected by the shared path-secret safety rule.",
-    "backup-fanmingming-ipv6": "Mirrored list uses a hash-like filename; excluded rather than weakening the signed-path safety rule."
+    "backup-fanmingming-ipv6": "Mirrored list uses a hash-like filename; excluded rather than weakening the signed-path safety rule.",
+    "live-ccsh-iptv": "Large mixed index with a high dead-link ratio; used only for the dated mainland local-verification snapshot, not for the daily full scan."
   }
 }

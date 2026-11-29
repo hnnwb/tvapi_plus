@@ -493,5 +493,50 @@
     "source": "https://lubin776.github.io/tvbox-api-backup/",
     "license": "No licence found for this playlist. The backup index only relinks a third-party URL; each channel stream keeps its broadcaster's rights and terms, and the index asserts no redistribution right of its own.",
     "notes": "Listed in the 直播 (live) tab of the tvbox-api-backup index; re-checked 2026-11-27 with one bounded GET: HTTP 200, 282 #EXTINF records. The path is an operator-issued code rather than a filename. Counts describe the playlist at check time and not channel health: dead entries, geo-blocks and unlicensed re-streaming are common in this ecosystem, and no playback or client import was tested."
+  },
+  {
+    "id": "live-zhi35-iptv",
+    "name": "zhi35 IPTV 直播清单",
+    "url": "https://raw.githubusercontent.com/zhi35/iptv/master/iptv.m3u",
+    "format": "m3u",
+    "source": "https://github.com/zhi35/iptv",
+    "license": "仓库未声明统一许可；每条流仍归其广播机构所有，清单不构成再分发授权。",
+    "notes": "参考仓库 iji262/awesome-tvbox 直播源列表收录的国内 IPTV 清单项目，以央视/卫视/地方台为主。 检查日期 2026-11-29：有界 GET 返回 HTTP 200，M3U/TXT 结构可解析；条目数量随上游变化，未逐条验证播放。"
+  },
+  {
+    "id": "live-vbskycn-iptv",
+    "name": "vbskycn IPTV 清单",
+    "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
+    "format": "m3u",
+    "source": "https://github.com/vbskycn/iptv",
+    "license": "仓库未声明统一许可；流地址归各广播机构，清单本身不授予重分发权。",
+    "notes": "参考仓库 eeko 收录的国内 IPv4 直播清单，含央视、卫视与地方频道。 检查日期 2026-11-29：有界 GET 返回 HTTP 200，M3U/TXT 结构可解析；条目数量随上游变化，未逐条验证播放。"
+  },
+  {
+    "id": "live-hujingguang-chinaiptv",
+    "name": "hujingguang ChinaIPTV 清单",
+    "url": "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8",
+    "format": "m3u",
+    "source": "https://github.com/hujingguang/ChinaIPTV",
+    "license": "仓库未声明统一许可；流地址归各广播机构，清单本身不授予重分发权。",
+    "notes": "参考仓库收录的国内自动更新直播清单，条目以大陆央卫视频道为主。 检查日期 2026-11-29：有界 GET 返回 HTTP 200，M3U/TXT 结构可解析；条目数量随上游变化，未逐条验证播放。"
+  },
+  {
+    "id": "live-zwc456baby-iptv-alive",
+    "name": "zwc456baby iptv_alive",
+    "url": "https://raw.githubusercontent.com/zwc456baby/iptv_alive/master/live.m3u",
+    "format": "m3u",
+    "source": "https://github.com/zwc456baby/iptv_alive",
+    "license": "仓库未声明统一许可；流地址归各广播机构，清单本身不授予重分发权。",
+    "notes": "参考仓库收录的存活探测型直播清单，条目较少但更新频繁。 检查日期 2026-11-29：有界 GET 返回 HTTP 200，M3U/TXT 结构可解析；条目数量随上游变化，未逐条验证播放。"
+  },
+  {
+    "id": "live-ccsh-iptv",
+    "name": "CCSH 综合 IPTV 清单",
+    "url": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    "format": "m3u",
+    "source": "https://github.com/CCSH/IPTV",
+    "license": "仓库未声明统一许可；流地址归各广播机构，清单本身不授予重分发权。",
+    "notes": "参考仓库收录的大型综合清单，频道数量多但失效比例偏高，仅用于大陆本地抽样验证，不进入每日全量扫描。 检查日期 2026-11-29：有界 GET 返回 HTTP 200，M3U/TXT 结构可解析；条目数量随上游变化，未逐条验证播放。"
   }
 ]
