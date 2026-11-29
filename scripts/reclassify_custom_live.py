@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_custom_live as live  # noqa: E402
 import preserve_custom_live  # noqa: E402
+import publish_custom_live  # noqa: E402
 
 CLASSIFICATION_VERSION = 2
 
@@ -42,7 +43,8 @@ def _replace_group(line: str, group: str) -> str:
     return prefix + line[separator:]
 
 
-def reclassify(m3u_bytes: bytes, txt_bytes: bytes, status_bytes: bytes) -> tuple[bytes, bytes, dict]:
+def reclassify(m3u_bytes: bytes, txt_bytes: bytes, status_bytes: bytes,
+               local_snapshot: Path | None = None) -> tuple[bytes, bytes, dict]:
     original_status = preserve_custom_live.validate(m3u_bytes, txt_bytes, status_bytes)
     try:
         m3u_text = m3u_bytes.decode("utf-8")
@@ -99,7 +101,30 @@ def reclassify(m3u_bytes: bytes, txt_bytes: bytes, status_bytes: bytes) -> tuple
         if group is None:
             raise ValueError("TXT contains an endpoint missing from the M3U")
         txt_rows.append((group, name, url))
-    if m3u_count != original_status["published_channel_count"] or len(txt_rows) != m3u_count:
+    merged_rows = 0
+    snapshot_meta: dict | None = None
+    if local_snapshot is not None:
+        # Fold the dated mainland-verified snapshot into the already published set:
+        # both sets are bounded-sample decodes, and endpoints are never duplicated.
+        snapshot_rows, snapshot_meta = publish_custom_live.load_local_verified(local_snapshot)
+        for item in snapshot_rows:
+            url = item["url"]
+            key = live._normalized_channel_url(url)
+            if key in m3u_groups:
+                continue
+            group = item["group"]
+            m3u_groups[key] = group
+            entry = live.Channel(item["name"], url, "", "", "local-verification snapshot", "ok",
+                                 tvg_id=item.get("tvg_id", ""), group=group,
+                                 status="sample-decoded", status_detail=item.get("channel_status_detail", ""))
+            block = live.m3u_text([entry], "").splitlines()
+            m3u_rows.append((group, block))
+            txt_rows.append((group, item["name"], url))
+            m3u_count += 1
+            merged_rows += 1
+        if merged_rows and m3u_count != len(txt_rows):
+            raise ValueError("merged M3U and TXT channel counts differ")
+    if m3u_count != original_status["published_channel_count"] + merged_rows or len(txt_rows) != m3u_count:
         raise ValueError("channel counts changed while reclassifying")
 
     output_txt = []
@@ -122,6 +147,13 @@ def reclassify(m3u_bytes: bytes, txt_bytes: bytes, status_bytes: bytes) -> tuple
     updated_m3u = ("\n".join(output_m3u) + "\n").encode("utf-8")
     updated_txt = ("\n".join(output_txt) + "\n").encode("utf-8")
     status = dict(original_status)
+    status["published_channel_count"] = m3u_count
+    if snapshot_meta is not None:
+        status["ci_sample_decoded_count"] = original_status["published_channel_count"]
+        status["local_verified_count"] = merged_rows
+        status["local_verified_at"] = snapshot_meta["verified_at"]
+        status["local_verified_network"] = snapshot_meta["network"]
+        status["local_merged_at"] = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()
     status["classification_version"] = CLASSIFICATION_VERSION
     status["classification_updated_at"] = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()
     status["group_counts"] = {group: counts[group] for group in live.GROUP_ORDER if counts[group]}
@@ -148,9 +180,11 @@ def fetch_public_files() -> tuple[bytes, bytes, bytes]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--with-local-snapshot", type=Path, default=None,
+                        help="merge this dated mainland-verified snapshot into the publication")
     args = parser.parse_args()
     try:
-        m3u, txt, status = reclassify(*fetch_public_files())
+        m3u, txt, status = reclassify(*fetch_public_files(), local_snapshot=args.with_local_snapshot)
         args.output_dir.mkdir(parents=True, exist_ok=True)
         (args.output_dir / "custom-live.m3u").write_bytes(m3u)
         (args.output_dir / "custom-live.txt").write_bytes(txt)

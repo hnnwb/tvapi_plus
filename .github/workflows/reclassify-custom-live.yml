@@ -30,7 +30,7 @@ jobs:
       - name: Reclassify the currently verified playlists (no media re-probe)
         id: regroup
         run: |
-          python scripts/reclassify_custom_live.py --output-dir dist/reclassified
+          python scripts/reclassify_custom_live.py --output-dir dist/reclassified --with-local-snapshot data/custom-live-local-verified.json
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import json
           from pathlib import Path
