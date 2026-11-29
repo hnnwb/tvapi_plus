@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -17,8 +18,21 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from build_custom_live import _normalized_channel_url  # noqa: E402
 
 PAGES_BASE = "https://hnnwb.github.io/tvapi_plus/"
-FILES = ("custom-live.m3u", "custom-live.txt", "custom-live-status.json")
 MAX_FILE_BYTES = 16 * 1024 * 1024
+
+
+def files_for(prefix: str) -> tuple[str, str, str]:
+    """Return the (m3u, txt, status) public filenames for a prefix."""
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", prefix):
+        raise ValueError("public playlist prefix contains unsupported characters")
+    return f"{prefix}.m3u", f"{prefix}.txt", f"{prefix}-status.json"
+
+
+# Public playlist groups carried across unrelated Pages deploys. ``custom-live``
+# remains supported as a legacy prefix for callers that request it explicitly.
+DEFAULT_PREFIXES = ("daily-live", "my-live")
+# Backwards-compatible alias used by reclassify and legacy callers/tests.
+FILES = files_for("custom-live")
 
 
 def fetch(name: str) -> bytes | None:
@@ -39,18 +53,19 @@ def fetch(name: str) -> bytes | None:
     return data
 
 
-def validate(m3u: bytes, txt: bytes, status_bytes: bytes) -> dict:
+def validate(m3u: bytes, txt: bytes, status_bytes: bytes, prefix: str = "custom-live") -> dict:
+    m3u_name, txt_name, _ = files_for(prefix)
     try:
         status = json.loads(status_bytes.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-        raise RuntimeError("published custom-live status is invalid JSON") from exc
-    expected = status.get("published_channel_count")
-    if not isinstance(expected, int) or expected < 1:
-        raise RuntimeError("published custom-live status has no valid channel count")
+        raise RuntimeError(f"published {prefix} status is invalid JSON") from exc
+    expected = status.get("published_channel_count", status.get("channel_count"))
+    if not isinstance(expected, int) or isinstance(expected, bool) or expected < 1:
+        raise RuntimeError(f"published {prefix} status has no valid channel count")
     hashes = status.get("playlist_sha256")
     if not isinstance(hashes, dict):
-        raise RuntimeError("published custom-live status has no playlist checksums")
-    if hashes.get("custom-live.m3u") != hashlib.sha256(m3u).hexdigest() or hashes.get("custom-live.txt") != hashlib.sha256(txt).hexdigest():
+        raise RuntimeError(f"published {prefix} status has no playlist checksums")
+    if hashes.get(m3u_name) != hashlib.sha256(m3u).hexdigest() or hashes.get(txt_name) != hashlib.sha256(txt).hexdigest():
         raise RuntimeError("published playlist bytes do not match their checksums")
     m3u_lines = m3u.decode("utf-8").splitlines()
     m3u_rows = [i for i, line in enumerate(m3u_lines) if line.startswith("#EXTINF:")]
@@ -68,7 +83,9 @@ def validate(m3u: bytes, txt: bytes, status_bytes: bytes) -> dict:
     for line in txt_rows:
         if "," not in line:
             raise RuntimeError("published TXT contains a malformed channel row")
-        txt_urls.append(_normalized_channel_url(line.split(",", 1)[1].strip()))
+        # TXT rows may carry up to two backup URLs after the primary; only the
+        # primary endpoint is mirrored by the M3U, so compare on the primary.
+        txt_urls.append(_normalized_channel_url(line.split(",", 1)[1].split(",", 1)[0].strip()))
     if len(set(m3u_urls)) != expected or len(set(txt_urls)) != expected:
         raise RuntimeError("published custom-live playlist contains duplicate endpoints")
     if set(m3u_urls) != set(txt_urls):
@@ -76,30 +93,38 @@ def validate(m3u: bytes, txt: bytes, status_bytes: bytes) -> dict:
     return status
 
 
-def preserve(site_dir: Path) -> bool:
-    values = [fetch(name) for name in FILES]
-    if all(value is None for value in values):
-        print("No previous custom-live publication found; nothing to preserve")
-        return False
-    if any(value is None for value in values):
-        raise RuntimeError("existing custom-live publication is incomplete; refusing to deploy a site that could erase it")
-    m3u, txt, status_bytes = values
-    status = validate(m3u, txt, status_bytes)
-    site_dir.mkdir(parents=True, exist_ok=True)
-    for name, data in zip(FILES, values):
-        (site_dir / name).write_bytes(data)
-    print(f"Preserved prior custom-live playlist ({status['published_channel_count']} channels)")
-    return True
+def preserve(site_dir: Path, prefixes: tuple[str, ...] = DEFAULT_PREFIXES) -> bool:
+    preserved_any = False
+    for prefix in prefixes:
+        names = files_for(prefix)
+        values = [fetch(name) for name in names]
+        if all(value is None for value in values):
+            print(f"No previous {prefix} publication found; nothing to preserve for it")
+            continue
+        if any(value is None for value in values):
+            raise RuntimeError(f"existing {prefix} publication is incomplete; refusing to deploy a site that could erase it")
+        m3u, txt, status_bytes = values
+        status = validate(m3u, txt, status_bytes, prefix=prefix)
+        site_dir.mkdir(parents=True, exist_ok=True)
+        for name, data in zip(names, values):
+            (site_dir / name).write_bytes(data)
+        count = status.get("published_channel_count", status.get("channel_count"))
+        print(f"Preserved prior {prefix} playlist ({count} channels)")
+        preserved_any = True
+    return preserved_any
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site-dir", type=Path, required=True)
+    parser.add_argument("--prefix", action="append", default=None,
+                        help="public filename prefix to preserve (repeatable); defaults to daily-live and my-live")
     args = parser.parse_args()
+    prefixes = tuple(args.prefix) if args.prefix else DEFAULT_PREFIXES
     try:
-        preserve(args.site_dir)
-    except (OSError, RuntimeError, urllib.error.URLError) as exc:
-        print(f"Could not preserve existing custom-live Pages files: {exc}", file=sys.stderr)
+        preserve(args.site_dir, prefixes=prefixes)
+    except (OSError, RuntimeError, ValueError, urllib.error.URLError) as exc:
+        print(f"Could not preserve existing Pages files: {exc}", file=sys.stderr)
         return 1
     return 0
 

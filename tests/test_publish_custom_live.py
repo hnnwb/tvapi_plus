@@ -45,6 +45,20 @@ class PublishCustomLiveTests(unittest.TestCase):
         (source / "reports/custom-live-status.json").write_text(json.dumps(report), encoding="utf-8")
         return source, urls, report
 
+    def test_publishes_with_daily_live_prefix_and_validates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, _, _ = self._fixtures(root)
+            site = root / "site"
+            status = publish_custom_live.publish(source, site, prefix="daily-live")
+            names = preserve_custom_live.files_for("daily-live")
+            self.assertEqual(status["playlist_prefix"], "daily-live")
+            for name in names:
+                self.assertTrue((site / name).exists(), name)
+            self.assertIn("daily-live.m3u", status["playlist_sha256"])
+            validated = preserve_custom_live.validate(*[(site / n).read_bytes() for n in names], prefix="daily-live")
+            self.assertEqual(validated["published_channel_count"], 2)
+
     def test_publishes_only_rows_matching_successful_report_fingerprints(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -109,12 +123,12 @@ class PublishCustomLiveTests(unittest.TestCase):
             }
             from unittest import mock
             with mock.patch.object(preserve_custom_live, "fetch", side_effect=lambda name: files[name]):
-                self.assertTrue(preserve_custom_live.preserve(site))
+                self.assertTrue(preserve_custom_live.preserve(site, prefixes=("custom-live",)))
                 for name, value in files.items():
                     self.assertEqual((site / name).read_bytes(), value)
             with mock.patch.object(preserve_custom_live, "fetch", side_effect=[files["custom-live.m3u"], None, files["custom-live-status.json"]]):
                 with self.assertRaisesRegex(RuntimeError, "incomplete"):
-                    preserve_custom_live.preserve(root / "other")
+                    preserve_custom_live.preserve(root / "other", prefixes=("custom-live",))
 
 
     def _snapshot(self, root: Path, entries: list[dict]) -> Path:

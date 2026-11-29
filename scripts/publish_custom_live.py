@@ -113,7 +113,10 @@ def merge_local_verified(primary: list[live.Channel], local_rows: list[dict]) ->
     return merged, added
 
 
-def publish(input_dir: Path, site_dir: Path, local_snapshot: Path | None = None) -> dict:
+def publish(input_dir: Path, site_dir: Path, local_snapshot: Path | None = None,
+            prefix: str = "custom-live") -> dict:
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", prefix):
+        raise ValueError("public playlist prefix contains unsupported characters")
     report_path = input_dir / "reports" / "custom-live-status.json"
     report = json.loads(report_path.read_text(encoding="utf-8"))
     summary = report.get("summary")
@@ -215,8 +218,11 @@ def publish(input_dir: Path, site_dir: Path, local_snapshot: Path | None = None)
         m3u_bytes = m3u_source.read_bytes()
         txt_bytes = txt_source.read_bytes()
         published_count = expected
-    (site_dir / "custom-live.m3u").write_bytes(m3u_bytes)
-    (site_dir / "custom-live.txt").write_bytes(txt_bytes)
+    m3u_name = f"{prefix}.m3u"
+    txt_name = f"{prefix}.txt"
+    status_name = f"{prefix}-status.json"
+    (site_dir / m3u_name).write_bytes(m3u_bytes)
+    (site_dir / txt_name).write_bytes(txt_bytes)
     status = {
         "schema_version": 1,
         "classification_version": live.CLASSIFICATION_VERSION,
@@ -241,14 +247,15 @@ def publish(input_dir: Path, site_dir: Path, local_snapshot: Path | None = None)
             "All candidates collected from successfully fetched and parsed selected feeds were scanned. "
             "Failed source feeds are listed above and are not counted as scanned candidates."
         ),
+        "playlist_prefix": prefix,
         "playlist_sha256": {
-            "custom-live.m3u": hashlib.sha256(m3u_bytes).hexdigest(),
-            "custom-live.txt": hashlib.sha256(txt_bytes).hexdigest(),
+            m3u_name: hashlib.sha256(m3u_bytes).hexdigest(),
+            txt_name: hashlib.sha256(txt_bytes).hexdigest(),
         },
         "probe_method": summary.get("probe_method"),
         "note": "Only unique channels whose bounded media sample decoded locally are listed. This does not establish sustained availability or client playback compatibility.",
     }
-    (site_dir / "custom-live-status.json").write_text(
+    (site_dir / status_name).write_text(
         json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     return status
@@ -260,9 +267,11 @@ def main() -> int:
     parser.add_argument("--site-dir", type=Path, required=True)
     parser.add_argument("--local-verified", type=Path, default=ROOT / "data" / "custom-live-local-verified.json",
                         help="optional dated snapshot verified on a mainland network")
+    parser.add_argument("--prefix", default="custom-live",
+                        help="public filename prefix for the playlists and status JSON")
     args = parser.parse_args()
     try:
-        status = publish(args.input_dir, args.site_dir, args.local_verified)
+        status = publish(args.input_dir, args.site_dir, args.local_verified, prefix=args.prefix)
     except (OSError, ValueError, TypeError, json.JSONDecodeError) as exc:
         parser.error(str(exc))
     print(f"Published {status['published_channel_count']} unique sample-decoded channels")

@@ -30,11 +30,11 @@ jobs:
       - name: Reclassify the currently verified playlists (no media re-probe)
         id: regroup
         run: |
-          python scripts/reclassify_custom_live.py --output-dir dist/reclassified --with-local-snapshot data/custom-live-local-verified.json
+          python scripts/reclassify_custom_live.py --prefix daily-live --output-dir dist/reclassified --with-local-snapshot data/custom-live-local-verified.json
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import json
           from pathlib import Path
-          status = json.loads(Path("dist/reclassified/custom-live-status.json").read_text(encoding="utf-8"))
+          status = json.loads(Path("dist/reclassified/daily-live-status.json").read_text(encoding="utf-8"))
           print(f"scan_id={status['scan_id']}")
           print(f"published_count={status['published_channel_count']}")
           PY
@@ -49,9 +49,11 @@ jobs:
           cp reports/interface-screening.json _site/reports/
           cp reports/single-source-audit.json _site/reports/
           python scripts/build_subscriptions.py --output-dir _site
-          cp dist/reclassified/custom-live.m3u _site/
-          cp dist/reclassified/custom-live.txt _site/
-          cp dist/reclassified/custom-live-status.json _site/
+          cp dist/reclassified/daily-live.m3u _site/
+          cp dist/reclassified/daily-live.txt _site/
+          cp dist/reclassified/daily-live-status.json _site/
+          # This deploy must not erase the personal curated playlist.
+          python scripts/preserve_custom_live.py --site-dir _site --prefix my-live
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
@@ -74,7 +76,7 @@ jobs:
           expected_count = int(os.environ["EXPECTED_COUNT"])
           for attempt in range(18):
               try:
-                  req = urllib.request.Request(base + "custom-live-status.json?regroup=" + scan_id + "&t=" + str(time.time_ns()), headers={"Cache-Control": "no-cache"})
+                  req = urllib.request.Request(base + "daily-live-status.json?regroup=" + scan_id + "&t=" + str(time.time_ns()), headers={"Cache-Control": "no-cache"})
                   with urllib.request.urlopen(req, timeout=20) as response:
                       status = json.loads(response.read(1024 * 1024 + 1).decode("utf-8"))
                   if status.get("scan_id") == scan_id and status.get("classification_version") == 2:
@@ -86,7 +88,7 @@ jobs:
               raise SystemExit("public status did not converge to the corrected grouping")
           if status.get("published_channel_count") != expected_count:
               raise SystemExit("published channel count changed during regrouping")
-          for name in ("custom-live.m3u", "custom-live.txt"):
+          for name in ("daily-live.m3u", "daily-live.txt"):
               req = urllib.request.Request(base + name + "?regroup=" + scan_id + "&t=" + str(time.time_ns()), headers={"Cache-Control": "no-cache"})
               with urllib.request.urlopen(req, timeout=30) as response:
                   body = response.read(16 * 1024 * 1024 + 1)
@@ -96,5 +98,5 @@ jobs:
               rows = sum(line.startswith("#EXTINF:") for line in text.splitlines()) if name.endswith(".m3u") else sum(bool(line.strip()) and not line.rstrip().endswith(",#genre#") for line in text.splitlines())
               if rows != expected_count:
                   raise SystemExit(f"{name} has {rows} rows, expected {expected_count}")
-          print(json.dumps({"scan_id": scan_id, "published_count": expected_count, "group_counts": status.get("group_counts"), "urls": [base + "custom-live.m3u", base + "custom-live.txt"]}, ensure_ascii=False))
+          print(json.dumps({"scan_id": scan_id, "published_count": expected_count, "group_counts": status.get("group_counts"), "urls": [base + "daily-live.m3u", base + "daily-live.txt"]}, ensure_ascii=False))
           PY

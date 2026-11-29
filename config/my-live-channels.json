@@ -1,0 +1,1794 @@
+{
+  "schema_version": 1,
+  "description": "Fixed channel definitions for the personal curated live playlist. seed_urls are the addresses curated on 2026-11-29 and are re-verified/refreshed against each daily sample-decoded pool.",
+  "source": "curated-live-revised.txt curated on 2026-11-29",
+  "channel_count": 222,
+  "channels": [
+    {
+      "name": "CCTV10科教",
+      "group": "央视",
+      "seed_urls": [
+        "https://piccpndali.v.myalicdn.com/audio/cctv10_2.m3u8",
+        "http://101.35.240.114:88/live.php?id=CCTV10",
+        "http://43.251.226.89:8080/play/11.m3u8"
+      ]
+    },
+    {
+      "name": "CCTV11戏曲",
+      "group": "央视",
+      "seed_urls": [
+        "http://173.208.234.146/live/cctv11.m3u8",
+        "http://101.35.240.114:88/live.php?id=CCTV11",
+        "http://tvbox6.icu/tv/migu.php?id=cctv11"
+      ]
+    },
+    {
+      "name": "CCTV12社会与法",
+      "group": "央视",
+      "seed_urls": [
+        "http://173.208.234.146/live/cctv12.m3u8",
+        "http://101.35.240.114:88/live.php?id=CCTV12",
+        "http://124.165.251.82:85/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0"
+      ]
+    },
+    {
+      "name": "CCTV13新闻",
+      "group": "央视",
+      "seed_urls": [
+        "http://173.208.234.146/live/cctv13.m3u8",
+        "http://go.bkpcp.top/mg/cctv13",
+        "http://101.35.240.114:88/live.php?id=CCTV13"
+      ]
+    },
+    {
+      "name": "CCTV14少儿",
+      "group": "央视",
+      "seed_urls": [
+        "http://173.208.234.146/live/cctv14.m3u8",
+        "http://74.91.26.218:82/live/cctv14hd.m3u8",
+        "http://101.35.240.114:88/live.php?id=CCTV14"
+      ]
+    },
+    {
+      "name": "CCTV15音乐",
+      "group": "央视",
+      "seed_urls": [
+        "http://173.208.234.146/live/cctv15.m3u8",
+        "http://101.35.240.114:88/live.php?id=CCTV15",
+        "http://43.251.226.89:8080/play/16.m3u8"
+      ]
+    },
+    {
+      "name": "CCTV16",
+      "group": "央视",
+      "seed_urls": [
+        "http://173.208.234.146/live/cctv16.m3u8",
+        "http://74.91.26.218:82/live/cctv16hd.m3u8",
+        "http://101.35.240.114:88/live.php?id=CCTV16"
+      ]
+    },
+    {
+      "name": "CCTV164K",
+      "group": "央视",
+      "seed_urls": [
+        "http://173.208.234.146/live/cctv16.m3u8",
+        "http://74.91.26.218:82/live/cctv16hd.m3u8",
+        "http://101.35.240.114:88/live.php?id=CCTV16"
+      ]
+    },
+    {
+      "name": "CCTV17农业农村",
+      "group": "央视",
+      "seed_urls": [
+        "http://173.208.234.146/live/cctv17.m3u8",
+        "http://74.91.26.218:82/live/cctv17hd.m3u8",
+        "http://101.35.240.114:88/live.php?id=CCTV17"
+      ]
+    },
+    {
+      "name": "CCTV1综合",
+      "group": "央视",
+      "seed_urls": [
+        "http://173.208.234.146/live/cctv1.m3u8",
+        "http://69.30.245.50/live/cctv1.m3u8",
+        "http://101.35.240.114:88/live.php?id=CCTV1"
+      ]
+    },
+    {
+      "name": "CCTV2财经",
+      "group": "央视",
+      "seed_urls": [
+        "http://173.208.234.146/live/cctv2.m3u8",
+        "http://101.35.240.114:88/live.php?id=CCTV2",
+        "http://43.251.226.89:8080/play/2.m3u8"
+      ]
+    },
+    {
+      "name": "CCTV3综艺",
+      "group": "央视",
+      "seed_urls": [
+        "http://173.208.234.146/live/cctv3.m3u8",
+        "http://101.35.240.114:88/live.php?id=CCTV3",
+        "http://183.215.134.239:19901/tsfile/live/0003_1.m3u8?key=txiptv&playlive=1&authid=0"
+      ]
+    },
+    {
+      "name": "CCTV4k",
+      "group": "央视",
+      "seed_urls": [
+        "http://192.151.150.154/live/cctv8k.m3u8",
+        "http://101.35.240.114:88/live.php?id=CCTV4K",
+        "http://ott.mobaibox.com/PLTV/3/224/3221228472/index.m3u8"
+      ]
+    },
+    {
+      "name": "CCTV4中文国际",
+      "group": "央视",
+      "seed_urls": [
+        "http://14.145.143.166:14022/rtp/239.253.43.121:5146",
+        "http://198.204.240.250:82/live/cctv4k.m3u8",
+        "http://101.35.240.114:88/live.php?id=CCTV4"
+      ]
+    },
+    {
+      "name": "CCTV4欧洲",
+      "group": "央视",
+      "seed_urls": [
+        "http://14.145.143.166:14022/rtp/239.253.43.121:5146",
+        "http://198.204.240.250:82/live/cctv4k.m3u8",
+        "http://101.35.240.114:88/live.php?id=CCTV4"
+      ]
+    },
+    {
+      "name": "CCTV4美洲",
+      "group": "央视",
+      "seed_urls": [
+        "http://14.145.143.166:14022/rtp/239.253.43.121:5146",
+        "http://198.204.240.250:82/live/cctv4k.m3u8",
+        "http://101.35.240.114:88/live.php?id=CCTV4"
+      ]
+    },
+    {
+      "name": "CCTV5+体育赛事",
+      "group": "央视",
+      "seed_urls": [
+        "http://173.208.234.146/live/cctv5p.m3u8",
+        "https://php.jdshipin.com/TVOD/iptv.php?id=cctv5p",
+        "http://101.35.240.114:88/live.php?id=CCTV5p"
+      ]
+    },
+    {
+      "name": "CCTV5体育",
+      "group": "央视",
+      "seed_urls": [
+        "http://173.208.234.146/live/cctv5.m3u8",
+        "http://101.35.240.114:88/live.php?id=CCTV5",
+        "http://43.251.226.89:8080/play/5.m3u8"
+      ]
+    },
+    {
+      "name": "CCTV6电影",
+      "group": "央视",
+      "seed_urls": [
+        "http://173.208.234.146/live/cctv6.m3u8",
+        "https://live.eac-news.com/CCTV/streams/cctv6.m3u8",
+        "http://69.30.245.50/live/cctv6.m3u8"
+      ]
+    },
+    {
+      "name": "CCTV7国防军事",
+      "group": "央视",
+      "seed_urls": [
+        "http://173.208.234.146/live/cctv7.m3u8",
+        "http://101.35.240.114:88/live.php?id=CCTV7",
+        "http://43.251.226.89:8080/play/8.m3u8"
+      ]
+    },
+    {
+      "name": "CCTV8k",
+      "group": "央视",
+      "seed_urls": [
+        "http://192.151.150.154/live/cctv8k.m3u8",
+        "http://101.35.240.114:88/live.php?id=CCTV4K",
+        "http://ott.mobaibox.com/PLTV/3/224/3221228472/index.m3u8"
+      ]
+    },
+    {
+      "name": "CCTV8电视剧",
+      "group": "央视",
+      "seed_urls": [
+        "http://173.208.234.146/live/cctv8.m3u8",
+        "http://192.151.150.154/live/cctv8k.m3u8",
+        "http://101.35.240.114:88/live.php?id=CCTV8"
+      ]
+    },
+    {
+      "name": "CCTV9纪录",
+      "group": "央视",
+      "seed_urls": [
+        "http://173.208.234.146/live/cctv9.m3u8",
+        "http://101.35.240.114:88/live.php?id=CCTV9",
+        "http://tvbox6.icu/tv/migu.php?id=cctv9"
+      ]
+    },
+    {
+      "name": "发现之旅",
+      "group": "央视",
+      "seed_urls": [
+        "http://137.175.111.185/bfgd/?id=151",
+        "http://cfss.cc/ds/bfgd.php?id=151&Cf.m3u8",
+        "http://dbiptv.sn.chinamobile.com/PLTV/88888890/224/3221226235/index.m3u8"
+      ]
+    },
+    {
+      "name": "老故事",
+      "group": "央视",
+      "seed_urls": [
+        "http://137.175.111.185/bfgd/?id=166",
+        "http://cfss.cc/ds/bfgd.php?id=166&Cf.m3u8",
+        "http://dbiptv.sn.chinamobile.com/PLTV/88888890/224/3221226236/index.m3u8"
+      ]
+    },
+    {
+      "name": "三沙卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://107.150.60.122/live/ssws.m3u8",
+        "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ssws",
+        "http://198.204.228.26/live/ssws.m3u8"
+      ]
+    },
+    {
+      "name": "东南卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://0000505.xyz:8888/rtp/239.76.245.190:1234",
+        "http://101.35.240.114:88/live.php?id=东南卫视",
+        "http://live.zohi.tv/video/s10001-fztv-3/index.m3u8"
+      ]
+    },
+    {
+      "name": "东方卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://bp-resource-dfl.bestv.cn/155/3/video.m3u8",
+        "http://101.35.240.114:88/live.php?id=东方卫视",
+        "http://101.35.240.114:88/live.php?id=东方卫视4K"
+      ]
+    },
+    {
+      "name": "中国农林卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://103.236.77.86:29824/956904896",
+        "http://bobohome.ignorelist.com:20247/migu?id=956904896.m3u8",
+        "http://bobohome.ignorelist.com:20247/migu?id=956904896"
+      ]
+    },
+    {
+      "name": "云南卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://107.150.60.122/live/ynwshd.m3u8",
+        "http://tvbox6.icu/tv/migu.php?id=ynws",
+        "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ynwshd"
+      ]
+    },
+    {
+      "name": "兵团卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://60.220.167.80:9003/hls/26/index.m3u8",
+        "http://112.86.202.37:8112/JSBC_iptv/C10000452@JSBC",
+        "http://112.123.243.37:50085/tsfile/live/0112_1.m3u8?key=txiptv&playlive=0&authid=0"
+      ]
+    },
+    {
+      "name": "内蒙古卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://107.150.60.122/live/nmgws.m3u8",
+        "http://101.35.240.114:88/live.php?id=内蒙古卫视",
+        "http://tvbox6.icu/tv/migu.php?id=nmws"
+      ]
+    },
+    {
+      "name": "北京卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://204.12.221.218:8181/3m1080p/bjws.m3u8",
+        "http://101.35.240.114:88/live.php?id=北京卫视",
+        "http://112.27.235.94:8000/hls/27/index.m3u8"
+      ]
+    },
+    {
+      "name": "吉林卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://222.89.19.13:808/hls/51/index.m3u8",
+        "http://101.35.240.114:88/live.php?id=吉林卫视",
+        "http://tvbox6.icu/tv/migu.php?id=jlws"
+      ]
+    },
+    {
+      "name": "四川卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://60.220.167.102:9003/hls/39/index.m3u8",
+        "http://101.35.240.114:88/live.php?id=四川卫视",
+        "http://101.35.240.114:88/live.php?id=四川卫视4K"
+      ]
+    },
+    {
+      "name": "国学频道",
+      "group": "卫视",
+      "seed_urls": [
+        "http://137.175.111.185/bfgd/?id=169",
+        "http://cfss.cc/ds/bfgd.php?id=169&Cf.m3u8",
+        "http://120.198.84.146:9901/tsfile/live/1021_1.m3u8?key=txiptv&playlive=1&authid=0"
+      ]
+    },
+    {
+      "name": "大湾区卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://107.150.60.122/live/nfws.m3u8",
+        "http://101.35.240.114:88/live.php?id=大湾区卫视",
+        "http://tvbox6.icu/tv/migu.php?id=dwqws"
+      ]
+    },
+    {
+      "name": "天津卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://110.72.84.44:808/hls/1009/index.m3u8",
+        "http://101.35.240.114:88/live.php?id=天津卫视",
+        "http://112.27.235.94:8000/hls/42/index.m3u8"
+      ]
+    },
+    {
+      "name": "宁夏卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://110.72.84.44:808/hls/50/index.m3u8",
+        "http://43.251.226.89:8080/play/54.m3u8",
+        "http://tvbox6.icu/tv/migu.php?id=nxws"
+      ]
+    },
+    {
+      "name": "安徽卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://221.226.51.220:50081/newlive/live/hls/36/live.m3u8",
+        "http://101.35.240.114:88/live.php?id=安徽卫视",
+        "http://125.43.249.76:9901/tsfile/live/1037_1.m3u8?key=txiptv&playlive=1&authid=0"
+      ]
+    },
+    {
+      "name": "山东卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://l.cztvcloud.com/channels/lantian/SXshengzhou1/720p.m3u8",
+        "http://101.35.240.114:88/live.php?id=山东卫视",
+        "http://101.35.240.114:88/live.php?id=山东卫视4K"
+      ]
+    },
+    {
+      "name": "山西卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://m3u8.channel.wsrtv.com.cn/cms/videos/nmip-media/channellive/channel7/playlist.m3u8",
+        "http://101.35.240.114:88/live.php?id=山西卫视",
+        "https://live.264788.xyz/channel/shanxiweishi?streamid=eeb7d60ca6e0db131ea7a092a3cd28d2&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk"
+      ]
+    },
+    {
+      "name": "广东卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "https://h5cdn3.kylintv.tv/live/gdtvhd_iphone.m3u8",
+        "http://101.35.240.114:88/live.php?id=广东卫视",
+        "http://101.35.240.114:88/live.php?id=广东卫视4K"
+      ]
+    },
+    {
+      "name": "广西卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://0000505.xyz:8888/rtp/239.76.254.54:9000",
+        "http://tvbox6.icu/tv/migu.php?id=gxws",
+        "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gxwshd"
+      ]
+    },
+    {
+      "name": "新疆卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://58.56.162.102:4466/newlive/live/hls/44/live.m3u8",
+        "http://101.35.240.114:88/live.php?id=新疆卫视",
+        "http://tvbox6.icu/tv/migu.php?id=xjws"
+      ]
+    },
+    {
+      "name": "江苏卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://107.150.60.122/live/jswshd.m3u8",
+        "http://101.35.240.114:88/live.php?id=江苏卫视",
+        "http://101.35.240.114:88/live.php?id=江苏卫视4K"
+      ]
+    },
+    {
+      "name": "江西卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://0000505.xyz:8888/rtp/239.76.245.225:1234",
+        "http://101.35.240.114:88/live.php?id=江西卫视",
+        "http://tvbox6.icu/tv/migu.php?id=jxws"
+      ]
+    },
+    {
+      "name": "河北卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://222.89.19.13:808/hls/42/index.m3u8",
+        "http://101.35.240.114:88/live.php?id=河北卫视",
+        "http://120.76.248.139/live/bfgd/4200000108.m3u8"
+      ]
+    },
+    {
+      "name": "河南卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://0000505.xyz:8888/rtp/239.76.246.202:1234",
+        "http://101.35.240.114:88/live.php?id=河南卫视",
+        "http://tvpull.dxhmt.cn:9081/tv/11425-1.m3u8"
+      ]
+    },
+    {
+      "name": "浙江卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8",
+        "http://101.35.240.114:88/live.php?id=浙江卫视",
+        "http://101.35.240.114:88/live.php?id=浙江卫视4K"
+      ]
+    },
+    {
+      "name": "海南卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://110.72.84.44:808/hls/1/index.m3u8",
+        "http://101.35.240.114:88/live.php?id=海南卫视",
+        "http://nn.7x9d.cn/地方台8563/海南.php?id=hnws"
+      ]
+    },
+    {
+      "name": "海峡卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "https://10.fast.hidns.vip/163189/hxws/",
+        "http://hlsbkmgsplive.miguvideo.com/migu/kailu/haixiaws/57/20230724/01.m3u8?msisdn=&Channel_ID=&ContentId=&HlsSubType=&HlsProfileId=&encrypt=",
+        "http://8.138.7.223/tv/hxws.m3u8"
+      ]
+    },
+    {
+      "name": "深圳卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://204.12.221.218:8181/3m1080p/szws.m3u8",
+        "http://101.35.240.114:88/live.php?id=深圳卫视",
+        "http://101.35.240.114:88/live.php?id=深圳卫视4K"
+      ]
+    },
+    {
+      "name": "湖北卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://222.89.19.13:808/hls/47/index.m3u8",
+        "http://101.35.240.114:88/live.php?id=湖北卫视",
+        "http://tvbox6.icu/tv/migu.php?id=hubws"
+      ]
+    },
+    {
+      "name": "湖南卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://221.226.51.220:50081/newlive/live/hls/29/live.m3u8",
+        "http://101.35.240.114:88/live.php?id=湖南卫视",
+        "http://101.35.240.114:88/live.php?id=湖南卫视4K"
+      ]
+    },
+    {
+      "name": "甘肃卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://cssbyd.imwork.net:8082/hls/48/index.m3u8",
+        "http://101.35.240.114:88/live.php?id=甘肃卫视",
+        "http://tvbox6.icu/tv/migu.php?id=gsws"
+      ]
+    },
+    {
+      "name": "西藏卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://107.150.60.122/live/xzws.m3u8",
+        "http://101.35.240.114:88/live.php?id=西藏卫视",
+        "http://tvbox6.icu/tv/migu.php?id=xzws"
+      ]
+    },
+    {
+      "name": "贵州卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://221.226.51.220:50081/newlive/live/hls/39/live.m3u8",
+        "http://101.35.240.114:88/live.php?id=贵州卫视",
+        "http://tvbox6.icu/tv/migu.php?id=gzws"
+      ]
+    },
+    {
+      "name": "辽宁卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://204.12.221.218:8181/3m1080p/lnws.m3u8",
+        "http://101.35.240.114:88/live.php?id=辽宁卫视",
+        "http://43.251.226.89:8080/play/41.m3u8"
+      ]
+    },
+    {
+      "name": "重庆卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://110.72.84.44:808/hls/33/index.m3u8",
+        "http://101.35.240.114:88/live.php?id=重庆卫视",
+        "http://tvbox6.icu/tv/migu.php?id=cqws"
+      ]
+    },
+    {
+      "name": "陕西卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://110.72.84.47:808/hls/17/index.m3u8",
+        "http://101.35.240.114:88/live.php?id=陕西卫视"
+      ]
+    },
+    {
+      "name": "青海卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "http://60.220.167.102:9003/hls/22/index.m3u8",
+        "http://101.35.240.114:88/live.php?id=青海卫视",
+        "http://43.251.226.89:8080/play/48.m3u8"
+      ]
+    },
+    {
+      "name": "黑龙江卫视",
+      "group": "卫视",
+      "seed_urls": [
+        "https://idclive.hljtv.com:4430/live/hljws_own.m3u8",
+        "http://101.35.240.114:88/live.php?id=黑龙江卫视",
+        "http://120.76.248.139/live/bfgd/4200000095.m3u8"
+      ]
+    },
+    {
+      "name": "上海第一财经",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://t.061899.xyz/tl/tl.php?id=dycj",
+        "http://103.236.77.86:29824/608780988",
+        "https://satellitepull.cnr.cn/live/wx32dycjgb/playlist.m3u8"
+      ]
+    },
+    {
+      "name": "上视东方影视",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/617290047",
+        "http://1692r24e74.oicp.vip/yw/migu.php?id=617290047",
+        "http://bobohome.ignorelist.com:20247/migu?id=617290047"
+      ]
+    },
+    {
+      "name": "上视新闻综合",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://bobohome.ignorelist.com:20247/migu?id=651632657",
+        "http://175.24.134.198:1234/651632657"
+      ]
+    },
+    {
+      "name": "优漫卡通频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/626064703",
+        "http://1692r24e74.oicp.vip/yw/migu.php?id=626064703",
+        "http://bobohome.ignorelist.com:20247/migu?id=626064703"
+      ]
+    },
+    {
+      "name": "体育休闲频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/626064707",
+        "http://bobohome.ignorelist.com:20247/migu?id=626064707",
+        "http://xch819.cn:7788/626064707"
+      ]
+    },
+    {
+      "name": "公共新闻频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/626064693",
+        "http://1692r24e74.oicp.vip/yw/migu.php?id=626064693",
+        "http://bobohome.ignorelist.com:20247/migu?id=626064693"
+      ]
+    },
+    {
+      "name": "南京十八频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/838151753",
+        "http://1692r24e74.oicp.vip/yw/migu.php?id=838151753",
+        "http://bobohome.ignorelist.com:20247/migu?id=838151753"
+      ]
+    },
+    {
+      "name": "南京教科频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/838153729",
+        "http://1692r24e74.oicp.vip/yw/migu.php?id=838153729",
+        "http://bobohome.ignorelist.com:20247/migu?id=838153729"
+      ]
+    },
+    {
+      "name": "南京新闻综合频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/838109047",
+        "http://1692r24e74.oicp.vip/yw/migu.php?id=838109047",
+        "http://bobohome.ignorelist.com:20247/migu?id=838109047"
+      ]
+    },
+    {
+      "name": "南通新闻综合",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://ott.mobaibox.com/PLTV/3/224/3221228462/index.m3u8",
+        "http://103.236.77.86:29824/955227985"
+      ]
+    },
+    {
+      "name": "吉林乡村频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://bobohome.ignorelist.com:20247/migu?id=968553176",
+        "http://175.24.134.198:1234/968553176"
+      ]
+    },
+    {
+      "name": "吉林影视频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://bobohome.ignorelist.com:20247/migu?id=968553184",
+        "http://175.24.134.198:1234/968553184"
+      ]
+    },
+    {
+      "name": "吉林生活频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://bobohome.ignorelist.com:20247/migu?id=968553133",
+        "http://175.24.134.198:1234/968553133"
+      ]
+    },
+    {
+      "name": "吉林综艺文化频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://bobohome.ignorelist.com:20247/migu?id=968553163",
+        "http://175.24.134.198:1234/968553163"
+      ]
+    },
+    {
+      "name": "吉林都市频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://bobohome.ignorelist.com:20247/migu?id=968553190",
+        "http://175.24.134.198:1234/968553190"
+      ]
+    },
+    {
+      "name": "宜兴新闻综合",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/955227996",
+        "http://1692r24e74.oicp.vip/yw/migu.php?id=955227996",
+        "http://bobohome.ignorelist.com:20247/migu?id=955227996"
+      ]
+    },
+    {
+      "name": "宿迁新闻综合",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/639731832",
+        "http://1692r24e74.oicp.vip/yw/migu.php?id=639731832",
+        "http://bobohome.ignorelist.com:20247/migu?id=639731832"
+      ]
+    },
+    {
+      "name": "广东珠江频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/639731952",
+        "https://gx.484947.xyz/PLTV/77777777/224/3221225717/index.m3u8",
+        "http://bobohome.ignorelist.com:20247/migu?id=639731952"
+      ]
+    },
+    {
+      "name": "徐州新闻综合",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://stream3.huaihai.tv/xwzh1t/sd/live.m3u8",
+        "http://ott.mobaibox.com/PLTV/3/224/3221225945/index.m3u8",
+        "http://103.236.77.86:29824/639731747"
+      ]
+    },
+    {
+      "name": "江苏国际",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/626064674",
+        "http://1692r24e74.oicp.vip/yw/migu.php?id=626064674",
+        "http://bobohome.ignorelist.com:20247/migu?id=626064674"
+      ]
+    },
+    {
+      "name": "江苏城市频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/626064714",
+        "http://1692r24e74.oicp.vip/yw/migu.php?id=626064714",
+        "http://bobohome.ignorelist.com:20247/migu?id=626064714"
+      ]
+    },
+    {
+      "name": "江苏影视频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/626064697",
+        "http://1692r24e74.oicp.vip/yw/migu.php?id=626064697",
+        "http://bobohome.ignorelist.com:20247/migu?id=626064697"
+      ]
+    },
+    {
+      "name": "江苏教育",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://ott.mobaibox.com/PLTV/3/224/3221228613/index.m3u8",
+        "http://112.86.202.37:8112/JSBC_iptv/C10000231@JSBC",
+        "https://stream1.freetv.fun/7174b4fd66ddb2a7456b7040105dc27a1e57c166593870bb773cb5f6b4546c54.ctv"
+      ]
+    },
+    {
+      "name": "江苏综艺频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/626065193",
+        "http://1692r24e74.oicp.vip/yw/migu.php?id=626065193",
+        "http://bobohome.ignorelist.com:20247/migu?id=626065193"
+      ]
+    },
+    {
+      "name": "泰州新闻综合",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://ott.mobaibox.com/PLTV/3/224/3221228209/index.m3u8",
+        "http://103.236.77.86:29824/639731818",
+        "http://1692r24e74.oicp.vip/yw/migu.php?id=639731818"
+      ]
+    },
+    {
+      "name": "海南广播电视总台少儿频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/962067523",
+        "http://bobohome.ignorelist.com:20247/migu?id=962067523",
+        "http://xch819.cn:7788/962067523"
+      ]
+    },
+    {
+      "name": "海南广播电视总台文旅频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/962067526",
+        "http://bobohome.ignorelist.com:20247/migu?id=962067526",
+        "http://xch819.cn:7788/962067526"
+      ]
+    },
+    {
+      "name": "海南广播电视总台新闻频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/962067517",
+        "http://bobohome.ignorelist.com:20247/migu?id=962067517",
+        "http://xch819.cn:7788/962067517"
+      ]
+    },
+    {
+      "name": "海南广播电视总台社会与法频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/962045223",
+        "http://bobohome.ignorelist.com:20247/migu?id=962045223",
+        "http://xch819.cn:7788/962045223"
+      ]
+    },
+    {
+      "name": "海南广播电视总台自贸频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/962045226",
+        "http://bobohome.ignorelist.com:20247/migu?id=962045226",
+        "http://xch819.cn:7788/962045226"
+      ]
+    },
+    {
+      "name": "淮安新闻综合",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/639731826"
+      ]
+    },
+    {
+      "name": "溧水新闻综合",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/639737327"
+      ]
+    },
+    {
+      "name": "盐城新闻综合",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://ott.mobaibox.com/PLTV/3/224/3221228435/index.m3u8",
+        "http://103.236.77.86:29824/639731825",
+        "http://1692r24e74.oicp.vip/yw/migu.php?id=639731825"
+      ]
+    },
+    {
+      "name": "财富天下",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://137.175.111.185/bfgd/?id=231",
+        "http://cfss.cc/ds/bfgd.php?id=231&Cf.m3u8",
+        "http://[2409:8087:7004:20:1000::22]:6610/yinhe/2/ch00000090990000001689/index.m3u8?virtualDomain=yinhe.live_hls.zte.com"
+      ]
+    },
+    {
+      "name": "连云港新闻综合",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://ott.mobaibox.com/PLTV/3/224/3221227758/index.m3u8",
+        "http://[2409:8087:2001:20:2800:0:df6e:eb0f]/wh7f454c46tw1598526246_-2101199601/ott.mobaibox.com/PLTV/3/224/3221227758/index.m3u8",
+        "http://103.236.77.86:29824/639731715"
+      ]
+    },
+    {
+      "name": "镇江新闻综合",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://ott.mobaibox.com/PLTV/3/224/3221228246/index.m3u8",
+        "http://[2409:8087:2001:20:2800:0:df6e:eb27]/wh7f454c46tw1100784708_827843552/ott.mobaibox.com/PLTV/3/224/3221228246/index.m3u8",
+        "http://[2409:8087:2001:20:2800:0:df6e:eb24]/wh7f454c46tw3949322656_1360725434/ott.mobaibox.com/PLTV/4/224/3221228246/index.m3u8"
+      ]
+    },
+    {
+      "name": "陕西体育休闲频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/956909356",
+        "http://1692r24e74.oicp.vip/yw/migu.php?id=956909356",
+        "http://bobohome.ignorelist.com:20247/migu?id=956909356"
+      ]
+    },
+    {
+      "name": "陕西新闻资讯频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/956909289",
+        "http://1692r24e74.oicp.vip/yw/migu.php?id=956909289",
+        "http://bobohome.ignorelist.com:20247/migu?id=956909289"
+      ]
+    },
+    {
+      "name": "陕西秦腔频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/956909303",
+        "http://1692r24e74.oicp.vip/yw/migu.php?id=956909303",
+        "http://bobohome.ignorelist.com:20247/migu?id=956909303"
+      ]
+    },
+    {
+      "name": "陕西都市青春频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/956909358",
+        "http://1692r24e74.oicp.vip/yw/migu.php?id=956909358",
+        "http://bobohome.ignorelist.com:20247/migu?id=956909358"
+      ]
+    },
+    {
+      "name": "陕西银龄频道",
+      "group": "地方频道",
+      "seed_urls": [
+        "http://103.236.77.86:29824/956909362",
+        "http://1692r24e74.oicp.vip/yw/migu.php?id=956909362",
+        "http://bobohome.ignorelist.com:20247/migu?id=956909362"
+      ]
+    },
+    {
+      "name": "CHC动作电影",
+      "group": "影视/电影",
+      "seed_urls": [
+        "http://107.150.60.122/live/chcdz.m3u8",
+        "http://107.150.60.122/live/chcdz.m3u8"
+      ]
+    },
+    {
+      "name": "CHC家庭影院",
+      "group": "影视/电影",
+      "seed_urls": [
+        "http://107.150.60.122/live/chcjt.m3u8",
+        "http://107.150.60.122/live/chcjt.m3u8"
+      ]
+    },
+    {
+      "name": "CHC影迷电影",
+      "group": "影视/电影",
+      "seed_urls": [
+        "http://192.151.150.154/live/chchd.m3u8",
+        "http://192.151.150.154/live/chchd.m3u8"
+      ]
+    },
+    {
+      "name": "CHC高清电影",
+      "group": "影视/电影",
+      "seed_urls": [
+        "http://dassby.qqff.top:99/live/CHC高清/index.m3u8",
+        "http://dassby.qqff.top:99/live/CHC高清/index.m3u8"
+      ]
+    },
+    {
+      "name": "AMC Europe Bulgary",
+      "group": "影视/电影",
+      "seed_urls": [
+        "http://212.70.131.37:8000/play/a05k"
+      ]
+    },
+    {
+      "name": "AMC G",
+      "group": "影视/电影",
+      "seed_urls": [
+        "http://141.94.193.53:80/AMC_HD/index.m3u8"
+      ]
+    },
+    {
+      "name": "AMC Series Latin America",
+      "group": "影视/电影",
+      "seed_urls": [
+        "http://45.171.64.30:6060/play/a005/index.m3u8"
+      ]
+    },
+    {
+      "name": "AMC en Espanol",
+      "group": "影视/电影",
+      "seed_urls": [
+        "https://amc-amcespanol-1-us.vizio.wurl.tv/playlist.m3u8"
+      ]
+    },
+    {
+      "name": "AXN",
+      "group": "影视/电影",
+      "seed_urls": [
+        "http://125.227.210.55:4050/VideoInput/play.ts"
+      ]
+    },
+    {
+      "name": "AXN (Brazil)",
+      "group": "影视/电影",
+      "seed_urls": [
+        "http://170.83.16.50/AXN/index.m3u8"
+      ]
+    },
+    {
+      "name": "AXN Black (Poland) S",
+      "group": "影视/电影",
+      "seed_urls": [
+        "http://92.114.85.87:8014/play/a00h/index.m3u8"
+      ]
+    },
+    {
+      "name": "AXN Black (United States) Poland S",
+      "group": "影视/电影",
+      "seed_urls": [
+        "http://185.227.34.179:8080/axn-black/index.m3u8"
+      ]
+    },
+    {
+      "name": "AXN Crime",
+      "group": "影视/电影",
+      "seed_urls": [
+        "http://88.212.7.14/live/viasat_film/index.m3u8"
+      ]
+    },
+    {
+      "name": "AXN Latin America",
+      "group": "影视/电影",
+      "seed_urls": [
+        "http://138.121.15.230:9002/AXN/index.m3u8"
+      ]
+    },
+    {
+      "name": "AXN Movies",
+      "group": "影视/电影",
+      "seed_urls": [
+        "http://50.7.120.34:8080/AXN_BLACK/index.m3u8"
+      ]
+    },
+    {
+      "name": "AXN White (Poland) S",
+      "group": "影视/电影",
+      "seed_urls": [
+        "http://92.114.85.87:8014/play/a004/index.m3u8"
+      ]
+    },
+    {
+      "name": "AXN White (United States) Poland S",
+      "group": "影视/电影",
+      "seed_urls": [
+        "http://185.227.34.179:8080/axn-white/index.m3u8"
+      ]
+    },
+    {
+      "name": "B4U Kadak",
+      "group": "影视/电影",
+      "seed_urls": [
+        "https://amg01408-amg01408c6-amgplt0747.playout.now3.amagi.tv/b4ua001/playlist.m3u8"
+      ]
+    },
+    {
+      "name": "CCTV央视台球",
+      "group": "体育",
+      "seed_urls": [
+        "http://183.11.239.36:808/hls/73/index.m3u8",
+        "http://183.11.239.36:808/hls/73/index.m3u8"
+      ]
+    },
+    {
+      "name": "北京体育休闲",
+      "group": "体育",
+      "seed_urls": [
+        "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=btv6",
+        "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=btv6"
+      ]
+    },
+    {
+      "name": "天津体育",
+      "group": "体育",
+      "seed_urls": [
+        "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=tjtv5",
+        "http://192.151.150.154/live/tjtv5.m3u8",
+        "http://192.151.150.154/live/tjtv5.m3u8"
+      ]
+    },
+    {
+      "name": "央视台球",
+      "group": "体育",
+      "seed_urls": [
+        "http://124.112.189.52:4022/rtp/238.1.79.59:4608",
+        "http://124.112.189.52:4022/rtp/238.1.79.59:4608"
+      ]
+    },
+    {
+      "name": "新疆汉语体育健康",
+      "group": "体育",
+      "seed_urls": [
+        "http://107.150.60.122/live/xjtv7.m3u8",
+        "http://107.150.60.122/live/xjtv7.m3u8"
+      ]
+    },
+    {
+      "name": "澳门体育",
+      "group": "体育",
+      "seed_urls": [
+        "https://cc.123.rr.kg/163189/amty",
+        "https://cc.123.rr.kg/163189/amty"
+      ]
+    },
+    {
+      "name": "广东体育",
+      "group": "体育",
+      "seed_urls": [
+        "http://38.75.136.137:98/gslb/dsdqpub/gdty.m3u8?auth=testpub"
+      ]
+    },
+    {
+      "name": "辽宁体育",
+      "group": "体育",
+      "seed_urls": [
+        "http://dassby.qqff.top:99/live/辽宁体育/index.m3u8"
+      ]
+    },
+    {
+      "name": "Arena Sport 1",
+      "group": "体育",
+      "seed_urls": [
+        "http://88.212.15.50/live/test_arenasport/playlist.m3u8"
+      ]
+    },
+    {
+      "name": "Arena Sport 2",
+      "group": "体育",
+      "seed_urls": [
+        "http://88.212.15.50/live/test_arenasport_dva/playlist.m3u8"
+      ]
+    },
+    {
+      "name": "Claro Sports",
+      "group": "体育",
+      "seed_urls": [
+        "http://45.171.64.30:6060/play/a00w/index.m3u8",
+        "http://45.171.64.30:6060/play/a00w/index.m3u8"
+      ]
+    },
+    {
+      "name": "DD Sports HD",
+      "group": "体育",
+      "seed_urls": [
+        "https://cdn.pishow.tv/ott/live/1161/master.m3u8"
+      ]
+    },
+    {
+      "name": "DSports 2",
+      "group": "体育",
+      "seed_urls": [
+        "http://45.134.141.161:2200/ARG/DTV_SP2/tracks-v1a1/mono.m3u8"
+      ]
+    },
+    {
+      "name": "ESPN (Brazil)",
+      "group": "体育",
+      "seed_urls": [
+        "http://181.78.197.59:8000/play/a07z/index.m3u8"
+      ]
+    },
+    {
+      "name": "ESPN 2 (United States) HD",
+      "group": "体育",
+      "seed_urls": [
+        "http://85.237.89.160:9590/usa-s/ESPN-2-HD/index.m3u8"
+      ]
+    },
+    {
+      "name": "ESPN 4 (Brazil)",
+      "group": "体育",
+      "seed_urls": [
+        "http://181.78.197.59:8000/play/a07n/index.m3u8"
+      ]
+    },
+    {
+      "name": "ESPN 5 Latin America",
+      "group": "体育",
+      "seed_urls": [
+        "http://181.78.12.119:16123/play/ch19/index.m3u8"
+      ]
+    },
+    {
+      "name": "ESPNU HD",
+      "group": "体育",
+      "seed_urls": [
+        "http://85.237.89.160:9590/usa-s/ESPN-U-HD/index.m3u8"
+      ]
+    },
+    {
+      "name": "CEC国际教育",
+      "group": "教育",
+      "seed_urls": [
+        "http://play.cec-tv.com.cn/channel/cec-tv3.m3u8"
+      ]
+    },
+    {
+      "name": "中国教育3",
+      "group": "教育",
+      "seed_urls": [
+        "http://107.150.60.122/live/cetv3.m3u8"
+      ]
+    },
+    {
+      "name": "天津教育",
+      "group": "教育",
+      "seed_urls": [
+        "http://192.151.150.154/live/tjtv6.m3u8",
+        "http://192.151.150.154/live/tjtv6.m3u8"
+      ]
+    },
+    {
+      "name": "山东教育",
+      "group": "教育",
+      "seed_urls": [
+        "http://dassby.qqff.top:99/live/山东教育卫视/index.m3u8",
+        "http://dassby.qqff.top:99/live/山东教育卫视/index.m3u8"
+      ]
+    },
+    {
+      "name": "山东教育卫视",
+      "group": "教育",
+      "seed_urls": [
+        "http://14.157.24.38:2345/rtp/239.77.1.35:5146",
+        "http://14.157.24.38:2345/rtp/239.77.1.35:5146"
+      ]
+    },
+    {
+      "name": "浙江教育",
+      "group": "教育",
+      "seed_urls": [
+        "http://ali-m-l.cztv.com/channels/lantian/channel04/720p.m3u8",
+        "http://ali-m-l.cztv.com/channels/lantian/channel04/720p.m3u8"
+      ]
+    },
+    {
+      "name": "湖南教育",
+      "group": "教育",
+      "seed_urls": [
+        "http://107.150.60.122/live/hnjy.m3u8",
+        "http://107.150.60.122/live/hnjy.m3u8"
+      ]
+    },
+    {
+      "name": "科技PRO",
+      "group": "教育",
+      "seed_urls": [
+        "https://live.ottiptv.cc/douyu/9446511"
+      ]
+    },
+    {
+      "name": "邯郸科技教育",
+      "group": "教育",
+      "seed_urls": [
+        "https://jwcdnqx.hebyun.com.cn/live/hdkj/1500k/tzwj_video.m3u8",
+        "https://jwcdnqx.hebyun.com.cn/live/hdkj/1500k/tzwj_video.m3u8"
+      ]
+    },
+    {
+      "name": "中国教育-1",
+      "group": "教育",
+      "seed_urls": [
+        "http://183.239.248.218:8181/tsfile/live/1005_1.m3u8?key=txiptv&playlive=1&authid=0"
+      ]
+    },
+    {
+      "name": "中国教育电视台",
+      "group": "教育",
+      "seed_urls": [
+        "http://61.138.128.226:29901/tsfile/live/1021_1.m3u8?key=txiptv&playlive=1&authid=0"
+      ]
+    },
+    {
+      "name": "中国教育高清",
+      "group": "教育",
+      "seed_urls": [
+        "http://120.198.86.186:9901/tsfile/live/1077_1.m3u8?key=txiptv&playlive=1&authid=0"
+      ]
+    },
+    {
+      "name": "浙江教育科技",
+      "group": "教育",
+      "seed_urls": [
+        "http://ali-xwl.cztv.com/live/channel041080Plxw.m3u8"
+      ]
+    },
+    {
+      "name": "CETV1",
+      "group": "教育",
+      "seed_urls": [
+        "https://piccpndali.v.myalicdn.com/audio/cetv1_2.m3u8"
+      ]
+    },
+    {
+      "name": "CETV2",
+      "group": "教育",
+      "seed_urls": [
+        "https://piccpndali.v.myalicdn.com/audio/cetv2_2.m3u8"
+      ]
+    },
+    {
+      "name": "CETV4",
+      "group": "教育",
+      "seed_urls": [
+        "https://piccpndali.v.myalicdn.com/audio/cetv4_2.m3u8"
+      ]
+    },
+    {
+      "name": "First Channel /Education/ (2TV)",
+      "group": "教育",
+      "seed_urls": [
+        "https://tv.cdn.xsg.ge/gpb-2tv/index.m3u8"
+      ]
+    },
+    {
+      "name": "WCETV Digital Channel 31.8",
+      "group": "教育",
+      "seed_urls": [
+        "https://h5cul1yar48um3t.wcetv.com/hls/wcetv318.m3u8"
+      ]
+    },
+    {
+      "name": "CCTV央视文化精品",
+      "group": "纪实/生活",
+      "seed_urls": [
+        "http://173.208.212.130:8181/720p/ysjp.m3u8",
+        "http://173.208.212.130:8181/720p/ysjp.m3u8"
+      ]
+    },
+    {
+      "name": "CEC国际旅游",
+      "group": "纪实/生活",
+      "seed_urls": [
+        "http://play.cec-tv.com.cn/channel/cec-tv2.m3u8"
+      ]
+    },
+    {
+      "name": "世界地理",
+      "group": "纪实/生活",
+      "seed_urls": [
+        "http://dassby.qqff.top:99/live/世界地理/index.m3u8"
+      ]
+    },
+    {
+      "name": "世界纪录大全",
+      "group": "纪实/生活",
+      "seed_urls": [
+        "https://live.ottiptv.cc/douyu/9406359"
+      ]
+    },
+    {
+      "name": "中国味道 第4季-美食纪录片",
+      "group": "纪实/生活",
+      "seed_urls": [
+        "https://live.ottiptv.cc/yy/1382736845"
+      ]
+    },
+    {
+      "name": "佛山城市生活",
+      "group": "纪实/生活",
+      "seed_urls": [
+        "http://14.145.143.166:14022/rtp/239.253.43.53:5146",
+        "http://14.145.143.166:14022/rtp/239.253.43.53:5146"
+      ]
+    },
+    {
+      "name": "北京生活",
+      "group": "纪实/生活",
+      "seed_urls": [
+        "http://qqdwtypm.f3322.org:64022/rtp/239.3.1.117:8000",
+        "http://qqdwtypm.f3322.org:64022/rtp/239.3.1.117:8000"
+      ]
+    },
+    {
+      "name": "吉林生活",
+      "group": "纪实/生活",
+      "seed_urls": [
+        "http://107.150.60.122/live/jlsh.m3u8",
+        "http://107.150.60.122/live/jlsh.m3u8"
+      ]
+    },
+    {
+      "name": "哈尔滨生活",
+      "group": "纪实/生活",
+      "seed_urls": [
+        "https://stream.hrbtv.net/shpd/playlist.m3u8",
+        "https://stream.hrbtv.net/shpd/playlist.m3u8"
+      ]
+    },
+    {
+      "name": "央视文化精品",
+      "group": "纪实/生活",
+      "seed_urls": [
+        "http://14.145.143.166:14022/rtp/239.253.43.27:5146",
+        "http://14.145.143.166:14022/rtp/239.253.43.27:5146"
+      ]
+    },
+    {
+      "name": "山西文体生活",
+      "group": "纪实/生活",
+      "seed_urls": [
+        "http://113.26.251.182:8009/hls/23/index.m3u8",
+        "http://113.26.251.182:8009/hls/23/index.m3u8"
+      ]
+    },
+    {
+      "name": "广西综艺旅游",
+      "group": "纪实/生活",
+      "seed_urls": [
+        "http://107.150.60.122/live/gxzy.m3u8",
+        "http://107.150.60.122/live/gxzy.m3u8"
+      ]
+    },
+    {
+      "name": "美食星球",
+      "group": "纪实/生活",
+      "seed_urls": [
+        "http://167.88.62.43:64017/0.ts",
+        "http://167.88.62.43:64017/0.ts"
+      ]
+    },
+    {
+      "name": "辽宁生活",
+      "group": "纪实/生活",
+      "seed_urls": [
+        "http://dassby.qqff.top:99/live/辽宁生活/index.m3u8",
+        "http://dassby.qqff.top:99/live/辽宁生活/index.m3u8"
+      ]
+    },
+    {
+      "name": "Atlas",
+      "group": "纪实/生活",
+      "seed_urls": [
+        "https://cdn.whiplash.cc/whiplash-atlas/index.m3u8"
+      ]
+    },
+    {
+      "name": "HISTORY",
+      "group": "纪实/生活",
+      "seed_urls": [
+        "http://37.27.111.214:8080/live/27/hls.m3u8",
+        "http://37.27.111.214:8080/live/27/hls.m3u8"
+      ]
+    },
+    {
+      "name": "History (Czech Republic)",
+      "group": "纪实/生活",
+      "seed_urls": [
+        "http://88.212.15.50/live/test_history/playlist.m3u8"
+      ]
+    },
+    {
+      "name": "History (Hungary)",
+      "group": "纪实/生活",
+      "seed_urls": [
+        "http://88.212.7.14/live/history_hun/index.m3u8"
+      ]
+    },
+    {
+      "name": "CN卡通频道",
+      "group": "少儿/动画",
+      "seed_urls": [
+        "http://125.227.210.55:3027/VideoInput/play.ts"
+      ]
+    },
+    {
+      "name": "FZTV-4 Children 少儿频道",
+      "group": "少儿/动画",
+      "seed_urls": [
+        "http://live.zohi.tv/video/s10001-fztv-4/index.m3u8",
+        "http://live.zohi.tv/video/s10001-fztv-4/index.m3u8"
+      ]
+    },
+    {
+      "name": "北京卡酷少儿",
+      "group": "少儿/动画",
+      "seed_urls": [
+        "http://sagrad.org:8181/3m1080p/btvkk.m3u8",
+        "http://sagrad.org:8181/3m1080p/btvkk.m3u8"
+      ]
+    },
+    {
+      "name": "广东少儿",
+      "group": "少儿/动画",
+      "seed_urls": [
+        "http://gmxw.7766.org:808/hls/175/index.m3u8",
+        "http://gmxw.7766.org:808/hls/175/index.m3u8"
+      ]
+    },
+    {
+      "name": "日本动漫1",
+      "group": "少儿/动画",
+      "seed_urls": [
+        "https://lbbf9.com/20191105/xAf8e6gN/index.m3u8"
+      ]
+    },
+    {
+      "name": "日本动漫2",
+      "group": "少儿/动画",
+      "seed_urls": [
+        "https://lbbf9.com/20191105/6dCdeenO/index.m3u8"
+      ]
+    },
+    {
+      "name": "江西少儿家庭",
+      "group": "少儿/动画",
+      "seed_urls": [
+        "http://107.150.60.122/live/jxtv6.m3u8",
+        "http://107.150.60.122/live/jxtv6.m3u8"
+      ]
+    },
+    {
+      "name": "浙江少儿",
+      "group": "少儿/动画",
+      "seed_urls": [
+        "http://ali-vl.cztv.com/channels/lantian/channel008/360p.m3u8",
+        "http://ali-vl.cztv.com/channels/lantian/channel008/360p.m3u8"
+      ]
+    },
+    {
+      "name": "深圳少儿",
+      "group": "少儿/动画",
+      "seed_urls": [
+        "http://14.145.143.166:14022/rtp/239.77.1.244:5146",
+        "http://14.145.143.166:14022/rtp/239.77.1.244:5146"
+      ]
+    },
+    {
+      "name": "福建少儿",
+      "group": "少儿/动画",
+      "seed_urls": [
+        "http://183.250.156.180:9999/newlive/live/hls/26/live.m3u8",
+        "http://183.250.156.180:9999/newlive/live/hls/26/live.m3u8"
+      ]
+    },
+    {
+      "name": "少儿动画",
+      "group": "少儿/动画",
+      "seed_urls": [
+        "http://120.196.235.42:9901/tsfile/live/1042_1.m3u8?key=txiptv&playlive=1&authid=0"
+      ]
+    },
+    {
+      "name": "少儿卫视",
+      "group": "少儿/动画",
+      "seed_urls": [
+        "http://120.198.95.220:9901/tsfile/live/1032_1.m3u8?key=txiptv&playlive=1&authid=0"
+      ]
+    },
+    {
+      "name": "少儿频道",
+      "group": "少儿/动画",
+      "seed_urls": [
+        "http://ali-xwl.cztv.com/live/channel081080Plxw.m3u8"
+      ]
+    },
+    {
+      "name": "Baby Shark TV",
+      "group": "少儿/动画",
+      "seed_urls": [
+        "https://newidco-babysharktv-1-us.roku.wurl.tv/playlist.m3u8"
+      ]
+    },
+    {
+      "name": "Boing Plus",
+      "group": "少儿/动画",
+      "seed_urls": [
+        "http://95.141.36.9:8080/stream/181/index.m3u8"
+      ]
+    },
+    {
+      "name": "Carousel",
+      "group": "少儿/动画",
+      "seed_urls": [
+        "http://s7.merlive.am/Karusel/index.m3u8"
+      ]
+    },
+    {
+      "name": "Cartoon Network (Turkiye)",
+      "group": "少儿/动画",
+      "seed_urls": [
+        "http://176.65.153.40:6002/play/a013/index.m3u8"
+      ]
+    },
+    {
+      "name": "Cartoon Network Arabic",
+      "group": "少儿/动画",
+      "seed_urls": [
+        "http://149.100.11.252:8000/play/a056/index.m3u8"
+      ]
+    },
+    {
+      "name": "HD音乐",
+      "group": "音乐/戏曲",
+      "seed_urls": [
+        "https://lhttp.qingting.fm/live/15318341/64k.mp3"
+      ]
+    },
+    {
+      "name": "亚洲音乐",
+      "group": "音乐/戏曲",
+      "seed_urls": [
+        "https://lhttp.qingting.fm/live/5022405/64k.mp3"
+      ]
+    },
+    {
+      "name": "吉林音乐",
+      "group": "音乐/戏曲",
+      "seed_urls": [
+        "https://lhttp.qingting.fm/live/1831/64k.mp3"
+      ]
+    },
+    {
+      "name": "四川音乐",
+      "group": "音乐/戏曲",
+      "seed_urls": [
+        "https://lhttp.qingting.fm/live/1110/64k.mp3"
+      ]
+    },
+    {
+      "name": "山西音乐",
+      "group": "音乐/戏曲",
+      "seed_urls": [
+        "https://lhttp.qingting.fm/live/4932/64k.mp3"
+      ]
+    },
+    {
+      "name": "广东音乐",
+      "group": "音乐/戏曲",
+      "seed_urls": [
+        "https://lhttp.qingting.fm/live/1260/64k.mp3"
+      ]
+    },
+    {
+      "name": "广西音乐",
+      "group": "音乐/戏曲",
+      "seed_urls": [
+        "https://lhttp.qingting.fm/live/4875/64k.mp3"
+      ]
+    },
+    {
+      "name": "江苏音乐",
+      "group": "音乐/戏曲",
+      "seed_urls": [
+        "https://lhttp.qingting.fm/live/4936/64k.mp3"
+      ]
+    },
+    {
+      "name": "江西音乐",
+      "group": "音乐/戏曲",
+      "seed_urls": [
+        "http://lhttp.qingting.fm/live/1802/64k.mp3"
+      ]
+    },
+    {
+      "name": "河北音乐",
+      "group": "音乐/戏曲",
+      "seed_urls": [
+        "https://lhttp.qingting.fm/live/1649/64k.mp3"
+      ]
+    },
+    {
+      "name": "浙江音乐",
+      "group": "音乐/戏曲",
+      "seed_urls": [
+        "https://lhttp.qingting.fm/live/4866/64k.mp3"
+      ]
+    },
+    {
+      "name": "湖南音乐",
+      "group": "音乐/戏曲",
+      "seed_urls": [
+        "https://lhttp.qingting.fm/live/4979/64k.mp3"
+      ]
+    },
+    {
+      "name": "贵州音乐",
+      "group": "音乐/戏曲",
+      "seed_urls": [
+        "https://lhttp.qingting.fm/live/20067/64k.mp3"
+      ]
+    },
+    {
+      "name": "重庆音乐",
+      "group": "音乐/戏曲",
+      "seed_urls": [
+        "https://lhttp.qingting.fm/live/647/64k.mp3"
+      ]
+    },
+    {
+      "name": "陕西音乐",
+      "group": "音乐/戏曲",
+      "seed_urls": [
+        "https://lhttp.qingting.fm/live/4873/64k.mp3"
+      ]
+    },
+    {
+      "name": "Music Box Classic",
+      "group": "音乐/戏曲",
+      "seed_urls": [
+        "http://88.212.15.50/live/mb_classic/index.m3u8"
+      ]
+    },
+    {
+      "name": "Music Box Dance",
+      "group": "音乐/戏曲",
+      "seed_urls": [
+        "http://88.212.15.50/live/mb_dance/index.m3u8"
+      ]
+    },
+    {
+      "name": "Music Box Hits",
+      "group": "音乐/戏曲",
+      "seed_urls": [
+        "http://88.212.15.50/live/mb_hits/index.m3u8"
+      ]
+    },
+    {
+      "name": "CCTV-4K超高清",
+      "group": "4K/超高清",
+      "seed_urls": [
+        "http://107.150.60.122/live/cctv4k.m3u8"
+      ]
+    },
+    {
+      "name": "北京纪实8K",
+      "group": "4K/超高清",
+      "seed_urls": [
+        "http://120.76.248.139/live/bfgd/4200000113.m3u8"
+      ]
+    },
+    {
+      "name": "南国都市4K",
+      "group": "4K/超高清",
+      "seed_urls": [
+        "https://tencentplay.gztv.com/live/nanguodushi.m3u8?txSecret=550af55c0ea34ce492748481415b6dfa&txTime=1903e7b17de"
+      ]
+    },
+    {
+      "name": "河北4K",
+      "group": "4K/超高清",
+      "seed_urls": [
+        "https://event.pull.hebtv.com:443/live/live101.m3u8"
+      ]
+    },
+    {
+      "name": "苏州4K",
+      "group": "4K/超高清",
+      "seed_urls": [
+        "https://tylive.kan0512.com/norecord/csztv4k_4k.m3u8"
+      ]
+    },
+    {
+      "name": "4Kurd",
+      "group": "4K/超高清",
+      "seed_urls": [
+        "https://4kuhls.persiana.live/hls/stream.m3u8"
+      ]
+    },
+    {
+      "name": "CCTV8K HD",
+      "group": "4K/超高清",
+      "seed_urls": [
+        "http://192.151.150.154/live/cctv8k.m3u8"
+      ]
+    },
+    {
+      "name": "Eurosport 4K Czechia",
+      "group": "4K/超高清",
+      "seed_urls": [
+        "http://88.212.15.50/live/esp_4k_atk/playlist.m3u8"
+      ]
+    },
+    {
+      "name": "Public 4K TV",
+      "group": "4K/超高清",
+      "seed_urls": [
+        "http://103.180.240.141:8080/hls/main1/playlist.m3u8"
+      ]
+    },
+    {
+      "name": "Travel Mix 4K",
+      "group": "4K/超高清",
+      "seed_urls": [
+        "http://91.235.165.117:8001/play/a08c/index.m3u8"
+      ]
+    }
+  ]
+}

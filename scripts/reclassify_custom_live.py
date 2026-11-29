@@ -44,8 +44,8 @@ def _replace_group(line: str, group: str) -> str:
 
 
 def reclassify(m3u_bytes: bytes, txt_bytes: bytes, status_bytes: bytes,
-               local_snapshot: Path | None = None) -> tuple[bytes, bytes, dict]:
-    original_status = preserve_custom_live.validate(m3u_bytes, txt_bytes, status_bytes)
+               local_snapshot: Path | None = None, prefix: str = "custom-live") -> tuple[bytes, bytes, dict]:
+    original_status = preserve_custom_live.validate(m3u_bytes, txt_bytes, status_bytes, prefix=prefix)
     try:
         m3u_text = m3u_bytes.decode("utf-8")
         txt_text = txt_bytes.decode("utf-8")
@@ -161,19 +161,21 @@ def reclassify(m3u_bytes: bytes, txt_bytes: bytes, status_bytes: bytes,
         "Groups were recalculated from channel names and explicit metadata. Obvious VOD/movie/program titles remain in Other; "
         "this text-based grouping does not prove that an item is a linear TV channel. Existing bounded sample-decode results are unchanged."
     )
+    m3u_name, txt_name, _ = preserve_custom_live.files_for(prefix)
+    status["playlist_prefix"] = prefix
     status["playlist_sha256"] = {
-        "custom-live.m3u": hashlib.sha256(updated_m3u).hexdigest(),
-        "custom-live.txt": hashlib.sha256(updated_txt).hexdigest(),
+        m3u_name: hashlib.sha256(updated_m3u).hexdigest(),
+        txt_name: hashlib.sha256(updated_txt).hexdigest(),
     }
     status_bytes_out = (json.dumps(status, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-    preserve_custom_live.validate(updated_m3u, updated_txt, status_bytes_out)
+    preserve_custom_live.validate(updated_m3u, updated_txt, status_bytes_out, prefix=prefix)
     return updated_m3u, updated_txt, status_bytes_out
 
 
-def fetch_public_files() -> tuple[bytes, bytes, bytes]:
-    values = [preserve_custom_live.fetch(name) for name in preserve_custom_live.FILES]
+def fetch_public_files(prefix: str = "custom-live") -> tuple[bytes, bytes, bytes]:
+    values = [preserve_custom_live.fetch(name) for name in preserve_custom_live.files_for(prefix)]
     if any(value is None for value in values):
-        raise RuntimeError("current public custom-live publication is missing or incomplete")
+        raise RuntimeError(f"current public {prefix} publication is missing or incomplete")
     return values[0], values[1], values[2]
 
 
@@ -182,16 +184,20 @@ def main() -> int:
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--with-local-snapshot", type=Path, default=None,
                         help="merge this dated mainland-verified snapshot into the publication")
+    parser.add_argument("--prefix", default="daily-live",
+                        help="public filename prefix to regroup")
     args = parser.parse_args()
     try:
-        m3u, txt, status = reclassify(*fetch_public_files(), local_snapshot=args.with_local_snapshot)
+        m3u, txt, status = reclassify(*fetch_public_files(args.prefix),
+                                      local_snapshot=args.with_local_snapshot, prefix=args.prefix)
         args.output_dir.mkdir(parents=True, exist_ok=True)
-        (args.output_dir / "custom-live.m3u").write_bytes(m3u)
-        (args.output_dir / "custom-live.txt").write_bytes(txt)
-        (args.output_dir / "custom-live-status.json").write_bytes(status)
+        m3u_name, txt_name, status_name = preserve_custom_live.files_for(args.prefix)
+        (args.output_dir / m3u_name).write_bytes(m3u)
+        (args.output_dir / txt_name).write_bytes(txt)
+        (args.output_dir / status_name).write_bytes(status)
         published = json.loads(status.decode("utf-8"))["published_channel_count"]
     except (OSError, RuntimeError, ValueError, KeyError) as exc:
-        print(f"Custom-live regrouping failed: {exc}", file=sys.stderr)
+        print(f"Live regrouping failed: {exc}", file=sys.stderr)
         return 1
     print(f"Regrouped {published} previously sample-decoded channels; no channel URLs were re-probed")
     return 0

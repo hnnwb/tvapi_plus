@@ -94,15 +94,23 @@ python3 scripts/refresh_status.py --request-profile tvbox --report /tmp/probe-re
 
 默认只做离线元数据检查。`--check-urls` 仅联系解析到公网地址的第三方主机，使用有超时和响应体大小限制的 GET 请求；跳转目标也必须是公网 HTTP(S)，不执行响应内容。它会对 TVBox JSON、多仓 `urls`、M3U/TXT、直播 JSON 和 EPG XML 做基本结构检查。网络探测失败只记录在报告中，不会自动删除或改写目录条目。不同地区、网络、User-Agent 和上游策略可能导致结果不同。刷新脚本默认用项目标识 UA；可选 `--request-profile tvbox` 只模拟 TVBox 风格的配置拉取请求头（`okhttp/3.15` 和 `X-Requested-With: com.github.tvbox.osc`），用来观察服务端兼容性差异，不会运行客户端、Spider 或播放器，也不代表实际导入/播放测试。
 
-### 本地自定义直播清单（实验性）
+### 直播清单（每日验证 + 个人自定义）
 
 ```sh
 python3 scripts/build_custom_live.py --output-dir /tmp/tvapi-custom-live
 # 可选：最多取样解码 160 个频道；需要本机 ffmpeg，不会连接或启动 TVBox 客户端
 python3 scripts/build_custom_live.py --probe-channels --max-probes 160 --output-dir /tmp/tvapi-custom-live
+# 从当日验证池刷新个人自定义清单（频道固定在 config/my-live-channels.json）
+python3 scripts/build_my_live.py \
+  --verified-m3u dist/custom-live/custom-live-sample-decoded.m3u \
+  --verified-txt dist/custom-live/custom-live-sample-decoded.txt \
+  --daily-status dist/public/daily-live-status.json \
+  --output-dir /tmp/tvapi-my-live
 ```
 
-频道来源在 `config/custom-live-sources.json` 中显式列出；输出按央视、卫视、地方、特色、港澳台、国际和其他分组，生成 M3U、TVBox TXT 与状态 JSON。明显的点播/电影/剧集/节目标题仍保留在清单中，并归入「其他」；重分组不会删除条目，也不意味着每个解码成功的地址都是真正的线性电视频道。GitHub Actions 每天 UTC 20:23 重新读取 38 个选定清单并探测本轮成功采集到的全部去重候选（数量随上游清单变化；每轮先冻结输入，且只有这些候选全部扫描完成才会部署）。临时取不到的清单会在状态 JSON 中列出，不会伪装成已扫描；这些清单里的频道自然不会进入本轮候选集。只有有界公网响应样本经 FFmpeg 解码成功的频道进入稳定发布清单：一部分由 GitHub Actions 运行器每日验证，另一部分是 `data/custom-live-local-verified.json` 记录的中国大陆网络本地验证快照（含验证时间与网络说明），发布时会合并并在状态 JSON 中以 `local_verified_count`、`local_verified_at`、`local_verified_network` 标注。两类判定都是有限字节样本解码，不等于持续直播或客户端播放。未测与失败频道候选仅用于本轮内部完整性核对，不会发布到清单。`sample-decoded` 仅说明该次有限字节样本成功解码，不等于持续直播、客户端兼容、版权或转载授权。成功清单地址：[`custom-live.m3u`](https://hnnwb.github.io/tvapi_plus/custom-live.m3u)、[`custom-live.txt`](https://hnnwb.github.io/tvapi_plus/custom-live.txt)；检查时间与数量见 [`custom-live-status.json`](https://hnnwb.github.io/tvapi_plus/custom-live-status.json)。部署前要求本轮扫描覆盖全部候选，否则拒绝发布。该任务只由 Actions 上传并部署结果，不提交生成文件或改写目录数据；其他 Pages 部署会保留上次的直播文件。源列表和频道 URL 属外部不可信输入，发布结果仍需按外部资源使用。
+频道来源在 `config/custom-live-sources.json` 中显式列出；输出按央视、卫视、地方、特色、港澳台、国际和其他分组，生成 M3U、TVBox TXT 与状态 JSON。明显的点播/电影/剧集/节目标题仍保留在清单中，并归入「其他」；重分组不会删除条目，也不意味着每个解码成功的地址都是真正的线性电视频道。GitHub Actions 每天 UTC 20:23 重新读取 38 个选定清单并探测本轮成功采集到的全部去重候选（数量随上游清单变化；每轮先冻结输入，且只有这些候选全部扫描完成才会部署）。临时取不到的清单会在状态 JSON 中列出，不会伪装成已扫描；这些清单里的频道自然不会进入本轮候选集。只有有界公网响应样本经 FFmpeg 解码成功的频道进入稳定发布清单：一部分由 GitHub Actions 运行器每日验证，另一部分是 `data/custom-live-local-verified.json` 记录的中国大陆网络本地验证快照（含验证时间与网络说明），发布时会合并并在状态 JSON 中以 `local_verified_count`、`local_verified_at`、`local_verified_network` 标注。两类判定都是有限字节样本解码，不等于持续直播或客户端播放。未测与失败频道候选仅用于本轮内部完整性核对，不会发布到清单。`sample-decoded` 仅说明该次有限字节样本成功解码，不等于持续直播、客户端兼容、版权或转载授权。这份每日全量验证清单以 [`daily-live.m3u`](https://hnnwb.github.io/tvapi_plus/daily-live.m3u)、[`daily-live.txt`](https://hnnwb.github.io/tvapi_plus/daily-live.txt) 发布；检查时间与数量见 [`daily-live-status.json`](https://hnnwb.github.io/tvapi_plus/daily-live-status.json)。部署前要求本轮扫描覆盖全部候选，否则拒绝发布。
+
+在每日任务里，全量验证完成后会用同一份当日验证池刷新**个人自定义清单**：频道集合固定在 `config/my-live-channels.json`，每个频道优先采用当日解码成功的地址，其次采用当天复验通过的精选种子地址；两者都不可用时保留种子地址并标记 `seed-only`（不代表当日已验证），凭据地址或重复端点会被剔除并计入状态。清单以 [`my-live.m3u`](https://hnnwb.github.io/tvapi_plus/my-live.m3u)、[`my-live.txt`](https://hnnwb.github.io/tvapi_plus/my-live.txt) 发布，分级统计见 [`my-live-status.json`](https://hnnwb.github.io/tvapi_plus/my-live-status.json)。两类清单都在同一次 run 内、一次 Pages 部署中发布；其他 Pages 部署会保留上次的直播文件。该任务只由 Actions 上传并部署结果，不提交生成文件或改写目录数据。源列表和频道 URL 属外部不可信输入，发布结果仍需按外部资源使用。
 
 ## GitHub Actions
 

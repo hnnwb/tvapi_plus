@@ -1,4 +1,4 @@
-name: Publish verified custom live playlist
+name: Publish verified daily and personal live playlists
 
 on:
   schedule:
@@ -19,6 +19,7 @@ jobs:
       scan_id: ${{ steps.scan-meta.outputs.scan_id }}
       candidate_count: ${{ steps.scan-meta.outputs.candidate_count }}
       published_count: ${{ steps.scan-meta.outputs.published_count }}
+      my_live_count: ${{ steps.scan-meta.outputs.my_live_count }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,26 +52,43 @@ jobs:
             --shard-root dist/custom-live-shards \
             --shard-count 1 \
             --output-dir dist/custom-live
-      - name: Create successful-only public playlists
-        run: python scripts/publish_custom_live.py --input-dir dist/custom-live --site-dir dist/custom-live-public
+      # Step 1 of the day: the full daily collection-and-verification playlist.
+      - name: Create daily-live playlists from successful-only endpoints
+        run: python scripts/publish_custom_live.py --input-dir dist/custom-live --site-dir dist/public --prefix daily-live
+      # Step 2 of the day: refresh the personal curated playlist from that same
+      # verified pool, so every address that decoded today is reused first.
+      - name: Refresh my-live from the day's verified pool
+        run: |
+          python scripts/build_my_live.py \
+            --manifest config/my-live-channels.json \
+            --verified-m3u dist/custom-live/custom-live-sample-decoded.m3u \
+            --verified-txt dist/custom-live/custom-live-sample-decoded.txt \
+            --daily-status dist/public/daily-live-status.json \
+            --output-dir dist/public \
+            --workers 12
       - name: Export scan identity for exact post-deploy verification
         id: scan-meta
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import json
           from pathlib import Path
-          status = json.loads(Path("dist/custom-live-public/custom-live-status.json").read_text(encoding="utf-8"))
-          print(f"scan_id={status['scan_id']}")
-          print(f"candidate_count={status['candidate_channel_count']}")
-          print(f"published_count={status['published_channel_count']}")
+          daily = json.loads(Path("dist/public/daily-live-status.json").read_text(encoding="utf-8"))
+          mine = json.loads(Path("dist/public/my-live-status.json").read_text(encoding="utf-8"))
+          print(f"scan_id={daily['scan_id']}")
+          print(f"candidate_count={daily['candidate_channel_count']}")
+          print(f"published_count={daily['published_channel_count']}")
+          print(f"my_live_count={mine['channel_count']}")
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: custom-live-public-${{ github.run_number }}
+          name: live-public-${{ github.run_number }}
           path: |
-            dist/custom-live-public/custom-live.m3u
-            dist/custom-live-public/custom-live.txt
-            dist/custom-live-public/custom-live-status.json
+            dist/public/daily-live.m3u
+            dist/public/daily-live.txt
+            dist/public/daily-live-status.json
+            dist/public/my-live.m3u
+            dist/public/my-live.txt
+            dist/public/my-live-status.json
           retention-days: 1
           if-no-files-found: error
 
@@ -100,9 +118,9 @@ jobs:
           python-version: "3.12"
       - uses: actions/download-artifact@v4
         with:
-          name: custom-live-public-${{ github.run_number }}
-          path: dist/custom-live-public
-      - name: Assemble latest complete Pages site and add this scan's verified playlists
+          name: live-public-${{ github.run_number }}
+          path: dist/public
+      - name: Assemble latest complete Pages site and add both verified playlists
         run: |
           mkdir -p _site/reports
           cp index.html styles.css app.js _site/
@@ -113,15 +131,14 @@ jobs:
           cp reports/interface-screening.json _site/reports/
           cp reports/single-source-audit.json _site/reports/
           python scripts/build_subscriptions.py --output-dir _site
-          cp dist/custom-live-public/custom-live.m3u _site/
-          cp dist/custom-live-public/custom-live.txt _site/
-          cp dist/custom-live-public/custom-live-status.json _site/
+          cp dist/public/daily-live.m3u dist/public/daily-live.txt dist/public/daily-live-status.json _site/
+          cp dist/public/my-live.m3u dist/public/my-live.txt dist/public/my-live-status.json _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       # One deployment action per run: deploy-pages@v4 rejects a run holding more than one
       # "github-pages" artifact, so re-running this whole job can never publish again.
-      - name: Deploy latest catalog plus verified live playlists
+      - name: Deploy latest catalog plus both verified live playlists
         id: deployment
         uses: actions/deploy-pages@v4
       - name: Explain the only supported recovery when Pages deployment fails
@@ -134,6 +151,7 @@ jobs:
         env:
           EXPECTED_CANDIDATES: ${{ needs.scan.outputs.candidate_count }}
           EXPECTED_PUBLISHED: ${{ needs.scan.outputs.published_count }}
+          EXPECTED_MY_LIVE: ${{ needs.scan.outputs.my_live_count }}
           SCAN_ID: ${{ needs.scan.outputs.scan_id }}
         run: |
           python - <<'PY'
@@ -146,38 +164,70 @@ jobs:
           expected_scan = os.environ["SCAN_ID"]
           expected_candidates = int(os.environ["EXPECTED_CANDIDATES"])
           expected_published = int(os.environ["EXPECTED_PUBLISHED"])
+          expected_my_live = int(os.environ["EXPECTED_MY_LIVE"])
+
+          def fetch(name, tag):
+              url = base + name + "?" + tag + "=" + expected_scan + "&t=" + str(time.time_ns())
+              req = urllib.request.Request(url, headers={"Cache-Control": "no-cache"})
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  return response.read(16 * 1024 * 1024 + 1)
+
+          daily_status = None
           for attempt in range(18):
               try:
-                  req = urllib.request.Request(base + "custom-live-status.json?scan=" + expected_scan + "&t=" + str(time.time_ns()), headers={"Cache-Control": "no-cache"})
-                  with urllib.request.urlopen(req, timeout=20) as response:
-                      status_body = response.read(1024 * 1024 + 1)
-                  if len(status_body) > 1024 * 1024:
-                      raise SystemExit("public status exceeds verification size cap")
-                  status = json.loads(status_body.decode("utf-8"))
-                  if (status.get("scan_id") == expected_scan
-                          and status.get("candidate_channel_count") == expected_candidates
-                          and status.get("published_channel_count") == expected_published):
+                  body = fetch("daily-live-status.json", "scan")
+                  if len(body) > 1024 * 1024:
+                      raise SystemExit("public daily status exceeds verification size cap")
+                  candidate = json.loads(body.decode("utf-8"))
+                  if (candidate.get("scan_id") == expected_scan
+                          and candidate.get("candidate_channel_count") == expected_candidates
+                          and candidate.get("published_channel_count") == expected_published):
+                      daily_status = candidate
                       break
               except (OSError, ValueError, KeyError, UnicodeDecodeError):
                   pass
               time.sleep(10)
-          else:
-              raise SystemExit("public status URL did not converge to this exact scan")
-          for name in ("custom-live.m3u", "custom-live.txt"):
-              req = urllib.request.Request(base + name + "?scan=" + expected_scan + "&t=" + str(time.time_ns()), headers={"Cache-Control": "no-cache"})
-              with urllib.request.urlopen(req, timeout=30) as response:
-                  body = response.read(16 * 1024 * 1024 + 1)
+          if daily_status is None:
+              raise SystemExit("public daily status URL did not converge to this exact scan")
+
+          my_status = None
+          for attempt in range(18):
+              try:
+                  body = fetch("my-live-status.json", "scan")
+                  if len(body) > 1024 * 1024:
+                      raise SystemExit("public my-live status exceeds verification size cap")
+                  candidate = json.loads(body.decode("utf-8"))
+                  if candidate.get("scan_id") == expected_scan and candidate.get("channel_count") == expected_my_live:
+                      my_status = candidate
+                      break
+              except (OSError, ValueError, KeyError, UnicodeDecodeError):
+                  pass
+              time.sleep(10)
+          if my_status is None:
+              raise SystemExit("public my-live status URL did not converge to this exact scan")
+
+          checks = [
+              ("daily-live.m3u", daily_status, expected_published, "#EXTINF:"),
+              ("daily-live.txt", daily_status, expected_published, ",#genre#"),
+              ("my-live.m3u", my_status, expected_my_live, "#EXTINF:"),
+              ("my-live.txt", my_status, expected_my_live, ",#genre#"),
+          ]
+          for name, status, expected_count, marker in checks:
+              body = fetch(name, "scan")
               if len(body) > 16 * 1024 * 1024:
                   raise SystemExit(name + " exceeds verification size cap")
               expected_hash = status.get("playlist_sha256", {}).get(name)
               if not isinstance(expected_hash, str) or hashlib.sha256(body).hexdigest() != expected_hash:
                   raise SystemExit(name + " bytes do not match the exact verified scan")
               text = body.decode("utf-8")
-              if name.endswith(".m3u"):
+              if marker == "#EXTINF:":
                   actual = sum(line.startswith("#EXTINF:") for line in text.splitlines())
               else:
-                  actual = sum(bool(line.strip()) and not line.rstrip().endswith(",#genre#") for line in text.splitlines())
-              if actual != expected_published:
-                  raise SystemExit(f"{name} has {actual} channels, expected {expected_published}")
-          print(json.dumps({"status": status, "verified_urls": [base + "custom-live.m3u", base + "custom-live.txt"]}, ensure_ascii=False))
+                  actual = sum(bool(line.strip()) and not line.rstrip().endswith(marker) for line in text.splitlines())
+              if actual != expected_count:
+                  raise SystemExit(f"{name} has {actual} channels, expected {expected_count}")
+          print(json.dumps({
+              "status": "ok", "scan_id": expected_scan,
+              "verified_urls": [base + name for name, _, _, _ in checks] + [base + "daily-live-status.json", base + "my-live-status.json"],
+          }, ensure_ascii=False))
           PY
