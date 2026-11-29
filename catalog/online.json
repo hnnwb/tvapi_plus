@@ -1094,7 +1094,7 @@
   {
     "id": "zhuiju-ys-cxkjg-cn-39",
     "name": "创享影视",
-    "url": "https://ys.cxkjg.cn/",
+    "url": "https://cxys1.top/",
     "format": "web",
     "source": "https://github.com/laoma528/awesome-zhuiju-free",
     "license": "The upstream directory is CC BY 4.0, which covers its directory text only. This entry links to a third-party site; its operator is solely responsible for content, availability, terms of service, and whether material offered there is licensed for distribution.",
@@ -1110,7 +1110,10 @@
       },
       "status": "caution",
       "checked_at": "2026-10-10"
-    }
+    },
+    "fallback_urls": [
+      "https://ys.cxkjg.cn/"
+    ]
   },
   {
     "id": "zhuiju-yingxivod-com-53",
