@@ -25,9 +25,9 @@ on:
       - "README.en.md"
       - ".github/workflows/catalog-check.yml"
       - "config/custom-live-sources.json"
-      - "curated-live-164.txt"
-      - "curated-live-164.m3u"
-      - "curated-live-164-report.md"
+      - "curated-live-revised.txt"
+      - "curated-live-revised.m3u"
+      - "curated-live-revised-report.md"
       - "scripts/build_custom_live.py"
       - "scripts/publish_custom_live.py"
       - "scripts/preserve_custom_live.py"
@@ -60,7 +60,7 @@ jobs:
           python3 -m unittest discover -s tests
           mkdir -p _site
           cp index.html styles.css app.js _site/
-          cp curated-live-164.txt curated-live-164.m3u curated-live-164-report.md _site/
+          cp curated-live-revised.txt curated-live-revised.m3u curated-live-revised-report.md _site/
           cp -R catalog _site/catalog
           if [ -f probe-report.json ]; then cp probe-report.json _site/; fi
           mkdir -p _site/reports
