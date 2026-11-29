@@ -1,20 +1,7 @@
 {
-  "generated_at": "2026-11-29T14:25:25.302661+00:00",
+  "generated_at": "2026-11-29T23:13:34.927741+00:00",
   "errors": [],
-  "changed": [
-    {
-      "id": "ys-cxkjg-cn-39",
-      "before": {
-        "name": "创享影视",
-        "url": "https://ys.cxkjg.cn/"
-      },
-      "after": {
-        "name": "创享影视",
-        "url": "https://cxys1.top/"
-      },
-      "action": "address followed; previous kept as fallback"
-    }
-  ],
+  "changed": [],
   "added": [],
   "removed": [],
   "imported": []
