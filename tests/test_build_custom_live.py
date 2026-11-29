@@ -170,6 +170,14 @@ class CustomLiveParserTests(unittest.TestCase):
         self.assertEqual(stats["duplicate_channel_urls_removed"], 2)
         self.assertEqual(len(selected[0].alternatives), 2)
 
+    def test_daily_workflow_deploys_pages_only_once_per_run(self):
+        text = (ROOT / ".github/workflows/custom-live.yml").read_text(encoding="utf-8")
+        # deploy-pages@v4 fails when a run holds more than one "github-pages" artifact,
+        # so the production path must never re-upload or multiply the artifact.
+        self.assertEqual(text.count("actions/deploy-pages@"), 1)
+        self.assertEqual(text.count("actions/upload-pages-artifact@"), 1)
+        self.assertNotIn("error_count:", text)
+
     def test_daily_workflow_scans_all_and_deploys_verified_results(self):
         workflow = ROOT / ".github" / "workflows" / "custom-live.yml"
         text = workflow.read_text(encoding="utf-8")

@@ -119,15 +119,17 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-      # Artifact propagation on GitHub's side can lag a second or two right after upload;
-      # retry a few times instead of failing the whole publication on that transient error.
+      # One deployment action per run: deploy-pages@v4 rejects a run holding more than one
+      # "github-pages" artifact, so re-running this whole job can never publish again.
       - name: Deploy latest catalog plus verified live playlists
         id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          timeout: 900000
-          error_count: 30
-          reporting_interval: 10000
+      - name: Explain the only supported recovery when Pages deployment fails
+        if: failure()
+        run: |
+          echo "Pages deploy failed for run ${GITHUB_RUN_ID}." >&2
+          echo "Start a fresh scan with 'gh workflow run custom-live.yml'; do not re-run this job," >&2
+          echo "because a re-run uploads a second 'github-pages' artifact and deploy-pages rejects it." >&2
       - name: Verify stable public playlists match this exact scan and content
         env:
           EXPECTED_CANDIDATES: ${{ needs.scan.outputs.candidate_count }}
