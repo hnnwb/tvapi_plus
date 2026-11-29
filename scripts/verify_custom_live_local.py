@@ -27,7 +27,7 @@ import build_custom_live as live  # noqa: E402
 DEFAULT_SNAPSHOT = ROOT / "data" / "custom-live-local-verified.json"
 DEFAULT_GROUPS = ("央视", "卫视", "地方频道", "特色频道", "港澳台")
 SCHEMA_VERSION = 1
-MAX_URLS_PER_CHANNEL = 4
+MAX_URLS_PER_CHANNEL = 8
 
 
 def fingerprint(url: str) -> str:
