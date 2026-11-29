@@ -5,12 +5,12 @@
   "method": "bounded public HTTP fetch; HLS playlist/variant/latest segment and optional init map; forced-demuxer FFmpeg decode from pipe-only bytes; not client playback",
   "probed_urls": 2922,
   "probe_counts": {
-    "sample-decoded": 256,
+    "sample-decoded": 261,
     "failed": 0
   },
   "group_counts": {
-    "央视": 54,
-    "卫视": 44,
+    "央视": 58,
+    "卫视": 45,
     "地方频道": 85,
     "特色频道": 6,
     "港澳台": 67
@@ -18,11 +18,31 @@
   "sources": [],
   "entries": [
     {
+      "name": "CCTV",
+      "group": "央视",
+      "url": "http://192.151.150.154/live/cctv8k.m3u8",
+      "tvg_id": "CCTV8K",
+      "url_fingerprint": "da88c9f419e7045bf374d6cdf4a41c02186f2f203af755de3aa6acd664e4735a",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
       "name": "CCTV+ 1",
       "group": "央视",
       "url": "https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL1.smil/playlist.m3u8",
       "tvg_id": "CCTV+ 1",
       "url_fingerprint": "1ef1a9402f5b3ed863fd79cea0e92584cb265d09f7809af03d2fbd46f2fe89ef",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "CCTV+ 2",
+      "group": "央视",
+      "url": "https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL2.smil/playlist.m3u8",
+      "tvg_id": "CCTV+ 2",
+      "url_fingerprint": "739d063ea58da2cb4a1974382209d55a95b8ef22035dc33067fda92bd648ee61",
       "channel_status": "sample-decoded",
       "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
       "catalog_source_id": "backup-clun-iptv"
@@ -166,6 +186,16 @@
       "channel_status": "sample-decoded",
       "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
       "catalog_source_id": "backup-clun-iptv"
+    },
+    {
+      "name": "CCTV16奧利匹克",
+      "group": "央视",
+      "url": "http://173.208.234.146/live/cctv16.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "79befd0b543031f080042f5c0540c0bae5f209c827ef51caa4fd21482e873c32",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-wangziduoqing-zb"
     },
     {
       "name": "CCTV17农业农村",
@@ -468,6 +498,16 @@
       "catalog_source_id": "backup-youhun-zb"
     },
     {
+      "name": "CCTV央视文化精品",
+      "group": "央视",
+      "url": "http://173.208.212.130:8181/720p/ysjp.m3u8",
+      "tvg_id": "",
+      "url_fingerprint": "b3529b271abd8afd3f89edc1f07d7ab9a8e5dffc706991cb3a5b858e20926fad",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-zhoujck-ext-mobile"
+    },
+    {
       "name": "HCCTV1港澳版",
       "group": "央视",
       "url": "https://cc.123.rr.kg/163189/cctv1",
@@ -563,6 +603,16 @@
       "url": "https://h5cul1yar48um3t.wcetv.com/hls/gdsatellite.m3u8",
       "tvg_id": "GuangdongSatelliteTV.cn@SD",
       "url_fingerprint": "f7e63987ad217f8e2684aeb4e52093372e49e176a23e562e75f2bd70baef3330",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "iptv-org-global"
+    },
+    {
+      "name": "Kangba TV",
+      "group": "卫视",
+      "url": "http://110.185.237.164:8888/hls/30/index.m3u8",
+      "tvg_id": "KangbaTV.cn@SD",
+      "url_fingerprint": "92049c1a59f662876acd76fcf8b5f83439bb398cc60f15cdc587ec30c8397252",
       "channel_status": "sample-decoded",
       "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
       "catalog_source_id": "iptv-org-global"
@@ -778,16 +828,6 @@
       "catalog_source_id": "backup-suxuang-ipv4"
     },
     {
-      "name": "康巴卫视",
-      "group": "卫视",
-      "url": "http://110.185.237.164:8888/hls/30/index.m3u8",
-      "tvg_id": "",
-      "url_fingerprint": "92049c1a59f662876acd76fcf8b5f83439bb398cc60f15cdc587ec30c8397252",
-      "channel_status": "sample-decoded",
-      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
-      "catalog_source_id": "backup-mlzlzj-tv"
-    },
-    {
       "name": "延边卫视",
       "group": "卫视",
       "url": "https://srs.iyb983.cn:443/video/CYS/index.m3u8",
@@ -926,6 +966,16 @@
       "channel_status": "sample-decoded",
       "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
       "catalog_source_id": "backup-suxuang-ipv4"
+    },
+    {
+      "name": "福建海峡卫视",
+      "group": "卫视",
+      "url": "http://r.jdshipin.com/WtYt3",
+      "tvg_id": "海峡卫视",
+      "url_fingerprint": "051345717b086c7f50b603e52257bf4373e342300725330b556f4b4d50286958",
+      "channel_status": "sample-decoded",
+      "channel_status_detail": "local ffmpeg decoded bounded media bytes and emitted frame/packet hashes",
+      "catalog_source_id": "backup-guovin-iptv"
     },
     {
       "name": "西藏卫视",

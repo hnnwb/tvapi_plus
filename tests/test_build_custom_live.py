@@ -106,6 +106,8 @@ class CustomLiveParserTests(unittest.TestCase):
                 self.assertEqual(live.classify(title), "其他频道")
         self.assertEqual(live.classify("北京电视台新闻频道", country="CN"), "地方频道")
         self.assertEqual(live.classify("CHC电影", country="CN"), "特色频道")
+        self.assertEqual(live.classify("Kangba TV", "KangbaTV.cn@SD", "CN"), "卫视")
+        self.assertEqual(live.classify("康巴卫视", country="CN"), "卫视")
 
     def test_deduplicates_by_tvg_id_but_preserves_source_alternatives(self):
         a = live.Channel("CCTV-1 (720p)", "https://a.test/cctv1.m3u8", "a", "A", "https://a.test", "ok", tvg_id="CCTV1.cn@SD")

@@ -345,7 +345,7 @@ def classify(name: str, tvg_id: str = "", country: str = "", group_hint: str = "
     if country_code and country_code not in {"CN", "CHN"}:
         return "国际频道"
     # Country evidence outranks the word “satellite” in foreign channel names.
-    if re.search(r"(?i)(?:卫视|衛視|卫星)", name) or re.search(r"(?i)\bsatellite\s*(?:tv|channel)?\b", name):
+    if re.search(r"(?i)(?:卫视|衛視|卫星|康巴|kangba)", name) or re.search(r"(?i)\bsatellite\s*(?:tv|channel)?\b", name):
         return "卫视"
 
     is_china = country_code in {"CN", "CHN"} or bool(re.search(r"\.cn(?:@|$)", tvg_id, re.I))
