@@ -91,13 +91,21 @@ class CustomLiveParserTests(unittest.TestCase):
         self.assertFalse(live.channel_url_allowed("http://user:pass@x.test/live.m3u8")[0])
         self.assertTrue(live.channel_url_allowed("https://x.test/live.m3u8")[0])
 
-    def test_channel_classification_handles_cctv_satellite_regional_and_special(self):
+    def test_channel_classification_handles_reliable_groups_and_catch_all_titles(self):
         self.assertEqual(live.classify("CCTV-1 综合", "CCTV1.cn@HD", "CN"), "央视")
         self.assertEqual(live.classify("北京卫视", "BeijingSatelliteTV.cn@HD", "CN"), "卫视")
         self.assertEqual(live.classify("Anshun Comprehensive News Channel", "Anshun.cn@SD", "CN"), "地方频道")
         self.assertEqual(live.classify("CCTV-14 少儿", "CCTV14.cn@HD", "CN"), "央视")
         self.assertEqual(live.classify("Hong Kong News", "HongKongNews.hk@SD"), "港澳台")
         self.assertEqual(live.classify("ABC News", "ABC.au@HD"), "国际频道")
+        self.assertEqual(live.classify("少儿频道", "Kids.cn@SD", "CN"), "特色频道")
+        for title in ("0", "0小行家0", "1", "10", "10周年纪念特別篇著名演員",
+                      "1930年代经典电影", "24 Hour Free Movies", "28岁电影", "3说电影", "美食纪录片", "电影片名：示例片", "1本道_101",
+                      "77说电影", "8090.电影一哥", "11No巴蒂11", "13 Siam Thai", "JDMY001.克莱儿.囡囡第一集", "91CM-095.台湾一夜.因为愧疚将自己献给", "JDSY-009.瑶瑶.台湾家教.勾引处学生", "香港院线大片-最新", "哈利波特全集"):
+            with self.subTest(title=title):
+                self.assertEqual(live.classify(title), "其他频道")
+        self.assertEqual(live.classify("北京电视台新闻频道", country="CN"), "地方频道")
+        self.assertEqual(live.classify("CHC电影", country="CN"), "特色频道")
 
     def test_deduplicates_by_tvg_id_but_preserves_source_alternatives(self):
         a = live.Channel("CCTV-1 (720p)", "https://a.test/cctv1.m3u8", "a", "A", "https://a.test", "ok", tvg_id="CCTV1.cn@SD")

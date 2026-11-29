@@ -5,11 +5,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+import build_custom_live as live  # noqa: E402
 from build_custom_live import _normalized_channel_url  # noqa: E402
 
 
@@ -37,6 +39,19 @@ def txt_urls(path: Path) -> list[str]:
             raise ValueError("TXT channel row is missing its URL separator")
         urls.append(line.split(",", 1)[1].strip())
     return urls
+
+
+def _group_counts_from_m3u(path: Path) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("#EXTINF:"):
+            continue
+        match = re.search(r'\bgroup-title="([^"]+)"', line)
+        if not match:
+            raise ValueError("sample-decoded playlist row has no group title")
+        group = match.group(1)
+        counts[group] = counts.get(group, 0) + 1
+    return counts
 
 
 def publish(input_dir: Path, site_dir: Path) -> dict:
@@ -123,6 +138,8 @@ def publish(input_dir: Path, site_dir: Path) -> dict:
     (site_dir / "custom-live.txt").write_bytes(txt_bytes)
     status = {
         "schema_version": 1,
+        "classification_version": live.CLASSIFICATION_VERSION,
+        "group_counts": _group_counts_from_m3u(m3u_source),
         "scan_id": report.get("scan_id"),
         "generated_at": report.get("generated_at"),
         "candidate_channel_count": unique_candidates,

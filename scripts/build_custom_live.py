@@ -49,6 +49,7 @@ MAX_FFMPEG_OUTPUT_BYTES = 64 * 1024
 _probe_lock = threading.Lock()
 _host_semaphores: dict[str, threading.BoundedSemaphore] = {}
 GROUP_ORDER = ["央视", "卫视", "地方频道", "特色频道", "港澳台", "国际频道", "其他频道"]
+CLASSIFICATION_VERSION = 2
 QUALITY_SUFFIX = re.compile(r"\s*(?:\[[^\]]*(?:geo-blocked|not\s*24/7)[^\]]*\]|\([^)]*\b(?:\d{3,4}[pi]|sd|hd|fhd|uhd)\b[^)]*\))\s*", re.I)
 VOD_NAME = re.compile(r"(?i)(回放|录播|点播|宣传|群号|公众号|更新时间|永不失联|电影片段|全场回放|精选\d+首|\bvod\b|\bvideo\s*on\s*demand\b|\bmovie\s*on\s*demand\b|\banime\s*on\s*demand\b|\bfull\s*match\s*replay\b|\breplay\s*of\s*\d{4}\b|^\d{6,8}[-_]\d+|\([^)]*(?:电影|影片|恐怖片|剧情片)\s*\))")
 VOD_PATH = re.compile(r"(?i)\.(?:mp4|mkv|mov|avi|wmv)(?:$|[?#])")
@@ -281,35 +282,81 @@ def canonical_name(name: str, tvg_id: str = "", country: str = "") -> str:
     return "name:" + value + ("|country:" + inferred_country if inferred_country else "")
 
 
+def _has_channel_identity(name: str) -> bool:
+    """Return true only for names with an explicit broadcaster/channel marker."""
+    return bool(re.search(
+        r"(?i)(?:CCTV\s*[-_ ]?\s*\d|央视|中央电视台|央视频道|频道|電視頻道|电视台|電視台|广播电视|广播台|卫视|衛視|新闻频道|新闻台|综合频道|公共频道|都市频道|生活频道|经济频道|教育频道|少儿频道|体育频道|文艺频道|法治频道|影视频道|电影频道|纪录频道|农业频道|旅游频道|交通频道|广播频道|购物频道|\bchannel\b|\btelevision\b|\bnetwork\b|\b(?:tv|radio)\b|CHC(?=\s|$|[\u3400-\u9fff])|HBO(?=\s|$|[\u3400-\u9fff])|\bCinemax\b|\bFilm4\b|\bStar\s+Movies\b|\bFox\s+Movies\b)",
+        name.strip(),
+    ))
+
+
+def _looks_like_non_channel_title(name: str, group_hint: str = "", tvg_id: str = "", country: str = "") -> bool:
+    """Identify obvious programs/VOD labels, without excluding them from the list."""
+    stripped = name.strip()
+    if not stripped or VOD_NAME.search(stripped):
+        return True
+    if re.fullmatch(r"[\d\s._-]{1,12}", stripped):
+        return True
+    country_code = country.upper().strip()
+    if not country_code and tvg_id:
+        match = re.search(r"\.([a-z]{2})(?:@|$)", tvg_id, re.I)
+        country_code = match.group(1).upper() if match else ""
+    # Number-wrapped aliases are typically dynamic rooms or individual VOD rows;
+    # retain known numbered TV stations when their ID carries a country code.
+    if not country_code and re.match(r"^\d{1,3}.*\d{1,3}$", stripped) and not _has_channel_identity(stripped):
+        return True
+    if re.search(
+        r"(?i)(?:\b(?:91CM|91BCM|JDSY|JDMY|1CM|TZ)\s*[-_]?\s*\d{2,}\b|第\s*[0-9一二三四五六七八九十百]+\s*[集期回]|S\d{1,2}\s*E\d{1,2}|特别篇|特別篇|预告片?|預告片?|花絮|幕后|正片|全集|说电影|說電影|说动漫|說動漫|电影解说|電影解說|电影推荐|電影推薦|片名|院线大片|院線大片|短视频|短視頻|看似.{0,10}(?:清纯|清純)|下海拍片|处学生|處學生|完整电影|完整影片|full\s+movie|full\s+film|free\s+movies|24\s*hour\s+movies|\d{4}\s*年.{0,8}(?:电影|影片))",
+        stripped,
+    ):
+        return True
+    # Explicit channel brands override generic genre words such as “movie”.
+    if _has_channel_identity(stripped):
+        return False
+    return bool(re.search(
+        r"(?i)(?:电影|影片|电视剧|短剧|网剧|剧集|动漫|动画|综艺节目|纪录片|紀錄片|节目推荐|節目推薦|\bmovies?\b|\bfilms?\b)",
+        stripped,
+    ))
+
+
 def classify(name: str, tvg_id: str = "", country: str = "", group_hint: str = "") -> str:
     combined = f"{name} {tvg_id} {country} {group_hint}".lower()
     country_code = country.upper().strip()
     if not country_code and tvg_id:
         match = re.search(r"\.([a-z]{2})(?:@|$)", tvg_id, re.I)
         country_code = match.group(1).upper() if match else ""
-    has_han = any("\u3400" <= char <= "\u9fff" for char in name + " " + group_hint)
+
+    # VOD/program labels take precedence over geography and stale group labels.
+    if _looks_like_non_channel_title(name, group_hint, tvg_id, country):
+        return "其他频道"
+    if re.search(r"(?i)(?:cctv\s*[-_ ]?\s*\d|cctv\+|央视|中央电视台|央视频道)", name + " " + tvg_id):
+        return "央视"
+    # CHC is a known linear movie-channel brand; keep it in special channels.
+    if re.search(r"(?i)CHC(?=\s|$|[\u3400-\u9fff])", name):
+        return "特色频道"
     if country_code in {"HK", "TW", "MO"} or any(x in combined for x in ("香港", "台湾", "澳門", "澳门", "hong kong", "taiwan", "macau")):
         return "港澳台"
-    if re.search(r"(?i)(?:cctv\s*[-_ ]?\s*\d|cctv\+|央视|中央电视台|央视频道)", name):
-        return "央视"
     if country_code and country_code not in {"CN", "CHN"}:
         return "国际频道"
-    is_china = country_code in {"CN", "CHN"} or bool(re.search(r"\.cn(?:@|$)", tvg_id, re.I)) or has_han
-    china_indicators = is_china or bool(REGION_ENGLISH.search(name + " " + group_hint))
-    satellite_marker = re.search(r"(?i)(?:卫视|卫星)", name + " " + group_hint)
-    if satellite_marker or (china_indicators and re.search(r"(?i)satellite\s*(?:tv|channel)?", name + " " + group_hint)):
+    # Country evidence outranks the word “satellite” in foreign channel names.
+    if re.search(r"(?i)(?:卫视|衛視|卫星)", name) or re.search(r"(?i)\bsatellite\s*(?:tv|channel)?\b", name):
         return "卫视"
-    if is_china:
-        if REGION_TERMS.search(name) or REGION_ENGLISH.search(name) or re.search(r"(地方|省|市|县|州|综合|融媒|地面|地方台|comprehensive|municipal|prefecture|county|provincial|city channel)", name + " " + group_hint, re.I):
-            return "地方频道"
-        if SPECIAL_TERMS.search(name) or SPECIAL_TERMS.search(group_hint):
-            return "特色频道"
-        if has_han:
-            return "地方频道"
-        return "其他频道"
-    if country_code:
-        return "国际频道"
-    return "特色频道" if SPECIAL_TERMS.search(name + " " + group_hint) else "其他频道"
+
+    is_china = country_code in {"CN", "CHN"} or bool(re.search(r"\.cn(?:@|$)", tvg_id, re.I))
+    region_match = REGION_TERMS.search(name) or REGION_ENGLISH.search(name)
+    channel_identity = _has_channel_identity(name)
+    channel_type = re.search(
+        r"(?i)(?:新闻|新闻综合|综合|公共|都市|生活|经济|教育|少儿|体育|文艺|法治|影视频道|电影频道|纪录频道|农业|旅游|交通|广播|融媒|municipal|prefecture|county|provincial|city\s+channel)",
+        name,
+    )
+    if region_match and (channel_identity or channel_type):
+        return "地方频道"
+    if is_china and channel_identity and SPECIAL_TERMS.search(name):
+        return "特色频道"
+    # Preserve broad prior labels only after VOD cues and stronger metadata checks.
+    if group_hint in {"港澳台", "国际频道", "特色频道", "卫视"}:
+        return group_hint
+    return "其他频道"
 
 
 def load_catalog(catalog_dir: Path) -> tuple[list[dict], dict]:
@@ -415,9 +462,6 @@ def _fetch_source_job(entry: dict, status: str = "unknown",
                 continue
             if re.search(r"(?i)(geo[\s_-]*blocked|not\s*24/7|地理限制|仅限.*地区)", raw_name):
                 rejected["annotated-unavailable"] += 1
-                continue
-            if VOD_NAME.search(raw_name):
-                rejected["vod-or-promotion-name"] += 1
                 continue
             logo = raw.get("logo", "")
             logo_allowed, _ = channel_url_allowed(logo) if logo else (False, "missing")

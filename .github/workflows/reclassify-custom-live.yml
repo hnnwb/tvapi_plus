@@ -1,0 +1,100 @@
+name: Correct custom live channel groups
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  reclassify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reclassify the currently verified playlists (no media re-probe)
+        id: regroup
+        run: |
+          python scripts/reclassify_custom_live.py --output-dir dist/reclassified
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          status = json.loads(Path("dist/reclassified/custom-live-status.json").read_text(encoding="utf-8"))
+          print(f"scan_id={status['scan_id']}")
+          print(f"published_count={status['published_channel_count']}")
+          PY
+      - name: Assemble latest Pages site with corrected channel groups
+        run: |
+          mkdir -p _site/reports
+          cp index.html styles.css app.js _site/
+          cp -R catalog _site/catalog
+          if [ -f probe-report.json ]; then cp probe-report.json _site/; fi
+          cp reports/upstream-changes.json _site/reports/
+          cp reports/verification-report.json _site/reports/
+          cp reports/interface-screening.json _site/reports/
+          cp reports/single-source-audit.json _site/reports/
+          python scripts/build_subscriptions.py --output-dir _site
+          cp dist/reclassified/custom-live.m3u _site/
+          cp dist/reclassified/custom-live.txt _site/
+          cp dist/reclassified/custom-live-status.json _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy corrected custom live groups
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify stable URLs match the regrouped playlist bytes
+        env:
+          SCAN_ID: ${{ steps.regroup.outputs.scan_id }}
+          EXPECTED_COUNT: ${{ steps.regroup.outputs.published_count }}
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import time
+          import urllib.request
+          base = "https://hnnwb.github.io/tvapi_plus/"
+          scan_id = os.environ["SCAN_ID"]
+          expected_count = int(os.environ["EXPECTED_COUNT"])
+          for attempt in range(18):
+              try:
+                  req = urllib.request.Request(base + "custom-live-status.json?regroup=" + scan_id + "&t=" + str(time.time_ns()), headers={"Cache-Control": "no-cache"})
+                  with urllib.request.urlopen(req, timeout=20) as response:
+                      status = json.loads(response.read(1024 * 1024 + 1).decode("utf-8"))
+                  if status.get("scan_id") == scan_id and status.get("classification_version") == 2:
+                      break
+              except (OSError, ValueError, UnicodeDecodeError):
+                  pass
+              time.sleep(5)
+          else:
+              raise SystemExit("public status did not converge to the corrected grouping")
+          if status.get("published_channel_count") != expected_count:
+              raise SystemExit("published channel count changed during regrouping")
+          for name in ("custom-live.m3u", "custom-live.txt"):
+              req = urllib.request.Request(base + name + "?regroup=" + scan_id + "&t=" + str(time.time_ns()), headers={"Cache-Control": "no-cache"})
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  body = response.read(16 * 1024 * 1024 + 1)
+              if len(body) > 16 * 1024 * 1024 or hashlib.sha256(body).hexdigest() != status["playlist_sha256"][name]:
+                  raise SystemExit(name + " does not match the regrouped status hash")
+              text = body.decode("utf-8")
+              rows = sum(line.startswith("#EXTINF:") for line in text.splitlines()) if name.endswith(".m3u") else sum(bool(line.strip()) and not line.rstrip().endswith(",#genre#") for line in text.splitlines())
+              if rows != expected_count:
+                  raise SystemExit(f"{name} has {rows} rows, expected {expected_count}")
+          print(json.dumps({"scan_id": scan_id, "published_count": expected_count, "group_counts": status.get("group_counts"), "urls": [base + "custom-live.m3u", base + "custom-live.txt"]}, ensure_ascii=False))
+          PY
