@@ -608,7 +608,7 @@
       "catalog_source_id": "iptv-org-global"
     },
     {
-      "name": "Kangba TV",
+      "name": "康巴卫视",
       "group": "卫视",
       "url": "http://110.185.237.164:8888/hls/30/index.m3u8",
       "tvg_id": "KangbaTV.cn@SD",
