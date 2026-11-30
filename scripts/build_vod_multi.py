@@ -37,6 +37,13 @@ UPSTREAMS = {
 CATALOG_FILES = ("vod-single.json", "vod-multi.json")
 REPO_DIR = "subscriptions/my-vod-multi-repos"
 SUBSCRIPTION_NAME = "my-vod-multi.json"
+# Wide tier: control-plane-passed but NOT media-decoded. Kept in a separate
+# directory so its repo configs never overwrite the strict tier's configs.
+WIDE_REPO_DIR = "subscriptions/my-vod-multi-wide-repos"
+WIDE_SUBSCRIPTION_NAME = "my-vod-multi-wide.json"
+WIDE_REPORT_JSON = "my-vod-multi-wide-report.json"
+WIDE_REPORT_MD = "my-vod-multi-wide-report.md"
+WIDE_LEVELS = ("cms-sample-decoded", "cms-only")
 DEFAULT_REPOS_LIMIT = 50
 DEFAULT_SLOW_MS = 3000
 # Bounded "proof surface": try more films/lines per API without loosening the
@@ -393,9 +400,14 @@ def probe_all(apis: list[dict], workers: int = 6) -> list[dict]:
 
 
 def aggregate_repos(probed: list[dict], slow_ms: int = DEFAULT_SLOW_MS,
-                    limit: int = DEFAULT_REPOS_LIMIT) -> tuple[list[dict], dict]:
-    """Group strict-pass APIs by config; drop slow repos; cap only as a guard."""
-    accepted = [row for row in probed if row["level"] == "cms-sample-decoded"]
+                    limit: int = DEFAULT_REPOS_LIMIT,
+                    accepted_levels: tuple[str, ...] = ("cms-sample-decoded",)) -> tuple[list[dict], dict]:
+    """Group accepted APIs by config; drop slow repos; cap only as a guard.
+
+    accepted_levels defaults to the strict tier. The wide tier passes both
+    cms-sample-decoded and cms-only (control plane passed, media not decoded).
+    """
+    accepted = [row for row in probed if row["level"] in accepted_levels]
     by_config: dict[str, list[dict]] = {}
     seen_apis: set[str] = set()
     duplicates = 0
@@ -426,6 +438,7 @@ def aggregate_repos(probed: list[dict], slow_ms: int = DEFAULT_SLOW_MS,
     cap_hit = len(kept) > limit
     kept = kept[:limit]
     stats = {
+        "accepted_levels": list(accepted_levels),
         "strict_pass_apis": len(accepted),
         "duplicate_apis_dropped": duplicates,
         "repos_before_slow_filter": len(repos),
@@ -440,28 +453,40 @@ def aggregate_repos(probed: list[dict], slow_ms: int = DEFAULT_SLOW_MS,
     return kept, stats
 
 
-def build_subscription(repos: list[dict], base_url: str = BASE_URL) -> dict:
-    prefix = base_url.rstrip("/") + "/" + REPO_DIR + "/"
+def build_subscription(repos: list[dict], base_url: str = BASE_URL,
+                       repo_dir: str = REPO_DIR) -> dict:
+    prefix = base_url.rstrip("/") + "/" + repo_dir + "/"
     return {"urls": [{"name": repo["name"], "url": prefix + repo["key"] + ".json"} for repo in repos]}
 
 
 def build_report(generated_at: str, method: str, candidate_stats: dict, config_stats: dict,
                  level_stats: dict, aggregate_stats: dict, probed: list[dict], repos: list[dict],
-                 upstream_errors: dict) -> dict:
+                 upstream_errors: dict, tier: str = "strict") -> dict:
+    is_wide = tier == "wide"
     return {
         "schema_version": 1,
+        "tier": tier,
         "generated_at": generated_at,
-        "method": method,
+        "method": method + (" WIDE TIER: control-plane-passed APIs (cms-only included) are published WITHOUT media decode proof."
+                            if is_wide else ""),
+        "verified": not is_wide,
+        "playback_warning": (
+            "UNVERIFIED: these entries passed CMS control plane but no media sample decoded. "
+            "They may fail to play; for a playback-verified list use the strict my-vod-multi.json."
+            if is_wide else
+            "sample-decoded is bounded media evidence only, not client playback, persistence, or licensing."
+        ),
         "grading": {
-            "cms-sample-decoded": "control plane passed and bounded media sample decoded; enters subscription",
-            "cms-only": "control plane passed but sample decode failed; excluded",
+            "cms-sample-decoded": "control plane passed and bounded media sample decoded; enters both tiers",
+            "cms-only": ("control plane passed but sample decode failed; enters WIDE tier only, unverified"
+                         if is_wide else "control plane passed but sample decode failed; excluded"),
             "config-only": "config readable but no usable type-1 CMS; excluded",
             "config-unreadable": "config could not be parsed; excluded",
             "rejected-url": "URL rejected by public-address/credential policy; excluded",
             "fetch-failed": "config fetch failed; excluded",
             "spider-excluded": "type-3 sites; never executed, excluded",
         },
-        "quantity_policy": "v2.1: strict-pass repos included in full; mean control response over slow threshold dropped; loose cap only as extreme guard",
+        "quantity_policy": "v2.1: accepted repos included in full; mean control response over slow threshold dropped; loose cap only as extreme guard",
         "summary": {
             "candidates": candidate_stats,
             "configs": config_stats,
@@ -476,15 +501,28 @@ def build_report(generated_at: str, method: str, candidate_stats: dict, config_s
 
 def render_markdown(report: dict) -> str:
     summary = report["summary"]
+    is_wide = report.get("tier") == "wide"
+    title = "# 自定义多仓源宽松档报告（未验证可播）" if is_wide else "# 自定义多仓源分级报告（严格验证档）"
+    if is_wide:
+        criterion = (
+            "**宽松档**：`cms-sample-decoded` 与 `cms-only`（CMS 控制面 list/搜索/详情全通，"
+            "但媒体样本未解码成功）均进入订阅。**这些源未经真实解码验证，可能无法播放**，"
+            "仅供自行挑选试用；需要能播的清单请用严格档 `my-vod-multi.json`。"
+        )
+    else:
+        criterion = (
+            "只有 `cms-sample-decoded`（CMS 控制面全通 + 有界媒体样本解码成功）进入订阅；"
+            "`cms-only` 及更弱等级一律不进。"
+        )
     lines = [
-        "# 自定义多仓源分级报告",
+        title,
         "",
         f"生成时间：{report['generated_at']}",
         "",
         "## 口径",
         "",
-        "只有 `cms-sample-decoded`（CMS 控制面全通 + 有界媒体样本解码成功）进入订阅；"
-        "`cms-only` 及更弱等级一律不进。数量策略 v2.1：严格门槛通过者全量入选，"
+        criterion,
+        "数量策略 v2.1：入选仓全量收录，"
         f"平均控制面响应超过 {summary['aggregate']['slow_ms']} 毫秒的仓剔除，"
         f"{summary['aggregate']['limit']} 仓为极端兜底上限。",
         "",
@@ -505,28 +543,48 @@ def render_markdown(report: dict) -> str:
         lines.append(f"| {repo.get('name', '')} | {repo.get('site_count', 0)} | {repo.get('mean_control_ms', '')} | {', '.join(repo.get('sources', []))} |")
     lines += [
         "",
-        "> `sample-decoded` 仅代表该次有界样本解码成功，不等于客户端实播、持续可用或版权授权。",
+        ("> 警告：宽松档未经媒体解码验证，条目可能无法播放；不代表客户端实播、持续可用或版权授权。"
+         if is_wide else
+         "> `sample-decoded` 仅代表该次有界样本解码成功，不等于客户端实播、持续可用或版权授权。"),
         "",
     ]
     return "\n".join(lines)
 
 
-def write_outputs(output_dir: Path, subscription: dict, repos: list[dict], report: dict) -> None:
+def write_outputs(output_dir: Path, subscription: dict, repos: list[dict], report: dict,
+                  wide_bundle: dict | None = None) -> None:
+    """Write the strict tier; also write the wide tier when a bundle is supplied.
+
+    The two tiers use separate repo directories so identical repo keys never
+    overwrite each other's config files.
+    """
     output_dir.mkdir(parents=True, exist_ok=True)
-    repo_dir = output_dir / REPO_DIR
-    repo_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "subscriptions").mkdir(parents=True, exist_ok=True)
-    (output_dir / "subscriptions" / SUBSCRIPTION_NAME).write_text(
-        json.dumps(subscription, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    for repo in repos:
-        config = {"sites": repo["sites"]}
-        (repo_dir / f"{repo['key']}.json").write_text(
-            json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    def emit_tier(repo_dir_name: str, sub_name: str, tier_repos: list[dict], tier_sub: dict) -> None:
+        repo_dir = output_dir / repo_dir_name
+        repo_dir.mkdir(parents=True, exist_ok=True)
+        (output_dir / "subscriptions" / sub_name).write_text(
+            json.dumps(tier_sub, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        for repo in tier_repos:
+            config = {"sites": repo["sites"]}
+            (repo_dir / f"{repo['key']}.json").write_text(
+                json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    emit_tier(REPO_DIR, SUBSCRIPTION_NAME, repos, subscription)
+
     reports = output_dir / "reports"
     reports.mkdir(parents=True, exist_ok=True)
     (reports / "my-vod-multi-report.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (reports / "my-vod-multi-report.md").write_text(render_markdown(report), encoding="utf-8")
+
+    if wide_bundle is not None:
+        emit_tier(WIDE_REPO_DIR, WIDE_SUBSCRIPTION_NAME,
+                  wide_bundle["repos"], wide_bundle["subscription"])
+        (reports / WIDE_REPORT_JSON).write_text(
+            json.dumps(wide_bundle["report"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        (reports / WIDE_REPORT_MD).write_text(render_markdown(wide_bundle["report"]), encoding="utf-8")
 
 
 METHOD = (
@@ -539,7 +597,12 @@ METHOD = (
 
 def build(catalog_dir: Path, texts: dict[str, object], upstream_errors: dict | None = None,
           workers: int = 6, slow_ms: int = DEFAULT_SLOW_MS, limit: int = DEFAULT_REPOS_LIMIT,
-          base_url: str = BASE_URL) -> tuple[dict, list[dict], dict]:
+          base_url: str = BASE_URL) -> tuple[dict, list[dict], dict, dict]:
+    """Probe once, then derive both tiers from the same evidence.
+
+    Returns (strict_sub, strict_repos, strict_report, wide_bundle). The wide
+    bundle holds the unverified control-plane-passed tier and its own report.
+    """
     candidates, candidate_stats = collect_candidates(catalog_dir, texts)
     configs, config_stats = load_configs(candidates, workers=workers)
     apis = [api for config in configs for api in config["apis"]]
@@ -552,11 +615,24 @@ def build(catalog_dir: Path, texts: dict[str, object], upstream_errors: dict | N
             level_stats["spider-excluded"] = level_stats.get("spider-excluded", 0) + config["spider_excluded"]
         if not config["apis"] and config["level"] != "config-unreadable":
             level_stats[config["level"]] = level_stats.get(config["level"], 0) + 1
+    generated_at = dt.datetime.now(dt.timezone.utc).isoformat()
+
     repos, aggregate_stats = aggregate_repos(probed, slow_ms=slow_ms, limit=limit)
     report = build_report(
-        dt.datetime.now(dt.timezone.utc).isoformat(), METHOD, candidate_stats, config_stats,
-        level_stats, aggregate_stats, probed, repos, upstream_errors or {})
-    return build_subscription(repos, base_url), repos, report
+        generated_at, METHOD, candidate_stats, config_stats,
+        level_stats, aggregate_stats, probed, repos, upstream_errors or {}, tier="strict")
+
+    wide_repos, wide_stats = aggregate_repos(
+        probed, slow_ms=slow_ms, limit=limit, accepted_levels=WIDE_LEVELS)
+    wide_report = build_report(
+        generated_at, METHOD, candidate_stats, config_stats,
+        level_stats, wide_stats, probed, wide_repos, upstream_errors or {}, tier="wide")
+    wide_bundle = {
+        "subscription": build_subscription(wide_repos, base_url, repo_dir=WIDE_REPO_DIR),
+        "repos": wide_repos,
+        "report": wide_report,
+    }
+    return build_subscription(repos, base_url), repos, report, wide_bundle
 
 
 def require_ffmpeg() -> str:
@@ -605,12 +681,15 @@ def main() -> int:
         errors = {}
     else:
         texts, errors = fetch_upstreams()
-    subscription, repos, report = build(
+    subscription, repos, report, wide_bundle = build(
         args.catalog_dir, texts, upstream_errors=errors, workers=args.workers,
         slow_ms=args.slow_ms, limit=args.limit, base_url=args.base_url)
-    write_outputs(args.output_dir, subscription, repos, report)
-    print(f"Built {len(repos)} repos / {report['summary']['aggregate']['published_sites']} sites; "
+    write_outputs(args.output_dir, subscription, repos, report, wide_bundle=wide_bundle)
+    print(f"Strict tier: {len(repos)} repos / {report['summary']['aggregate']['published_sites']} sites; "
           f"subscription={args.output_dir / 'subscriptions' / SUBSCRIPTION_NAME}")
+    print(f"Wide tier (UNVERIFIED): {len(wide_bundle['repos'])} repos / "
+          f"{wide_bundle['report']['summary']['aggregate']['published_sites']} sites; "
+          f"subscription={args.output_dir / 'subscriptions' / WIDE_SUBSCRIPTION_NAME}")
     return 0
 
 

@@ -173,10 +173,12 @@ class BuildIntegrationTests(unittest.TestCase):
         passed = {"api": "https://api.example/a", "name": "CMS", "key": "", "config_url": "https://cfg.example/c.json",
                   "config_sources": ["jiji262"], "level": "cms-sample-decoded", "control_ms": 100}
         probe_all.return_value = [passed]
-        sub, repos, report = vod.build(Path("/tmp"), {"jiji262": ""})
+        sub, repos, report, wide = vod.build(Path("/tmp"), {"jiji262": ""})
         self.assertEqual(len(repos), 1)
         self.assertEqual(len(sub["urls"]), 1)
         self.assertEqual(report["summary"]["aggregate"]["published_sites"], 1)
+        self.assertEqual(len(wide["repos"]), 1)
+        self.assertFalse(wide["report"]["verified"])
 
 
 class OutputTests(unittest.TestCase):
@@ -196,6 +198,61 @@ class OutputTests(unittest.TestCase):
             self.assertTrue((root / "subscriptions" / "my-vod-multi-repos" / "cms_abc.json").exists())
             self.assertTrue((root / "reports" / "my-vod-multi-report.json").exists())
             self.assertTrue((root / "reports" / "my-vod-multi-report.md").exists())
+
+
+class WideTierTests(unittest.TestCase):
+    def _row(self, api, level, config="https://cfg.example/c.json"):
+        return {"api": api, "name": "CMS", "key": "", "config_url": config,
+                "config_sources": ["jiji262"], "level": level, "control_ms": 100}
+
+    def test_wide_tier_includes_cms_only(self):
+        rows = [self._row("https://api.example/a", "cms-sample-decoded"),
+                self._row("https://api.example/b", "cms-only")]
+        strict, s_stats = vod.aggregate_repos(rows)
+        wide, w_stats = vod.aggregate_repos(rows, accepted_levels=vod.WIDE_LEVELS)
+        self.assertEqual(len(strict), 1)
+        self.assertEqual(strict[0]["site_count"], 1)
+        self.assertEqual(len(wide), 1)
+        self.assertEqual(wide[0]["site_count"], 2)
+        self.assertEqual(w_stats["published_sites"], 2)
+
+    def test_wide_report_is_flagged_unverified(self):
+        agg = {"slow_ms": 3000, "limit": 50}
+        report = vod.build_report("now", "m", {}, {}, {}, agg, [], [], {}, tier="wide")
+        self.assertEqual(report["tier"], "wide")
+        self.assertFalse(report["verified"])
+        self.assertIn("UNVERIFIED", report["playback_warning"])
+        md = vod.render_markdown(report)
+        self.assertIn("未验证", md)
+
+    def test_strict_report_still_verified_flag(self):
+        report = vod.build_report("now", "m", {}, {}, {}, {"slow_ms": 3000, "limit": 50}, [], [], {}, tier="strict")
+        self.assertTrue(report["verified"])
+
+    def test_two_tiers_use_separate_repo_dirs(self):
+        repos = [{"key": "raw_same", "name": "A", "sites": [{"name": "S", "api": "https://api.example", "key": ""}]}]
+        strict_sub = vod.build_subscription(repos)
+        wide_sub = vod.build_subscription(repos, repo_dir=vod.WIDE_REPO_DIR)
+        self.assertIn(vod.REPO_DIR, strict_sub["urls"][0]["url"])
+        self.assertIn(vod.WIDE_REPO_DIR, wide_sub["urls"][0]["url"])
+        self.assertNotEqual(strict_sub["urls"][0]["url"], wide_sub["urls"][0]["url"])
+
+    def test_write_outputs_creates_both_tiers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repos = [{"key": "raw_same", "name": "A", "sites": [{"name": "S", "api": "https://api.example", "key": ""}]}]
+            sub = vod.build_subscription(repos)
+            report = vod.build_report("now", "m", {}, {}, {}, {"slow_ms": 3000, "limit": 50}, repos, [], {})
+            wide_report = vod.build_report("now", "m", {}, {}, {}, {"slow_ms": 3000, "limit": 50}, repos, [], {}, tier="wide")
+            wide = {"subscription": vod.build_subscription(repos, repo_dir=vod.WIDE_REPO_DIR),
+                    "repos": repos, "report": wide_report}
+            vod.write_outputs(root, sub, repos, report, wide_bundle=wide)
+            self.assertTrue((root / "subscriptions" / "my-vod-multi.json").exists())
+            self.assertTrue((root / "subscriptions" / "my-vod-multi-wide.json").exists())
+            self.assertTrue((root / vod.REPO_DIR / "raw_same.json").exists())
+            self.assertTrue((root / vod.WIDE_REPO_DIR / "raw_same.json").exists())
+            self.assertTrue((root / "reports" / "my-vod-multi-wide-report.json").exists())
+            self.assertTrue((root / "reports" / "my-vod-multi-wide-report.md").exists())
 
 
 class FFmpegGuardTests(unittest.TestCase):

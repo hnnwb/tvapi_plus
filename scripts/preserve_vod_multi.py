@@ -13,10 +13,23 @@ from pathlib import Path
 
 PAGES_BASE = "https://hnnwb.github.io/tvapi_plus/"
 MAX_FILE_BYTES = 16 * 1024 * 1024
+# Strict tier constants are kept as module names for backward compatibility.
 SUBSCRIPTION = "subscriptions/my-vod-multi.json"
 REPO_DIR = "subscriptions/my-vod-multi-repos"
 REPORT_JSON = "reports/my-vod-multi-report.json"
 REPORT_MD = "reports/my-vod-multi-report.md"
+# Wide tier: control-plane-passed but media-unverified. Separate paths so both
+# tiers survive a full-site deploy without overwriting each other.
+WIDE_SUBSCRIPTION = "subscriptions/my-vod-multi-wide.json"
+WIDE_REPO_DIR = "subscriptions/my-vod-multi-wide-repos"
+WIDE_REPORT_JSON = "reports/my-vod-multi-wide-report.json"
+WIDE_REPORT_MD = "reports/my-vod-multi-wide-report.md"
+
+# (subscription, repo_dir, report_json, report_md, expected_tier)
+TIERS = (
+    (SUBSCRIPTION, REPO_DIR, REPORT_JSON, REPORT_MD, None),
+    (WIDE_SUBSCRIPTION, WIDE_REPO_DIR, WIDE_REPORT_JSON, WIDE_REPORT_MD, "wide"),
+)
 
 
 def fetch(name: str) -> bytes | None:
@@ -45,61 +58,78 @@ def safe_repo_name(name: str) -> str:
     return name
 
 
-def preserve(site_dir: Path) -> bool:
-    sub_bytes = fetch(SUBSCRIPTION)
-    report_json = fetch(REPORT_JSON)
-    report_md = fetch(REPORT_MD)
-    if all(value is None for value in (sub_bytes, report_json, report_md)):
-        print("No previous my-vod-multi publication found; nothing to preserve")
+def _preserve_tier(site_dir: Path, subscription: str, repo_dir: str,
+                   report_json: str, report_md: str, expected_tier: str | None,
+                   label: str) -> bool:
+    """Preserve one published tier. Return False when that tier has no prior publication."""
+    sub_bytes = fetch(subscription)
+    report_bytes = fetch(report_json)
+    report_md_bytes = fetch(report_md)
+    values = (sub_bytes, report_bytes, report_md_bytes)
+    if all(value is None for value in values):
+        print(f"No previous {label} publication found; nothing to preserve")
         return False
-    if any(value is None for value in (sub_bytes, report_json, report_md)):
+    if any(value is None for value in values):
         raise RuntimeError(
-            "existing my-vod-multi publication is incomplete; refusing to deploy a site that could erase it"
+            f"existing {label} publication is incomplete; refusing to deploy a site that could erase it"
         )
 
     try:
-        subscription = json.loads(sub_bytes.decode("utf-8"))
+        published = json.loads(sub_bytes.decode("utf-8"))
     except (UnicodeDecodeError, ValueError) as exc:
-        raise RuntimeError("published my-vod-multi subscription is invalid JSON") from exc
-    urls = subscription.get("urls")
+        raise RuntimeError(f"published {label} subscription is invalid JSON") from exc
+    urls = published.get("urls")
     if not isinstance(urls, list):
-        raise RuntimeError("published my-vod-multi subscription has no urls list")
+        raise RuntimeError(f"published {label} subscription has no urls list")
 
     try:
-        report = json.loads(report_json.decode("utf-8"))
+        report = json.loads(report_bytes.decode("utf-8"))
     except (UnicodeDecodeError, ValueError) as exc:
-        raise RuntimeError("published my-vod-multi report is invalid JSON") from exc
+        raise RuntimeError(f"published {label} report is invalid JSON") from exc
+    if expected_tier is not None and report.get("tier") != expected_tier:
+        raise RuntimeError(f"published {label} report has an unexpected tier")
     expected = report.get("summary", {}).get("aggregate", {}).get("published_repos")
     if expected != len(urls) or not isinstance(expected, int) or isinstance(expected, bool):
-        raise RuntimeError("published report repo count does not match the subscription")
+        raise RuntimeError(f"published {label} report repo count does not match the subscription")
 
     repo_files: dict[str, bytes] = {}
     for entry in urls:
         if not isinstance(entry, dict) or not isinstance(entry.get("url"), str):
-            raise RuntimeError("published my-vod-multi subscription has an invalid entry")
+            raise RuntimeError(f"published {label} subscription has an invalid entry")
         name = safe_repo_name(entry["url"].rsplit("/", 1)[-1])
-        body = fetch(REPO_DIR + "/" + name)
+        body = fetch(repo_dir + "/" + name)
         if body is None:
-            raise RuntimeError(f"published repo config {name} is missing")
+            raise RuntimeError(f"published {label} repo config {name} is missing")
         try:
             config = json.loads(body.decode("utf-8"))
         except (UnicodeDecodeError, ValueError) as exc:
-            raise RuntimeError(f"published repo config {name} is invalid JSON") from exc
+            raise RuntimeError(f"published {label} repo config {name} is invalid JSON") from exc
         if not isinstance(config.get("sites"), list) or not config["sites"]:
-            raise RuntimeError(f"published repo config {name} is empty or invalid")
+            raise RuntimeError(f"published {label} repo config {name} is empty or invalid")
         repo_files[name] = body
 
-    targets = {SUBSCRIPTION: sub_bytes, REPORT_JSON: report_json, REPORT_MD: report_md}
+    targets = {subscription: sub_bytes, report_json: report_bytes, report_md: report_md_bytes}
     for name, body in targets.items():
         path = site_dir / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(body)
     for name, body in repo_files.items():
-        path = site_dir / REPO_DIR / name
+        path = site_dir / repo_dir / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(body)
-    print(f"Preserved prior my-vod-multi subscription ({len(urls)} repos)")
+    print(f"Preserved prior {label} subscription ({len(urls)} repos)")
     return True
+
+
+def preserve(site_dir: Path) -> bool:
+    """Preserve both tiers. A tier absent from Pages is skipped, not an error."""
+    preserved_any = False
+    for subscription, repo_dir, report_json, report_md, expected_tier in TIERS:
+        label = "my-vod-multi wide" if expected_tier == "wide" else "my-vod-multi strict"
+        if _preserve_tier(site_dir, subscription, repo_dir, report_json,
+                          report_md, expected_tier, label):
+            preserved_any = True
+    return preserved_any
 
 
 def main() -> int:

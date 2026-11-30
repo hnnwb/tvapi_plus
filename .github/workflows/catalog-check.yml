@@ -161,9 +161,10 @@ jobs:
           cp reports/interface-screening.json _site/reports/
           cp reports/single-source-audit.json _site/reports/
           python3 scripts/build_subscriptions.py --output-dir _site
-          # The strict custom multi-repo subscription is refreshed here, in the
-          # fast catalog job, instead of trailing the hour-long live scan. The
-          # live job preserves these files when it deploys later in the day.
+          # Both custom multi-repo tiers are refreshed here, in the fast catalog
+          # job, instead of trailing the hour-long live scan. Strict tier is
+          # media-verified; wide tier is control-plane-only and UNVERIFIED.
+          # The live job preserves both tiers when it deploys later in the day.
           python3 scripts/build_vod_multi.py --workers 8 --output-dir _site
           python3 scripts/preserve_custom_live.py --site-dir _site
       - uses: actions/upload-pages-artifact@v3
