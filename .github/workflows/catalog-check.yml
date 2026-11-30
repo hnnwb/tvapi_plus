@@ -113,6 +113,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # The strict multi-repo build scores APIs with bounded FFmpeg sample decoding.
+      # Without ffmpeg every API falls through as cms-only and the subscription empties.
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends ffmpeg
       - name: Check both upstream directories for new and repointed links
         # A failed fetch leaves the previous snapshot alone; the probe below still refreshes
         # availability, so upstream reachability must not decide whether the schedule runs.
