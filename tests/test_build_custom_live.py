@@ -1,5 +1,6 @@
 import io
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -187,7 +188,13 @@ class CustomLiveParserTests(unittest.TestCase):
         self.assertIn('cron: "23 20 * * *"', text)
         self.assertIn("workflow_dispatch:", text)
         self.assertIn("contents: read", text)
-        self.assertIn('timeout-minutes: 360', text)
+        # A full scan takes ~40 minutes; the ceiling must be generous but not
+        # allow a wedged scan to hold a runner all night.
+        scan_block = text.split("  scan:", 1)[1].split("  deploy:", 1)[0]
+        self.assertRegex(scan_block, r"timeout-minutes:\s*(\d+)")
+        limit = int(re.search(r"timeout-minutes:\s*(\d+)", scan_block).group(1))
+        self.assertGreaterEqual(limit, 60)
+        self.assertLessEqual(limit, 120)
         self.assertIn("persist-credentials: false", text)
         self.assertIn("ffmpeg", text.lower())
         self.assertIn("--shards 1", text)

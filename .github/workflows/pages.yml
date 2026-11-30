@@ -15,6 +15,8 @@ on:
       - "reports/custom-single-candidates.json"
       - "scripts/refresh_status.py"
       - "scripts/build_subscriptions.py"
+      - "scripts/assemble_site.py"
+      - "scripts/site_config.py"
       - "scripts/build_custom_single.py"
       - "scripts/screen_interfaces.py"
       - "scripts/import_upstream.py"
@@ -42,10 +44,6 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: github-pages
-  cancel-in-progress: false
-
 jobs:
   build:
     # Artifact-only custom-live commits use [skip-pages]; manual workflow_dispatch remains enabled.
@@ -57,22 +55,22 @@ jobs:
         run: |
           python3 scripts/check_catalog.py
           python3 -m unittest discover -s tests
-          mkdir -p _site
-          cp index.html styles.css app.js _site/
-          cp -R catalog _site/catalog
-          if [ -f probe-report.json ]; then cp probe-report.json _site/; fi
-          mkdir -p _site/reports
-          cp reports/upstream-changes.json _site/reports/
-          cp reports/verification-report.json _site/reports/
-          cp reports/interface-screening.json _site/reports/
-          cp reports/single-source-audit.json _site/reports/
-          python3 scripts/build_subscriptions.py --output-dir _site
+          python3 scripts/assemble_site.py --site-dir _site
+          # This deploy path does not rebuild either artifact, so both the live
+          # playlists and the two custom VOD tiers must be carried forward.
           python3 scripts/preserve_custom_live.py --site-dir _site
+          python3 scripts/preserve_vod_multi.py --site-dir _site
+          python3 scripts/assemble_site.py --site-dir _site --verify
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
   deploy:
+    # Only the deploying job holds the cross-workflow Pages lock; the build job
+    # must stay free so a push does not queue behind a scheduled deploy.
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

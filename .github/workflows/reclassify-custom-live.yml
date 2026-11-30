@@ -8,14 +8,13 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: github-pages
-  cancel-in-progress: false
-
 jobs:
   reclassify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -40,20 +39,15 @@ jobs:
           PY
       - name: Assemble latest Pages site with corrected channel groups
         run: |
-          mkdir -p _site/reports
-          cp index.html styles.css app.js _site/
-          cp -R catalog _site/catalog
-          if [ -f probe-report.json ]; then cp probe-report.json _site/; fi
-          cp reports/upstream-changes.json _site/reports/
-          cp reports/verification-report.json _site/reports/
-          cp reports/interface-screening.json _site/reports/
-          cp reports/single-source-audit.json _site/reports/
-          python scripts/build_subscriptions.py --output-dir _site
+          python scripts/assemble_site.py --site-dir _site
           cp dist/reclassified/daily-live.m3u _site/
           cp dist/reclassified/daily-live.txt _site/
           cp dist/reclassified/daily-live-status.json _site/
-          # This deploy must not erase the personal curated playlist.
+          # This deploy must not erase the personal curated playlist...
           python scripts/preserve_custom_live.py --site-dir _site --prefix my-live
+          # ...or either of the two custom multi-repo VOD tiers.
+          python scripts/preserve_vod_multi.py --site-dir _site
+          python scripts/assemble_site.py --site-dir _site --verify
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

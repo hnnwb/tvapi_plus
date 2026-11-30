@@ -27,8 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import audit_single_sources as audit
 import build_custom_live as live
-
-BASE_URL = "https://hnnwb.github.io/tvapi_plus/"
+from site_config import PAGES_BASE as BASE_URL
 UPSTREAMS = {
     "jiji262": "https://raw.githubusercontent.com/jiji262/awesome-tvbox/main/README.md",
     "laoma528": "https://raw.githubusercontent.com/laoma528/awesome-zhuiju-free/main/resources/resources.json",
@@ -551,6 +550,25 @@ def render_markdown(report: dict) -> str:
     return "\n".join(lines)
 
 
+def compact_report(report: dict) -> dict:
+    """Shrink the per-API evidence before publishing, without losing totals.
+
+    ``sample_urls`` / ``sample_detail`` hold long third-party URLs and error
+    strings. They dominate the report (~70% of bytes) but only the first couple
+    of samples and the leading failure reason are useful for triage. Printed
+    reports are written compactly; the in-memory report is left untouched.
+    """
+    slim = dict(report)
+    rows = report.get("apis", [])
+    slim["apis"] = []
+    for row in rows:
+        trimmed = {k: v for k, v in row.items() if k not in ("sample_urls", "sample_detail")}
+        trimmed["sample_urls"] = list(row.get("sample_urls") or [])[:2]
+        trimmed["sample_detail"] = str(row.get("sample_detail") or "")[:200]
+        slim["apis"].append(trimmed)
+    return slim
+
+
 def write_outputs(output_dir: Path, subscription: dict, repos: list[dict], report: dict,
                   wide_bundle: dict | None = None) -> None:
     """Write the strict tier; also write the wide tier when a bundle is supplied.
@@ -576,14 +594,16 @@ def write_outputs(output_dir: Path, subscription: dict, repos: list[dict], repor
     reports = output_dir / "reports"
     reports.mkdir(parents=True, exist_ok=True)
     (reports / "my-vod-multi-report.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        json.dumps(compact_report(report), ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8")
     (reports / "my-vod-multi-report.md").write_text(render_markdown(report), encoding="utf-8")
 
     if wide_bundle is not None:
         emit_tier(WIDE_REPO_DIR, WIDE_SUBSCRIPTION_NAME,
                   wide_bundle["repos"], wide_bundle["subscription"])
         (reports / WIDE_REPORT_JSON).write_text(
-            json.dumps(wide_bundle["report"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            json.dumps(compact_report(wide_bundle["report"]), ensure_ascii=False,
+                       separators=(",", ":")) + "\n", encoding="utf-8")
         (reports / WIDE_REPORT_MD).write_text(render_markdown(wide_bundle["report"]), encoding="utf-8")
 
 

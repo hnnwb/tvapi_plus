@@ -9,9 +9,14 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-PAGES_BASE = "https://hnnwb.github.io/tvapi_plus/"
+try:
+    from site_config import PAGES_BASE
+except ImportError:  # imported as scripts.<module> from the repository root
+    from scripts.site_config import PAGES_BASE
+
 MAX_FILE_BYTES = 16 * 1024 * 1024
 # Strict tier constants are kept as module names for backward compatibility.
 SUBSCRIPTION = "subscriptions/my-vod-multi.json"
@@ -62,9 +67,11 @@ def _preserve_tier(site_dir: Path, subscription: str, repo_dir: str,
                    report_json: str, report_md: str, expected_tier: str | None,
                    label: str) -> bool:
     """Preserve one published tier. Return False when that tier has no prior publication."""
-    sub_bytes = fetch(subscription)
-    report_bytes = fetch(report_json)
-    report_md_bytes = fetch(report_md)
+    # Metadata first: three requests in parallel instead of three serialized
+    # 20-second timeouts. Any fetch exception still aborts the deployment.
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        sub_bytes, report_bytes, report_md_bytes = list(
+            pool.map(fetch, (subscription, report_json, report_md)))
     values = (sub_bytes, report_bytes, report_md_bytes)
     if all(value is None for value in values):
         print(f"No previous {label} publication found; nothing to preserve")
@@ -92,12 +99,19 @@ def _preserve_tier(site_dir: Path, subscription: str, repo_dir: str,
     if expected != len(urls) or not isinstance(expected, int) or isinstance(expected, bool):
         raise RuntimeError(f"published {label} report repo count does not match the subscription")
 
-    repo_files: dict[str, bytes] = {}
+    # Validate every filename before issuing any request, then fetch all repo
+    # configs concurrently. A strict tier has one repo, the wide tier has ~15;
+    # serial fetches made the worst case 20s x N on top of every deploy.
+    names: list[str] = []
     for entry in urls:
         if not isinstance(entry, dict) or not isinstance(entry.get("url"), str):
             raise RuntimeError(f"published {label} subscription has an invalid entry")
-        name = safe_repo_name(entry["url"].rsplit("/", 1)[-1])
-        body = fetch(repo_dir + "/" + name)
+        names.append(safe_repo_name(entry["url"].rsplit("/", 1)[-1]))
+    with ThreadPoolExecutor(max_workers=min(8, len(names))) as pool:
+        bodies = list(pool.map(lambda name: fetch(repo_dir + "/" + name), names))
+
+    repo_files: dict[str, bytes] = {}
+    for name, body in zip(names, bodies):
         if body is None:
             raise RuntimeError(f"published {label} repo config {name} is missing")
         try:

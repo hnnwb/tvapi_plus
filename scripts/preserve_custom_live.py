@@ -16,8 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_custom_live import _normalized_channel_url  # noqa: E402
-
-PAGES_BASE = "https://hnnwb.github.io/tvapi_plus/"
+from site_config import PAGES_BASE  # noqa: E402
 MAX_FILE_BYTES = 16 * 1024 * 1024
 
 

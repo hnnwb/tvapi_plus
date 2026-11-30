@@ -11,6 +11,8 @@ on:
       - "scripts/check_catalog.py"
       - "scripts/refresh_status.py"
       - "scripts/build_subscriptions.py"
+      - "scripts/assemble_site.py"
+      - "scripts/site_config.py"
       - "scripts/build_vod_multi.py"
       - "scripts/preserve_vod_multi.py"
       - "scripts/build_custom_live.py"
@@ -42,6 +44,8 @@ on:
       - "scripts/check_catalog.py"
       - "scripts/refresh_status.py"
       - "scripts/build_subscriptions.py"
+      - "scripts/assemble_site.py"
+      - "scripts/site_config.py"
       - "scripts/build_vod_multi.py"
       - "scripts/preserve_vod_multi.py"
       - "scripts/build_custom_live.py"
@@ -79,10 +83,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: github-pages
-  cancel-in-progress: false
-
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -96,6 +96,12 @@ jobs:
 
   probe:
     if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.check_urls)
+    # Only the job that actually deploys Pages holds the deployment lock. A
+    # workflow-level lock would also queue every push-triggered validate job
+    # behind the 8-14 minute scheduled probe.
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
     permissions:
       contents: write
       pages: write
@@ -144,29 +150,22 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add probe-report.json reports/upstream-changes.json reports/upstream-checked.json catalog
-            git commit -m "chore: refresh upstream links and catalog status"
+            git commit -m "chore: refresh upstream links and catalog status [skip-pages]"
             gh auth setup-git
             git -c credential.helper='!gh auth git-credential' push origin HEAD:${{ github.event.repository.default_branch }}
           fi
       - name: Prepare Pages artifact from checked-out commit
         run: |
           python3 -m unittest discover -s tests
-          mkdir -p _site
-          cp index.html styles.css app.js _site/
-          cp -R catalog _site/catalog
-          cp probe-report.json _site/probe-report.json
-          mkdir -p _site/reports
-          cp reports/upstream-changes.json _site/reports/
-          cp reports/verification-report.json _site/reports/
-          cp reports/interface-screening.json _site/reports/
-          cp reports/single-source-audit.json _site/reports/
-          python3 scripts/build_subscriptions.py --output-dir _site
+          python3 scripts/assemble_site.py --site-dir _site
           # Both custom multi-repo tiers are refreshed here, in the fast catalog
           # job, instead of trailing the hour-long live scan. Strict tier is
           # media-verified; wide tier is control-plane-only and UNVERIFIED.
           # The live job preserves both tiers when it deploys later in the day.
           python3 scripts/build_vod_multi.py --workers 8 --output-dir _site
           python3 scripts/preserve_custom_live.py --site-dir _site
+          # Refuse to deploy if any published artifact was lost or malformed.
+          python3 scripts/assemble_site.py --site-dir _site --verify
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

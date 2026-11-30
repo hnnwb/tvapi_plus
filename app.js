@@ -2,6 +2,9 @@
 
 const CUSTOM_SINGLE_STATUS_URL = 'reports/custom-single-candidates.json';
 const CONFIG_INDEX_URL = 'configs.json';
+// The slim index carries only the five fields the UI reads; the full evidence
+// report stays available as a fallback for older deployments.
+const PROBE_STATUS_URL = 'probe-status.json';
 const PROBE_REPORT_URL = 'probe-report.json';
 const VERIFICATION_URL = 'reports/verification-report.json';
 const UPSTREAM_URL = 'reports/upstream-changes.json';
@@ -120,6 +123,7 @@ const TEXT = {
 
 let entries = [];
 let probeReport = null;
+let probeIndex = new Map();
 let verificationReport = null;
 let upstreamReport = null;
 let candidateCount = 0;
@@ -150,7 +154,8 @@ function formatDate(value, withTime = false) {
 }
 
 function probeFor(id) {
-  return probeReport?.probes?.find((item) => item.id === id) || null;
+  // A linear find() here ran once per rendered row (O(n^2) over 263 entries).
+  return probeIndex.get(id) || null;
 }
 
 function probeChip(entry) {
@@ -280,11 +285,11 @@ function renderRow(entry) {
   const rating = isRemoved(entry)
     ? `<span class="chip chip--removed">${escapeHTML(t().removed)}</span>`
     : average === null ? `<span class="rating-num">${escapeHTML(t().ratedNone)}</span>` : starRow(average);
-  const escapedSource = escapeHTML(entry.source);
+  const sourceHref = safeHref(entry.source);
   const sourceHost = displayHost(entry.source);
   // Repeating the aggregator URL on every imported row is noise; name it once, short.
-  const source = sourceHost && sourceHost !== displayHost(entry.url)
-    ? `<span class="chip chip--source">${escapeHTML(t().via)} <a href="${escapedSource}" target="_blank" rel="noreferrer">${escapeHTML(sourceHost)}</a></span>`
+  const source = sourceHref && sourceHost && sourceHost !== displayHost(entry.url)
+    ? `<span class="chip chip--source">${escapeHTML(t().via)} <a href="${escapeHTML(sourceHref)}" target="_blank" rel="noreferrer">${escapeHTML(sourceHost)}</a></span>`
     : '';
   return `<article class="row">
     <div class="row-main">
@@ -421,6 +426,12 @@ function renderVerification(report) {
   }).join('');
 }
 
+async function fetchProbe() {
+  const slim = await fetch(PROBE_STATUS_URL, { cache: 'no-store' }).catch(() => null);
+  if (slim?.ok) return slim;
+  return fetch(PROBE_REPORT_URL, { cache: 'no-store' }).catch(() => null);
+}
+
 async function loadData() {
   try {
     const [catalogs, probeResponse, verificationResponse, candidateResponse, indexResponse, upstreamResponse] = await Promise.all([
@@ -431,7 +442,7 @@ async function loadData() {
         if (!Array.isArray(data)) throw new Error(`${file}: expected array`);
         return data.map((entry) => ({ ...entry, _category: category }));
       })),
-      fetch(PROBE_REPORT_URL, { cache: 'no-store' }).catch(() => null),
+      fetchProbe(),
       fetch(VERIFICATION_URL, { cache: 'no-store' }).catch(() => null),
       fetch(CUSTOM_SINGLE_STATUS_URL, { cache: 'no-store' }).catch(() => null),
       fetch(CONFIG_INDEX_URL, { cache: 'no-store' }).catch(() => null),
@@ -460,7 +471,10 @@ async function loadData() {
     entries.sort((a, b) => (CATEGORY_ORDER[a._category] ?? 99) - (CATEGORY_ORDER[b._category] ?? 99)
       || (a._displayOrder ?? 0) - (b._displayOrder ?? 0)
       || String(a.name).localeCompare(String(b.name), 'zh-Hans-CN'));
-    if (probeResponse?.ok) probeReport = await probeResponse.json();
+    if (probeResponse?.ok) {
+      probeReport = await probeResponse.json();
+      probeIndex = new Map((probeReport.probes || []).map((item) => [item.id, item]));
+    }
     if (upstreamResponse?.ok) {
       upstreamReport = await upstreamResponse.json();
       renderUpstream(upstreamReport);
