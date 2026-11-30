@@ -72,7 +72,9 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: "23 5 * * *"
+    # 01:23 Beijing (17:23 UTC) — keep well clear of the 04:23 live scan so the
+    # two github-pages deploys never contend for the same Pages deployment lock.
+    - cron: "23 17 * * *"
 
 permissions:
   contents: read
