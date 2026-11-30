@@ -17,6 +17,7 @@ import hashlib
 import ipaddress
 import json
 import re
+import shutil
 import sys
 import time
 import urllib.parse
@@ -558,6 +559,21 @@ def build(catalog_dir: Path, texts: dict[str, object], upstream_errors: dict | N
     return build_subscription(repos, base_url), repos, report
 
 
+def require_ffmpeg() -> str:
+    """Return the ffmpeg executable, or refuse to build an empty subscription.
+
+    Without ffmpeg every API degrades to cms-only, the subscription is silently
+    emptied, and the deploy would overwrite a previously good subscription with
+    zero entries. Fail loudly instead of publishing a silent regression.
+    """
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        raise RuntimeError(
+            "ffmpeg is required for bounded media sample decoding; refusing to "
+            "publish an empty subscription without it")
+    return ffmpeg
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalog-dir", type=Path, default=ROOT / "catalog")
@@ -573,6 +589,11 @@ def main() -> int:
         parser.error("--workers must be 1..16")
     if args.slow_ms < 1 or args.limit < 1:
         parser.error("--slow-ms and --limit must be positive")
+    try:
+        require_ffmpeg()
+    except RuntimeError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
     if args.cache_dir:
         texts: dict[str, object] = {}
         for source, filename in (("jiji262", "jiji262.md"), ("laoma528", "laoma528.json"), ("lubin776", "lubin776.txt")):

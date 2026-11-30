@@ -198,5 +198,22 @@ class OutputTests(unittest.TestCase):
             self.assertTrue((root / "reports" / "my-vod-multi-report.md").exists())
 
 
+class FFmpegGuardTests(unittest.TestCase):
+    @patch("build_vod_multi.shutil.which", return_value="/usr/bin/ffmpeg")
+    def test_require_ffmpeg_returns_path_when_present(self, which):
+        self.assertEqual(vod.require_ffmpeg(), "/usr/bin/ffmpeg")
+
+    @patch("build_vod_multi.shutil.which", return_value=None)
+    def test_require_ffmpeg_refuses_when_missing(self, which):
+        with self.assertRaises(RuntimeError) as ctx:
+            vod.require_ffmpeg()
+        self.assertIn("ffmpeg", str(ctx.exception))
+
+    @patch("build_vod_multi.shutil.which", return_value=None)
+    @patch("sys.argv", ["build_vod_multi.py"])
+    def test_main_exits_nonzero_without_ffmpeg(self, which):
+        self.assertNotEqual(vod.main(), 0)
+
+
 if __name__ == "__main__":
     unittest.main()
