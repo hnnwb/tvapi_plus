@@ -38,7 +38,13 @@ REPO_DIR = "subscriptions/my-vod-multi-repos"
 SUBSCRIPTION_NAME = "my-vod-multi.json"
 DEFAULT_REPOS_LIMIT = 50
 DEFAULT_SLOW_MS = 3000
-MAX_STREAMS_PER_API = 2
+# Bounded "proof surface": try more films/lines per API without loosening the
+# strict sample-decode verdict. Every extra request is capped.
+SEARCH_EXTRA_WORDS = ("电影", "4K", "连续剧")
+MAX_SEARCH_CALLS = 3
+MAX_VOD_IDS = 4
+MAX_DETAIL_CALLS = 5
+MAX_DECODE_CANDIDATES = 6
 GENERIC_URL = re.compile(r"https?://[^\s`\"'<>|\\)\]}]+")
 PROXY_PREFIXES = (
     "https://gh-proxy.com/", "https://gh-proxy.org/", "https://ghproxy.net/",
@@ -257,10 +263,79 @@ def load_configs(candidates: list[dict], workers: int = 8) -> tuple[list[dict], 
     return results, stats
 
 
+def _is_wrapper_url(url: str) -> bool:
+    """Detect player/interstitial pages that embed the real URL in a query param."""
+    parsed = urllib.parse.urlsplit(url)
+    if not parsed.query:
+        return False
+    for _, value in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True):
+        if value.lower().startswith(("http://", "https://")):
+            return True
+    return False
+
+
+def collect_streams(api: str, listing: dict) -> tuple[list[str], dict]:
+    """Gather a bounded pool of candidate direct play URLs.
+
+    The first film name from the list result seeds the search; generic words are
+    tried as fallbacks so a single dead first result cannot sink a healthy site.
+    Every dimension is capped. Returns (unique streams, per-stage test summary).
+    """
+    streams: list[str] = []
+    tests: dict[str, list[dict]] = {"search": [], "detail": []}
+    seen_ids: set[str] = set()
+    search_words: list[str] = []
+    first_name = str((listing.get("items") or [{}])[0].get("vod_name") or "")[:60]
+    if first_name:
+        search_words.append(first_name)
+    for word in SEARCH_EXTRA_WORDS:
+        if word not in search_words:
+            search_words.append(word)
+    search_calls = 0
+    detail_calls = 0
+    for keyword in search_words:
+        if search_calls >= MAX_SEARCH_CALLS or len(streams) >= MAX_DECODE_CANDIDATES:
+            break
+        search = audit.api_probe(api, {"ac": "list", "wd": keyword, "pg": 1})
+        search_calls += 1
+        tests["search"].append({k: search.get(k) for k in ("ok", "http", "ms", "nonempty", "rows")})
+        if not search.get("ok") or not search.get("nonempty"):
+            continue
+        for item in (search.get("items") or [])[:MAX_VOD_IDS]:
+            if detail_calls >= MAX_DETAIL_CALLS or len(streams) >= MAX_DECODE_CANDIDATES:
+                break
+            if not isinstance(item, dict):
+                continue
+            item_id = item.get("vod_id")
+            if item_id is None or str(item_id) in seen_ids:
+                continue
+            seen_ids.add(str(item_id))
+            detail = audit.api_probe(api, {"ac": "detail", "ids": str(item_id)})
+            detail_calls += 1
+            tests["detail"].append({k: detail.get(k) for k in ("ok", "http", "ms", "nonempty", "rows")})
+            if not detail.get("ok") or not detail.get("nonempty"):
+                continue
+            for row in detail.get("items") or []:
+                if isinstance(row, dict):
+                    streams.extend(audit.playable_urls(row))
+            # Prefer real media URLs over player-wrapper/interstitial pages so
+            # the bounded decode budget is not spent on HTML shells.
+            direct = [u for u in streams if not _is_wrapper_url(u)]
+            streams = list(dict.fromkeys(direct or streams))[:MAX_DECODE_CANDIDATES]
+    summary = {
+        "search_calls": search_calls,
+        "detail_calls": detail_calls,
+        "search_ok": sum(bool(x.get("ok") and x.get("nonempty")) for x in tests["search"]),
+        "detail_ok": sum(bool(x.get("ok") and x.get("nonempty")) for x in tests["detail"]),
+        "stages": tests,
+    }
+    return streams[:MAX_DECODE_CANDIDATES], summary
+
+
 def probe_api(api_row: dict) -> dict:
     """Control plane (list/search/detail) then bounded media sample decode."""
     out = {**api_row, "level": "cms-only", "reason": "", "control_ms": None,
-           "sample_urls": [], "sample_detail": "", "tests": {}}
+           "sample_urls": [], "sample_detail": "", "tests": {}, "collect": {}}
     started = time.monotonic()
     try:
         audit.check_public_http(api_row["api"])
@@ -271,44 +346,22 @@ def probe_api(api_row: dict) -> dict:
     try:
         listing = audit.api_probe(api_row["api"], {"ac": "list", "pg": 1})
         out["tests"]["list"] = {k: listing.get(k) for k in ("ok", "http", "ms", "nonempty", "rows")}
+        # Control latency is the first list response only: widening the proof
+        # surface must not inflate latency and wrongly drop repos as "slow".
+        out["control_ms"] = listing.get("ms") if isinstance(listing.get("ms"), int) else round((time.monotonic() - started) * 1000)
         if not listing.get("ok") or not listing.get("nonempty"):
             out["reason"] = "CMS list did not return a non-empty parseable result"
-            out["control_ms"] = round((time.monotonic() - started) * 1000)
             return out
-        keyword = str((listing.get("items") or [{}])[0].get("vod_name") or "电影")[:60]
-        search = audit.api_probe(api_row["api"], {"ac": "list", "wd": keyword, "pg": 1})
-        out["tests"]["search"] = {k: search.get(k) for k in ("ok", "http", "ms", "nonempty", "rows")}
-        if not search.get("ok") or not search.get("nonempty"):
-            out["reason"] = "keyword search did not return parseable results"
-            out["control_ms"] = round((time.monotonic() - started) * 1000)
-            return out
-        item_id = (search.get("items") or [{}])[0].get("vod_id")
-        if item_id is None:
-            out["reason"] = "search result lacks vod_id for detail check"
-            out["control_ms"] = round((time.monotonic() - started) * 1000)
-            return out
-        detail = audit.api_probe(api_row["api"], {"ac": "detail", "ids": str(item_id)})
-        out["tests"]["detail"] = {k: detail.get(k) for k in ("ok", "http", "ms", "nonempty", "rows")}
-        if not detail.get("ok") or not detail.get("nonempty"):
-            out["reason"] = "detail did not return a parseable result"
-            out["control_ms"] = round((time.monotonic() - started) * 1000)
-            return out
-        streams: list[str] = []
-        for row in detail.get("items") or []:
-            if isinstance(row, dict):
-                streams.extend(audit.playable_urls(row))
-            if len(streams) >= MAX_STREAMS_PER_API:
-                break
-        streams = list(dict.fromkeys(streams))[:MAX_STREAMS_PER_API]
+        streams, collect = collect_streams(api_row["api"], listing)
+        out["collect"] = collect
         if not streams:
-            out["reason"] = "detail did not return a direct HTTP(S) play URL"
-            out["control_ms"] = round((time.monotonic() - started) * 1000)
+            out["reason"] = "no direct HTTP(S) play URL from bounded search/detail attempts"
             return out
     except Exception as exc:
         out["reason"] = f"{type(exc).__name__}: {str(exc)[:180]}"
-        out["control_ms"] = round((time.monotonic() - started) * 1000)
+        if out["control_ms"] is None:
+            out["control_ms"] = round((time.monotonic() - started) * 1000)
         return out
-    out["control_ms"] = round((time.monotonic() - started) * 1000)
     out["sample_urls"] = streams
     for stream in streams:
         try:
@@ -321,7 +374,8 @@ def probe_api(api_row: dict) -> dict:
             out["sample_detail"] = detail_text
             out["decoded_url"] = stream
             return out
-        out["sample_detail"] = f"{status}: {detail_text}" if not out["sample_detail"] else out["sample_detail"] + f" | {status}: {detail_text}"
+        entry = f"{status}: {detail_text}"
+        out["sample_detail"] = entry if not out["sample_detail"] else out["sample_detail"] + " | " + entry
     out["reason"] = "CMS control plane passed but no bounded media sample decoded"
     return out
 

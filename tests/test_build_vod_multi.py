@@ -11,6 +11,21 @@ import build_vod_multi as vod
 
 
 class ParseTests(unittest.TestCase):
+    def test_wrapper_urls_are_identified(self):
+        self.assertTrue(vod._is_wrapper_url("https://p.example/player.html?uri=https%3A%2F%2Fm.example%2Fa.m3u8"))
+        self.assertFalse(vod._is_wrapper_url("https://sd.example:43333/a/b/HD/file"))
+        self.assertFalse(vod._is_wrapper_url("https://api.example/vod/json.html"))
+
+    def test_collect_prefers_direct_urls_over_wrappers(self):
+        def fake(api, params):
+            if params.get("ac") == "detail":
+                return {"ok": True, "nonempty": True, "items": [{
+                    "vod_play_url": "HD$https://p.example/player.html?uri=https%3A%2F%2Fm.example%2Fa.m3u8#HD$https://m.example/direct.ts"}]}
+            return {"ok": True, "nonempty": True, "items": [{"vod_id": "1", "vod_name": "A"}]}
+        with patch("scripts.build_vod_multi.audit.api_probe", side_effect=fake):
+            streams, _ = vod.collect_streams("https://api.example/vod", {"items": [{"vod_name": "A"}]})
+        self.assertEqual(streams, ["https://m.example/direct.ts"])
+
     def test_clean_url_strips_proxy_and_rejects_unsafe(self):
         self.assertEqual(
             vod.clean_url("https://gh-proxy.com/https://raw.githubusercontent.com/a/b/main/x.json"),
@@ -71,30 +86,36 @@ class ProbeTests(unittest.TestCase):
 
     DNS = [(None, None, None, None, ("93.184.216.34", 80))]
 
+    @staticmethod
+    def _probe_by_action(params):
+        if params.get("ac") == "detail":
+            return {"ok": True, "http": 200, "ms": 12, "nonempty": True,
+                    "items": [{"vod_play_url": "HD$https://media.example/a.m3u8"}]}
+        if "wd" in params:
+            return {"ok": True, "http": 200, "ms": 11, "nonempty": True,
+                    "items": [{"vod_name": "A", "vod_id": "1"}]}
+        return {"ok": True, "http": 200, "ms": 10, "nonempty": True,
+                "items": [{"vod_name": "A", "vod_id": "1"}]}
+
     @patch("scripts.build_vod_multi.audit.socket.getaddrinfo", return_value=DNS)
     @patch("scripts.build_vod_multi.live.probe_channel", return_value=("sample-decoded", "decoded frame hashes"))
     @patch("scripts.build_vod_multi.audit.api_probe")
     def test_sample_decoded_enters(self, probe, decode, _dns):
-        probe.side_effect = [
-            {"ok": True, "http": 200, "ms": 10, "nonempty": True, "items": [{"vod_name": "A", "vod_id": "1"}]},
-            {"ok": True, "http": 200, "ms": 11, "nonempty": True, "items": [{"vod_name": "A", "vod_id": "1"}]},
-            {"ok": True, "http": 200, "ms": 12, "nonempty": True, "items": [{"vod_detail": "d", "vod_play_url": "HD$https://media.example/a.m3u8"}]},
-        ]
+        probe.side_effect = lambda api, params: self._probe_by_action(params)
         out = vod.probe_api(self._api())
         self.assertEqual(out["level"], "cms-sample-decoded")
         self.assertEqual(out["decoded_url"], "https://media.example/a.m3u8")
+        self.assertEqual(out["control_ms"], 10)
 
     @patch("scripts.build_vod_multi.audit.socket.getaddrinfo", return_value=DNS)
     @patch("scripts.build_vod_multi.live.probe_channel", return_value=("failed", "no frames"))
     @patch("scripts.build_vod_multi.audit.api_probe")
     def test_cms_only_excluded(self, probe, decode, _dns):
-        probe.side_effect = [
-            {"ok": True, "http": 200, "ms": 10, "nonempty": True, "items": [{"vod_name": "A", "vod_id": "1"}]},
-            {"ok": True, "http": 200, "ms": 11, "nonempty": True, "items": [{"vod_name": "A", "vod_id": "1"}]},
-            {"ok": True, "http": 200, "ms": 12, "nonempty": True, "items": [{"vod_play_url": "HD$https://media.example/a.m3u8"}]},
-        ]
+        probe.side_effect = lambda api, params: self._probe_by_action(params)
         out = vod.probe_api(self._api())
         self.assertEqual(out["level"], "cms-only")
+        self.assertLessEqual(out["collect"]["search_calls"], vod.MAX_SEARCH_CALLS)
+        self.assertLessEqual(out["collect"]["detail_calls"], vod.MAX_DETAIL_CALLS)
 
     @patch("scripts.build_vod_multi.audit.socket.getaddrinfo", return_value=DNS)
     @patch("scripts.build_vod_multi.audit.api_probe", return_value={"ok": True, "http": 200, "ms": 9, "nonempty": False, "items": []})
@@ -102,6 +123,21 @@ class ProbeTests(unittest.TestCase):
         out = vod.probe_api(self._api())
         self.assertEqual(out["level"], "cms-only")
         self.assertIn("list", out["reason"])
+
+    def test_collect_streams_is_bounded_and_dedups(self):
+        calls = []
+        def fake(api, params):
+            calls.append(params)
+            if params.get("ac") == "detail":
+                return {"ok": True, "nonempty": True,
+                        "items": [{"vod_play_url": "HD$https://media.example/a.m3u8"}]}
+            return {"ok": True, "nonempty": True, "items": [{"vod_id": "1", "vod_name": "A"}]}
+        with patch("scripts.build_vod_multi.audit.api_probe", side_effect=fake):
+            streams, collect = vod.collect_streams("https://api.example/vod", {"items": [{"vod_name": "A"}]})
+        self.assertEqual(streams, ["https://media.example/a.m3u8"])
+        self.assertLessEqual(collect["search_calls"], vod.MAX_SEARCH_CALLS)
+        self.assertLessEqual(collect["detail_calls"], vod.MAX_DETAIL_CALLS)
+        self.assertEqual(len(calls), collect["search_calls"] + collect["detail_calls"])
 
 
 class AggregateTests(unittest.TestCase):
