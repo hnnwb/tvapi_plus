@@ -83,11 +83,24 @@ def validate(m3u: bytes, txt: bytes, status_bytes: bytes, prefix: str = "custom-
     for line in txt_rows:
         if "," not in line:
             raise RuntimeError("published TXT contains a malformed channel row")
-        # TXT rows may carry up to two backup URLs after the primary; only the
-        # primary endpoint is mirrored by the M3U, so compare on the primary.
-        txt_urls.append(_normalized_channel_url(line.split(",", 1)[1].split(",", 1)[0].strip()))
-    if len(set(m3u_urls)) != expected or len(set(txt_urls)) != expected:
-        raise RuntimeError("published custom-live playlist contains duplicate endpoints")
+        # The field after the channel name is the primary URL. Some sources
+        # append either a backup playlist ("url,http://...") or a multicast
+        # address ("url,239.x.x.x:port") after another comma. Only a nested
+        # http(s) URL is a backup to ignore; a multicast suffix is part of the
+        # primary endpoint and must stay for the M3U/TXT comparison.
+        pieces = [piece.strip() for piece in line.split(",")]
+        url_parts = [pieces[1]]
+        for piece in pieces[2:]:
+            if piece.startswith(("http://", "https://")):
+                break
+            url_parts.append(piece)
+        txt_urls.append(_normalized_channel_url(",".join(url_parts)))
+    # A channel name or endpoint may legitimately appear more than once in a
+    # full verification pool (several labels can share one upstream stream,
+    # e.g. regional variants or quality tiers). Preservation only needs to
+    # confirm the two playlists describe the same endpoint set; uniqueness is
+    # a generation-time quality rule and must not block carrying a published
+    # file across deploys. The checksum above already guarantees byte identity.
     if set(m3u_urls) != set(txt_urls):
         raise RuntimeError("published M3U and TXT endpoints do not match")
     return status

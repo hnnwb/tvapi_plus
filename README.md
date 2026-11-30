@@ -146,6 +146,8 @@ python3 scripts/build_my_live.py \
 
 ### 自定义严格多仓订阅（每日刷新）
 
+注：为避免因直播全量探测耗时约 40 分钟而拖慢订阅更新，该订阅改由 `catalog-check` 工作流在每日北京时间 13:23 生成（一天一次），`custom-live` 部署时会保留已发布的多仓文件，两者互不抹掉。
+
 `scripts/build_vod_multi.py` 每日生成一份**个人自定义多仓订阅**，与上面的目录订阅并存、互不覆盖。它从四个上游（`jiji262/awesome-tvbox`、`laoma528/awesome-zhuiju-free`、`lubin776/tvbox-api-backup` 点播清单和本站目录）全量收集地址，不做人工预过滤、按归一化 URL 去重；每个配置用有界 GET 提取 type-1 CMS API，不下载/镜像第三方配置内容，也不执行 Spider、JS、JAR、Python。分级口径严格：只有 `cms-sample-decoded`（CMS 的 list/search/detail 全通，且播放直链经有界媒体样本本地解码成功）进入订阅，`cms-only`、`config-only`、`config-unreadable`、`rejected-url`、`fetch-failed`、`spider-excluded` 一律不进。数量策略 v2.1：通过严格门槛的仓全量入选，不人为截断；平均控制面响应超过 3000 毫秒的仓剔除；50 仓仅作为极端兜底上限。分级统计见 [`my-vod-multi-report.json`](https://hnnwb.github.io/tvapi_plus/reports/my-vod-multi-report.json) 与同名 `.md`。订阅入口为 [`subscriptions/my-vod-multi.json`](https://hnnwb.github.io/tvapi_plus/subscriptions/my-vod-multi.json)，每个仓的配置放在 `subscriptions/my-vod-multi-repos/`，供 TVBox「配置地址」导入。`sample-decoded` 只代表该次有限字节样本解码成功，不等于客户端实播、持续可用或版权授权；即便通过检验，仍属第三方源，请按外部不可信资源对待。
 
 ## 点播检验方案
