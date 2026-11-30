@@ -1,0 +1,543 @@
+#!/usr/bin/env python3
+"""Build a strict, self-verifying custom multi-repository TVBox subscription.
+
+Pipeline: collect candidates from four upstream sources (all addresses, no manual
+pre-filter) -> parse configs into type-1 CMS APIs -> probe control plane -> bounded
+media sample decode -> grade -> aggregate -> publish a multi-repo subscription.
+
+Only APIs graded `cms-sample-decoded` enter the subscription. Quantity policy v2.1:
+all strict-pass repos are included (no hard cut to 20), repos whose mean control
+response exceeds the slow threshold are dropped, and a loose cap guards extremes.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import ipaddress
+import json
+import re
+import sys
+import time
+import urllib.parse
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import audit_single_sources as audit
+import build_custom_live as live
+
+BASE_URL = "https://hnnwb.github.io/tvapi_plus/"
+UPSTREAMS = {
+    "jiji262": "https://raw.githubusercontent.com/jiji262/awesome-tvbox/main/README.md",
+    "laoma528": "https://raw.githubusercontent.com/laoma528/awesome-zhuiju-free/main/resources/resources.json",
+    "lubin776": "https://lubin776.github.io/tvbox-api-backup/list.txt",
+}
+CATALOG_FILES = ("vod-single.json", "vod-multi.json")
+REPO_DIR = "subscriptions/my-vod-multi-repos"
+SUBSCRIPTION_NAME = "my-vod-multi.json"
+DEFAULT_REPOS_LIMIT = 50
+DEFAULT_SLOW_MS = 3000
+MAX_STREAMS_PER_API = 2
+GENERIC_URL = re.compile(r"https?://[^\s`\"'<>|\\)\]}]+")
+PROXY_PREFIXES = (
+    "https://gh-proxy.com/", "https://gh-proxy.org/", "https://ghproxy.net/",
+    "https://ghfast.top/", "http://ghproxy.net/", "https://cdn.jsdelivr.net/gh/",
+)
+
+
+def clean_url(value: object) -> str | None:
+    """Normalize a raw address into a safe config URL, or reject it."""
+    if not isinstance(value, str):
+        return None
+    url = value.strip().strip("`\"',;")
+    for prefix in PROXY_PREFIXES:
+        if url.startswith(prefix):
+            rest = url[len(prefix):]
+            if prefix.endswith("cdn.jsdelivr.net/gh/"):
+                parts = rest.split("@", 1)
+                repo = parts[0]
+                ref = parts[1].split("/", 1)[0] if len(parts) > 1 else "HEAD"
+                tail = rest.split("/", 2)[2] if len(rest.split("/", 2)) > 2 else ""
+                url = f"https://raw.githubusercontent.com/{repo}/{ref}/{tail}"
+            else:
+                url = rest if rest.startswith(("http://", "https://")) else "https://" + rest
+            break
+    if "," in url or any(ch.isspace() for ch in url):
+        return None
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+        return None
+    if parsed.username or parsed.password:
+        return None
+    try:
+        literal = ipaddress.ip_address(parsed.hostname.strip("[]"))
+        if not literal.is_global:
+            return None
+    except ValueError:
+        pass
+    return url.rstrip("/")
+
+
+def parse_jiji262(markdown: str) -> list[dict]:
+    """Take every URL in the README; prefer the table names where available."""
+    named = {row["url"]: row["name"] for row in audit.candidates(markdown)}
+    rows: list[dict] = []
+    seen: set[str] = set()
+    for raw in GENERIC_URL.findall(markdown):
+        url = clean_url(raw)
+        if not url or url in seen:
+            continue
+        seen.add(url)
+        rows.append({"url": url, "name": named.get(url) or (urllib.parse.urlsplit(url).hostname or "")})
+    return rows
+
+
+def parse_laoma528(payload: object) -> list[dict]:
+    rows: list[dict] = []
+    seen: set[str] = set()
+    resources = payload.get("resources", []) if isinstance(payload, dict) else []
+    for resource in resources if isinstance(resources, list) else []:
+        if not isinstance(resource, dict):
+            continue
+        for key in ("url", "configUrl", "link"):
+            url = clean_url(resource.get(key))
+            if not url or url in seen:
+                continue
+            seen.add(url)
+            rows.append({"url": url, "name": str(resource.get("name") or urllib.parse.urlsplit(url).hostname)[:100]})
+            break
+    return rows
+
+
+def parse_lubin776(text: str) -> list[dict]:
+    rows: list[dict] = []
+    seen: set[str] = set()
+    for line in text.splitlines():
+        cells = [cell.strip() for cell in line.split("|")]
+        if len(cells) < 4:
+            continue
+        url = clean_url(cells[3])
+        if not url or url in seen:
+            continue
+        seen.add(url)
+        rows.append({"url": url, "name": cells[0][:100]})
+    return rows
+
+
+def parse_catalog(catalog_dir: Path) -> list[dict]:
+    rows: list[dict] = []
+    seen: set[str] = set()
+    for name in CATALOG_FILES:
+        path = catalog_dir / name
+        if not path.exists():
+            continue
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        for entry in payload if isinstance(payload, list) else []:
+            if not isinstance(entry, dict):
+                continue
+            url = clean_url(entry.get("url"))
+            if not url or url in seen:
+                continue
+            seen.add(url)
+            rows.append({"url": url, "name": str(entry.get("name") or urllib.parse.urlsplit(url).hostname)[:100]})
+    return rows
+
+
+def collect_candidates(catalog_dir: Path, texts: dict[str, object]) -> tuple[list[dict], dict]:
+    """Merge all upstream URLs, dedupe by normalized address, keep every source."""
+    groups = {
+        "jiji262": parse_jiji262(str(texts.get("jiji262") or "")),
+        "laoma528": parse_laoma528(texts.get("laoma528")),
+        "lubin776": parse_lubin776(str(texts.get("lubin776") or "")),
+        "catalog": parse_catalog(catalog_dir),
+    }
+    found: dict[str, dict] = {}
+    for source, rows in groups.items():
+        for row in rows:
+            entry = found.setdefault(row["url"], {"url": row["url"], "name": row["name"], "sources": []})
+            if source not in entry["sources"]:
+                entry["sources"].append(source)
+            if len(row["name"]) > len(entry["name"]):
+                entry["name"] = row["name"]
+    stats = {source: len(rows) for source, rows in groups.items()}
+    stats["unique"] = len(found)
+    return list(found.values()), stats
+
+
+def fetch_upstreams(timeout: int = audit.TIMEOUT) -> tuple[dict[str, object], dict]:
+    """Fetch the three remote upstreams; a failed source is reported, not fatal."""
+    texts: dict[str, object] = {}
+    errors: dict[str, str] = {}
+    for source, url in UPSTREAMS.items():
+        try:
+            response = audit.get(url, audit.MAX_CONFIG)
+            body = response["body"]
+            if source == "laoma528":
+                texts[source] = audit.json_doc(body)
+            else:
+                texts[source] = body.decode("utf-8-sig", errors="replace")
+        except Exception as exc:
+            errors[source] = f"{type(exc).__name__}: {str(exc)[:180]}"
+    return texts, errors
+
+
+def repo_key(url: str) -> str:
+    host = (urllib.parse.urlsplit(url).hostname or "repo").split(".")[0]
+    base = re.sub(r"[^A-Za-z0-9_-]+", "_", host).strip("_").lower() or "repo"
+    return f"{base[:24]}_{hashlib.sha1(url.encode()).hexdigest()[:10]}"
+
+
+def parse_config(candidate: dict, body: bytes) -> dict:
+    """Classify a config and extract its type-1 CMS APIs (type-3 is never run)."""
+    out = {"candidate": candidate, "level": "config-unreadable", "apis": [], "spider_excluded": 0, "reason": ""}
+    try:
+        config = audit.json_doc(body)
+        sites = config.get("sites") if isinstance(config, dict) else None
+        if not isinstance(sites, list) or not sites:
+            out["level"] = "config-only"
+            out["reason"] = "config readable but has no non-empty sites array"
+            return out
+        seen: set[str] = set()
+        for site in sites:
+            if not isinstance(site, dict):
+                continue
+            site_type = str(site.get("type"))
+            if site_type == "3":
+                out["spider_excluded"] += 1
+                continue
+            if site_type != "1":
+                continue
+            api = audit.site_api_key(site, candidate["url"])
+            if not api or api in seen:
+                continue
+            seen.add(api)
+            out["apis"].append({
+                "api": api,
+                "name": str(site.get("name") or api)[:100],
+                "key": str(site.get("key") or "")[:80],
+                "config_url": candidate["url"],
+                "config_sources": candidate["sources"],
+            })
+        out["level"] = "cms-candidates" if out["apis"] else "config-only"
+        out["reason"] = "" if out["apis"] else "no usable type-1 CMS API"
+    except Exception as exc:
+        out["reason"] = f"{type(exc).__name__}: {str(exc)[:180]}"
+    return out
+
+
+def load_configs(candidates: list[dict], workers: int = 8) -> tuple[list[dict], dict]:
+    """Fetch every candidate config with bounded GET; record failures by reason."""
+    results: list[dict] = []
+
+    def one(candidate: dict) -> dict:
+        url = candidate["url"]
+        try:
+            response = audit.get(url, audit.MAX_CONFIG)
+        except Exception as exc:
+            reason = str(exc)
+            level = "rejected-url" if "public" in reason or "credential" in reason or "DNS" in reason else "fetch-failed"
+            return {"candidate": candidate, "level": level, "apis": [], "spider_excluded": 0, "reason": f"{type(exc).__name__}: {reason[:180]}"}
+        parsed = parse_config(candidate, response["body"])
+        parsed["http"] = response["status"]
+        parsed["config_ms"] = response["ms"]
+        return parsed
+
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = [pool.submit(one, candidate) for candidate in candidates]
+        for future in as_completed(futures):
+            results.append(future.result())
+    stats: dict[str, int] = {}
+    for result in results:
+        stats[result["level"]] = stats.get(result["level"], 0) + 1
+    return results, stats
+
+
+def probe_api(api_row: dict) -> dict:
+    """Control plane (list/search/detail) then bounded media sample decode."""
+    out = {**api_row, "level": "cms-only", "reason": "", "control_ms": None,
+           "sample_urls": [], "sample_detail": "", "tests": {}}
+    started = time.monotonic()
+    try:
+        audit.check_public_http(api_row["api"])
+    except Exception as exc:
+        out["level"] = "rejected-url"
+        out["reason"] = f"{type(exc).__name__}: {str(exc)[:180]}"
+        return out
+    try:
+        listing = audit.api_probe(api_row["api"], {"ac": "list", "pg": 1})
+        out["tests"]["list"] = {k: listing.get(k) for k in ("ok", "http", "ms", "nonempty", "rows")}
+        if not listing.get("ok") or not listing.get("nonempty"):
+            out["reason"] = "CMS list did not return a non-empty parseable result"
+            out["control_ms"] = round((time.monotonic() - started) * 1000)
+            return out
+        keyword = str((listing.get("items") or [{}])[0].get("vod_name") or "电影")[:60]
+        search = audit.api_probe(api_row["api"], {"ac": "list", "wd": keyword, "pg": 1})
+        out["tests"]["search"] = {k: search.get(k) for k in ("ok", "http", "ms", "nonempty", "rows")}
+        if not search.get("ok") or not search.get("nonempty"):
+            out["reason"] = "keyword search did not return parseable results"
+            out["control_ms"] = round((time.monotonic() - started) * 1000)
+            return out
+        item_id = (search.get("items") or [{}])[0].get("vod_id")
+        if item_id is None:
+            out["reason"] = "search result lacks vod_id for detail check"
+            out["control_ms"] = round((time.monotonic() - started) * 1000)
+            return out
+        detail = audit.api_probe(api_row["api"], {"ac": "detail", "ids": str(item_id)})
+        out["tests"]["detail"] = {k: detail.get(k) for k in ("ok", "http", "ms", "nonempty", "rows")}
+        if not detail.get("ok") or not detail.get("nonempty"):
+            out["reason"] = "detail did not return a parseable result"
+            out["control_ms"] = round((time.monotonic() - started) * 1000)
+            return out
+        streams: list[str] = []
+        for row in detail.get("items") or []:
+            if isinstance(row, dict):
+                streams.extend(audit.playable_urls(row))
+            if len(streams) >= MAX_STREAMS_PER_API:
+                break
+        streams = list(dict.fromkeys(streams))[:MAX_STREAMS_PER_API]
+        if not streams:
+            out["reason"] = "detail did not return a direct HTTP(S) play URL"
+            out["control_ms"] = round((time.monotonic() - started) * 1000)
+            return out
+    except Exception as exc:
+        out["reason"] = f"{type(exc).__name__}: {str(exc)[:180]}"
+        out["control_ms"] = round((time.monotonic() - started) * 1000)
+        return out
+    out["control_ms"] = round((time.monotonic() - started) * 1000)
+    out["sample_urls"] = streams
+    for stream in streams:
+        try:
+            status, detail_text = live.probe_channel(stream)
+        except Exception as exc:
+            status, detail_text = "failed", f"{type(exc).__name__}: {str(exc)[:180]}"
+        if status == "sample-decoded":
+            out["level"] = "cms-sample-decoded"
+            out["reason"] = "CMS control plane passed and a bounded media sample decoded"
+            out["sample_detail"] = detail_text
+            out["decoded_url"] = stream
+            return out
+        out["sample_detail"] = f"{status}: {detail_text}" if not out["sample_detail"] else out["sample_detail"] + f" | {status}: {detail_text}"
+    out["reason"] = "CMS control plane passed but no bounded media sample decoded"
+    return out
+
+
+def probe_all(apis: list[dict], workers: int = 6) -> list[dict]:
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    results: list[dict] = []
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = [pool.submit(probe_api, api) for api in apis]
+        for future in as_completed(futures):
+            results.append(future.result())
+    results.sort(key=lambda row: (row.get("control_ms") or 10**9, row["api"]))
+    return results
+
+
+def aggregate_repos(probed: list[dict], slow_ms: int = DEFAULT_SLOW_MS,
+                    limit: int = DEFAULT_REPOS_LIMIT) -> tuple[list[dict], dict]:
+    """Group strict-pass APIs by config; drop slow repos; cap only as a guard."""
+    accepted = [row for row in probed if row["level"] == "cms-sample-decoded"]
+    by_config: dict[str, list[dict]] = {}
+    seen_apis: set[str] = set()
+    duplicates = 0
+    for row in sorted(accepted, key=lambda r: r.get("control_ms") or 10**9):
+        api = row["api"]
+        if api in seen_apis:
+            duplicates += 1
+            continue
+        seen_apis.add(api)
+        by_config.setdefault(row["config_url"], []).append(row)
+    repos: list[dict] = []
+    for config_url, rows in by_config.items():
+        samples = [r.get("control_ms") for r in rows if isinstance(r.get("control_ms"), int)]
+        mean_ms = round(sum(samples) / len(samples)) if samples else None
+        slow = mean_ms is not None and mean_ms > slow_ms
+        repos.append({
+            "key": repo_key(config_url),
+            "name": rows[0]["name"],
+            "config_url": config_url,
+            "sources": rows[0]["config_sources"],
+            "sites": [{"name": r["name"], "api": r["api"], "key": r["key"]} for r in rows],
+            "site_count": len(rows),
+            "mean_control_ms": mean_ms,
+            "slow_dropped": slow,
+        })
+    kept = [r for r in repos if not r["slow_dropped"]]
+    kept.sort(key=lambda r: (r["mean_control_ms"] if r["mean_control_ms"] is not None else 10**9, r["key"]))
+    cap_hit = len(kept) > limit
+    kept = kept[:limit]
+    stats = {
+        "strict_pass_apis": len(accepted),
+        "duplicate_apis_dropped": duplicates,
+        "repos_before_slow_filter": len(repos),
+        "slow_repos_dropped": len(repos) - len([r for r in repos if not r["slow_dropped"]]),
+        "repos_before_cap": len(kept) + (len([r for r in repos if not r["slow_dropped"]]) - len(kept)),
+        "cap_hit": cap_hit,
+        "published_repos": len(kept),
+        "published_sites": sum(r["site_count"] for r in kept),
+        "slow_ms": slow_ms,
+        "limit": limit,
+    }
+    return kept, stats
+
+
+def build_subscription(repos: list[dict], base_url: str = BASE_URL) -> dict:
+    prefix = base_url.rstrip("/") + "/" + REPO_DIR + "/"
+    return {"urls": [{"name": repo["name"], "url": prefix + repo["key"] + ".json"} for repo in repos]}
+
+
+def build_report(generated_at: str, method: str, candidate_stats: dict, config_stats: dict,
+                 level_stats: dict, aggregate_stats: dict, probed: list[dict], repos: list[dict],
+                 upstream_errors: dict) -> dict:
+    return {
+        "schema_version": 1,
+        "generated_at": generated_at,
+        "method": method,
+        "grading": {
+            "cms-sample-decoded": "control plane passed and bounded media sample decoded; enters subscription",
+            "cms-only": "control plane passed but sample decode failed; excluded",
+            "config-only": "config readable but no usable type-1 CMS; excluded",
+            "config-unreadable": "config could not be parsed; excluded",
+            "rejected-url": "URL rejected by public-address/credential policy; excluded",
+            "fetch-failed": "config fetch failed; excluded",
+            "spider-excluded": "type-3 sites; never executed, excluded",
+        },
+        "quantity_policy": "v2.1: strict-pass repos included in full; mean control response over slow threshold dropped; loose cap only as extreme guard",
+        "summary": {
+            "candidates": candidate_stats,
+            "configs": config_stats,
+            "api_levels": level_stats,
+            "aggregate": aggregate_stats,
+            "upstream_errors": upstream_errors,
+        },
+        "repos": repos,
+        "apis": probed,
+    }
+
+
+def render_markdown(report: dict) -> str:
+    summary = report["summary"]
+    lines = [
+        "# 自定义多仓源分级报告",
+        "",
+        f"生成时间：{report['generated_at']}",
+        "",
+        "## 口径",
+        "",
+        "只有 `cms-sample-decoded`（CMS 控制面全通 + 有界媒体样本解码成功）进入订阅；"
+        "`cms-only` 及更弱等级一律不进。数量策略 v2.1：严格门槛通过者全量入选，"
+        f"平均控制面响应超过 {summary['aggregate']['slow_ms']} 毫秒的仓剔除，"
+        f"{summary['aggregate']['limit']} 仓为极端兜底上限。",
+        "",
+        "## 统计",
+        "",
+        f"- 候选 URL：{summary['candidates'].get('unique', 0)}（四源全纳入去重）",
+        f"- 配置状态：{summary['configs']}",
+        f"- API 分级：{summary['api_levels']}",
+        f"- 入选仓数：{summary['aggregate'].get('published_repos', 0)}，站点数：{summary['aggregate'].get('published_sites', 0)}",
+        f"- 上游抓取失败：{summary['upstream_errors'] or '无'}",
+        "",
+        "## 入选仓",
+        "",
+        "| 名称 | 站点数 | 平均响应(ms) | 来源 |",
+        "|---|---:|---:|---|",
+    ]
+    for repo in report["repos"]:
+        lines.append(f"| {repo.get('name', '')} | {repo.get('site_count', 0)} | {repo.get('mean_control_ms', '')} | {', '.join(repo.get('sources', []))} |")
+    lines += [
+        "",
+        "> `sample-decoded` 仅代表该次有界样本解码成功，不等于客户端实播、持续可用或版权授权。",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def write_outputs(output_dir: Path, subscription: dict, repos: list[dict], report: dict) -> None:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    repo_dir = output_dir / REPO_DIR
+    repo_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "subscriptions").mkdir(parents=True, exist_ok=True)
+    (output_dir / "subscriptions" / SUBSCRIPTION_NAME).write_text(
+        json.dumps(subscription, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for repo in repos:
+        config = {"sites": repo["sites"]}
+        (repo_dir / f"{repo['key']}.json").write_text(
+            json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    reports = output_dir / "reports"
+    reports.mkdir(parents=True, exist_ok=True)
+    (reports / "my-vod-multi-report.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (reports / "my-vod-multi-report.md").write_text(render_markdown(report), encoding="utf-8")
+
+
+METHOD = (
+    "Four upstream sources are collected without manual pre-filtering and deduped by normalized URL. "
+    "Each config is fetched with a bounded GET; type-1 CMS APIs are extracted without running Spider/JS/JAR. "
+    "Each API is probed list -> deterministic search -> detail, then a direct play URL is fetched as a bounded "
+    "sample and decoded locally by FFmpeg. Only cms-sample-decoded APIs enter the subscription."
+)
+
+
+def build(catalog_dir: Path, texts: dict[str, object], upstream_errors: dict | None = None,
+          workers: int = 6, slow_ms: int = DEFAULT_SLOW_MS, limit: int = DEFAULT_REPOS_LIMIT,
+          base_url: str = BASE_URL) -> tuple[dict, list[dict], dict]:
+    candidates, candidate_stats = collect_candidates(catalog_dir, texts)
+    configs, config_stats = load_configs(candidates, workers=workers)
+    apis = [api for config in configs for api in config["apis"]]
+    probed = probe_all(apis, workers=workers)
+    level_stats: dict[str, int] = {}
+    for row in probed:
+        level_stats[row["level"]] = level_stats.get(row["level"], 0) + 1
+    for config in configs:
+        if config["spider_excluded"]:
+            level_stats["spider-excluded"] = level_stats.get("spider-excluded", 0) + config["spider_excluded"]
+        if not config["apis"] and config["level"] != "config-unreadable":
+            level_stats[config["level"]] = level_stats.get(config["level"], 0) + 1
+    repos, aggregate_stats = aggregate_repos(probed, slow_ms=slow_ms, limit=limit)
+    report = build_report(
+        dt.datetime.now(dt.timezone.utc).isoformat(), METHOD, candidate_stats, config_stats,
+        level_stats, aggregate_stats, probed, repos, upstream_errors or {})
+    return build_subscription(repos, base_url), repos, report
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--catalog-dir", type=Path, default=ROOT / "catalog")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "dist" / "public")
+    parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument("--slow-ms", type=int, default=DEFAULT_SLOW_MS)
+    parser.add_argument("--limit", type=int, default=DEFAULT_REPOS_LIMIT)
+    parser.add_argument("--base-url", default=BASE_URL)
+    parser.add_argument("--cache-dir", type=Path, default=None,
+                        help="Optional dir with jiji262.md/laoma528.json/lubin776.txt for offline runs")
+    args = parser.parse_args()
+    if not 1 <= args.workers <= 16:
+        parser.error("--workers must be 1..16")
+    if args.slow_ms < 1 or args.limit < 1:
+        parser.error("--slow-ms and --limit must be positive")
+    if args.cache_dir:
+        texts: dict[str, object] = {}
+        for source, filename in (("jiji262", "jiji262.md"), ("laoma528", "laoma528.json"), ("lubin776", "lubin776.txt")):
+            path = args.cache_dir / filename
+            if not path.exists():
+                continue
+            raw = path.read_text(encoding="utf-8")
+            texts[source] = json.loads(raw) if source == "laoma528" else raw
+        errors = {}
+    else:
+        texts, errors = fetch_upstreams()
+    subscription, repos, report = build(
+        args.catalog_dir, texts, upstream_errors=errors, workers=args.workers,
+        slow_ms=args.slow_ms, limit=args.limit, base_url=args.base_url)
+    write_outputs(args.output_dir, subscription, repos, report)
+    print(f"Built {len(repos)} repos / {report['summary']['aggregate']['published_sites']} sites; "
+          f"subscription={args.output_dir / 'subscriptions' / SUBSCRIPTION_NAME}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

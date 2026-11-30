@@ -1,0 +1,166 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_vod_multi as vod
+
+
+class ParseTests(unittest.TestCase):
+    def test_clean_url_strips_proxy_and_rejects_unsafe(self):
+        self.assertEqual(
+            vod.clean_url("https://gh-proxy.com/https://raw.githubusercontent.com/a/b/main/x.json"),
+            "https://raw.githubusercontent.com/a/b/main/x.json")
+        self.assertEqual(
+            vod.clean_url("https://cdn.jsdelivr.net/gh/a/b@v1/x.json"),
+            "https://raw.githubusercontent.com/a/b/v1/x.json")
+        self.assertIsNone(vod.clean_url("https://u:p@example.com/x"))
+        self.assertIsNone(vod.clean_url("https://example.com/a,b"))
+        self.assertIsNone(vod.clean_url("ftp://example.com/x"))
+
+    def test_four_sources_parse(self):
+        readme = "### 优选接口\n| A | 日期 | `https://a.example/config.json` |\n---\nhttps://b.example/x.json\n"
+        jiji = vod.parse_jiji262(readme)
+        self.assertEqual({r["url"] for r in jiji}, {"https://a.example/config.json", "https://b.example/x.json"})
+        laoma = vod.parse_laoma528({"resources": [
+            {"name": "L1", "url": "https://l.example/1.json"},
+            {"name": "L2", "link": "https://l.example/2.json"},
+            {"name": "bad", "url": "http://127.0.0.1/x"},
+        ]})
+        self.assertEqual([r["url"] for r in laoma], ["https://l.example/1.json", "https://l.example/2.json"])
+        lubin = vod.parse_lubin776("名字|2026|1KB|https://lu.example/c.json\n")
+        self.assertEqual(lubin[0]["name"], "名字")
+        self.assertEqual(lubin[0]["url"], "https://lu.example/c.json")
+
+    def test_collect_dedups_and_keeps_sources(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cat = Path(tmp)
+            (cat / "vod-multi.json").write_text(json.dumps([{"name": "C", "url": "https://a.example/config.json"}]), encoding="utf-8")
+            texts = {"jiji262": "https://a.example/config.json\nhttps://b.example/x.json", "laoma528": {}, "lubin776": ""}
+            rows, stats = vod.collect_candidates(cat, texts)
+            by_url = {r["url"]: r for r in rows}
+            self.assertEqual(stats["unique"], 2)
+            self.assertEqual(by_url["https://a.example/config.json"]["sources"], ["jiji262", "catalog"])
+
+
+class ConfigTests(unittest.TestCase):
+    def test_parse_config_extracts_type1_and_counts_spider(self):
+        body = json.dumps({"sites": [
+            {"type": 1, "name": "CMS", "api": "https://api.example/vod", "key": "k"},
+            {"type": 3, "name": "Spider", "api": "https://api.example/spider.js"},
+            {"type": 1, "name": "Dup", "api": "https://api.example/vod"},
+        ]}).encode()
+        out = vod.parse_config({"url": "https://cfg.example/c.json", "sources": ["jiji262"]}, body)
+        self.assertEqual(out["level"], "cms-candidates")
+        self.assertEqual(len(out["apis"]), 1)
+        self.assertEqual(out["spider_excluded"], 1)
+
+    def test_parse_config_only_when_no_sites(self):
+        out = vod.parse_config({"url": "https://cfg.example/c.json", "sources": []}, b'{"sites":[]}')
+        self.assertEqual(out["level"], "config-only")
+
+
+class ProbeTests(unittest.TestCase):
+    def _api(self, api="https://api.example/vod"):
+        return {"api": api, "name": "CMS", "key": "k", "config_url": "https://cfg.example/c.json",
+                "config_sources": ["jiji262"]}
+
+    DNS = [(None, None, None, None, ("93.184.216.34", 80))]
+
+    @patch("scripts.build_vod_multi.audit.socket.getaddrinfo", return_value=DNS)
+    @patch("scripts.build_vod_multi.live.probe_channel", return_value=("sample-decoded", "decoded frame hashes"))
+    @patch("scripts.build_vod_multi.audit.api_probe")
+    def test_sample_decoded_enters(self, probe, decode, _dns):
+        probe.side_effect = [
+            {"ok": True, "http": 200, "ms": 10, "nonempty": True, "items": [{"vod_name": "A", "vod_id": "1"}]},
+            {"ok": True, "http": 200, "ms": 11, "nonempty": True, "items": [{"vod_name": "A", "vod_id": "1"}]},
+            {"ok": True, "http": 200, "ms": 12, "nonempty": True, "items": [{"vod_detail": "d", "vod_play_url": "HD$https://media.example/a.m3u8"}]},
+        ]
+        out = vod.probe_api(self._api())
+        self.assertEqual(out["level"], "cms-sample-decoded")
+        self.assertEqual(out["decoded_url"], "https://media.example/a.m3u8")
+
+    @patch("scripts.build_vod_multi.audit.socket.getaddrinfo", return_value=DNS)
+    @patch("scripts.build_vod_multi.live.probe_channel", return_value=("failed", "no frames"))
+    @patch("scripts.build_vod_multi.audit.api_probe")
+    def test_cms_only_excluded(self, probe, decode, _dns):
+        probe.side_effect = [
+            {"ok": True, "http": 200, "ms": 10, "nonempty": True, "items": [{"vod_name": "A", "vod_id": "1"}]},
+            {"ok": True, "http": 200, "ms": 11, "nonempty": True, "items": [{"vod_name": "A", "vod_id": "1"}]},
+            {"ok": True, "http": 200, "ms": 12, "nonempty": True, "items": [{"vod_play_url": "HD$https://media.example/a.m3u8"}]},
+        ]
+        out = vod.probe_api(self._api())
+        self.assertEqual(out["level"], "cms-only")
+
+    @patch("scripts.build_vod_multi.audit.socket.getaddrinfo", return_value=DNS)
+    @patch("scripts.build_vod_multi.audit.api_probe", return_value={"ok": True, "http": 200, "ms": 9, "nonempty": False, "items": []})
+    def test_empty_list_rejected(self, probe, _dns):
+        out = vod.probe_api(self._api())
+        self.assertEqual(out["level"], "cms-only")
+        self.assertIn("list", out["reason"])
+
+
+class AggregateTests(unittest.TestCase):
+    def _passing(self, api, config="https://cfg.example/c.json", ms=100):
+        return {"api": api, "name": "CMS", "key": "k", "config_url": config,
+                "config_sources": ["jiji262"], "level": "cms-sample-decoded", "control_ms": ms}
+
+    def test_slow_repo_dropped_and_limit_guard(self):
+        rows = [self._passing(f"https://api.example/{i}", config=f"https://cfg.example/{i}.json", ms=100 + i) for i in range(4)]
+        rows.append(self._passing("https://api.example/slow", config="https://cfg.example/slow.json", ms=9000))
+        repos, stats = vod.aggregate_repos(rows, slow_ms=3000, limit=2)
+        self.assertEqual(stats["slow_repos_dropped"], 1)
+        self.assertEqual(stats["published_repos"], 2)
+        self.assertTrue(stats["cap_hit"])
+        self.assertEqual(repos[0]["mean_control_ms"], 100)
+
+    def test_only_strict_pass_counted(self):
+        rows = [self._passing("https://api.example/a"),
+                {"api": "https://api.example/b", "name": "B", "key": "", "config_url": "https://cfg.example/b.json",
+                 "config_sources": [], "level": "cms-only", "control_ms": 50}]
+        repos, stats = vod.aggregate_repos(rows)
+        self.assertEqual(stats["strict_pass_apis"], 1)
+        self.assertEqual(len(repos), 1)
+
+
+class BuildIntegrationTests(unittest.TestCase):
+    @patch("build_vod_multi.probe_all")
+    @patch("build_vod_multi.load_configs")
+    @patch("build_vod_multi.collect_candidates")
+    def test_build_chains_stages_and_respects_all_limits(self, collect, load_configs, probe_all):
+        collect.return_value = ([{"url": "https://cfg.example/c.json", "name": "C", "sources": ["jiji262"]}], {"unique": 1})
+        load_configs.return_value = ([], {})
+        passed = {"api": "https://api.example/a", "name": "CMS", "key": "", "config_url": "https://cfg.example/c.json",
+                  "config_sources": ["jiji262"], "level": "cms-sample-decoded", "control_ms": 100}
+        probe_all.return_value = [passed]
+        sub, repos, report = vod.build(Path("/tmp"), {"jiji262": ""})
+        self.assertEqual(len(repos), 1)
+        self.assertEqual(len(sub["urls"]), 1)
+        self.assertEqual(report["summary"]["aggregate"]["published_sites"], 1)
+
+
+class OutputTests(unittest.TestCase):
+    def test_subscription_points_to_per_repo_configs(self):
+        repos = [{"key": "cms_abc", "name": "CMS", "sites": [{"name": "S", "api": "https://api.example/vod", "key": ""}]}]
+        sub = vod.build_subscription(repos)
+        self.assertEqual(sub["urls"][0]["url"], vod.BASE_URL + vod.REPO_DIR + "/cms_abc.json")
+
+    def test_write_outputs_creates_all_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repos = [{"key": "cms_abc", "name": "CMS", "sites": [{"name": "S", "api": "https://api.example/vod", "key": ""}]}]
+            sub = vod.build_subscription(repos)
+            report = {"generated_at": "now", "repos": repos, "summary": {"aggregate": {"slow_ms": 3000, "limit": 50}, "candidates": {}, "configs": {}, "api_levels": {}, "upstream_errors": {}}}
+            vod.write_outputs(root, sub, repos, report)
+            self.assertTrue((root / "subscriptions" / "my-vod-multi.json").exists())
+            self.assertTrue((root / "subscriptions" / "my-vod-multi-repos" / "cms_abc.json").exists())
+            self.assertTrue((root / "reports" / "my-vod-multi-report.json").exists())
+            self.assertTrue((root / "reports" / "my-vod-multi-report.md").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

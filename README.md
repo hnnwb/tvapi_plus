@@ -144,6 +144,10 @@ python3 scripts/build_my_live.py \
 
 `scripts/build_subscriptions.py` 将经过目录校验的数据生成到指定输出根目录：`configs.json` 是配置索引，`subscriptions/tvbox-multi.json` 是本站多仓 JSON，`subscriptions/tvbox-custom-single.json` 是单独的自建候选 JSON。生成器先用当前严格筛查结果；若为空，则从 `reports/single-source-audit.json` 中结构可读配置提取 type-1 API 并去重回退。候选回退不表示 API 当前可达、普通搜索成功、详情有直链或客户端实播；它不含远程 Spider/脚本。报告记录有限历史测试范围，不能把未测试解释为上游全失效。多仓订阅清单仅包含 `catalog/playback-evidence.json` 中有合格实播证据的 VOD 配置；证据需记录客户端、版本、日期、测试范围及至少 30 秒成功播放。当前证据表为空，因此多仓订阅清单为空。输出不含直播、EPG、工具文档或未经审核的备用地址。Pages 发布后地址为 `https://hnnwb.github.io/tvapi_plus/configs.json`、`https://hnnwb.github.io/tvapi_plus/subscriptions/tvbox-multi.json` 和（仅非空时）`https://hnnwb.github.io/tvapi_plus/subscriptions/tvbox-custom-single.json`。不同客户端对多仓格式要求可能不同，构建测试只验证文件结构，不证明实际导入或播放。定时探测不保证播放质量或长期可用。不要将未授权、失效、重复或未验证的源标成优质。
 
+### 自定义严格多仓订阅（每日刷新）
+
+`scripts/build_vod_multi.py` 每日生成一份**个人自定义多仓订阅**，与上面的目录订阅并存、互不覆盖。它从四个上游（`jiji262/awesome-tvbox`、`laoma528/awesome-zhuiju-free`、`lubin776/tvbox-api-backup` 点播清单和本站目录）全量收集地址，不做人工预过滤、按归一化 URL 去重；每个配置用有界 GET 提取 type-1 CMS API，不下载/镜像第三方配置内容，也不执行 Spider、JS、JAR、Python。分级口径严格：只有 `cms-sample-decoded`（CMS 的 list/search/detail 全通，且播放直链经有界媒体样本本地解码成功）进入订阅，`cms-only`、`config-only`、`config-unreadable`、`rejected-url`、`fetch-failed`、`spider-excluded` 一律不进。数量策略 v2.1：通过严格门槛的仓全量入选，不人为截断；平均控制面响应超过 3000 毫秒的仓剔除；50 仓仅作为极端兜底上限。分级统计见 [`my-vod-multi-report.json`](https://hnnwb.github.io/tvapi_plus/reports/my-vod-multi-report.json) 与同名 `.md`。订阅入口为 [`subscriptions/my-vod-multi.json`](https://hnnwb.github.io/tvapi_plus/subscriptions/my-vod-multi.json)，每个仓的配置放在 `subscriptions/my-vod-multi-repos/`，供 TVBox「配置地址」导入。`sample-decoded` 只代表该次有限字节样本解码成功，不等于客户端实播、持续可用或版权授权；即便通过检验，仍属第三方源，请按外部不可信资源对待。
+
 ## 点播检验方案
 
 当前自动检查只验证配置文件格式和有限网络可访问性，不执行 Spider / JS / Python / JAR，也不会把“HTTP 200”标记为可播放。单仓候选应按以下阶段逐级检验；前一阶段失败时不要把条目标成 `playback-tested`：

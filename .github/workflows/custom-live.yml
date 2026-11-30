@@ -20,6 +20,7 @@ jobs:
       candidate_count: ${{ steps.scan-meta.outputs.candidate_count }}
       published_count: ${{ steps.scan-meta.outputs.published_count }}
       my_live_count: ${{ steps.scan-meta.outputs.my_live_count }}
+      vod_multi_repos: ${{ steps.scan-meta.outputs.vod_multi_repos }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -66,6 +67,12 @@ jobs:
             --daily-status dist/public/daily-live-status.json \
             --output-dir dist/public \
             --workers 12
+      # Step 3 of the day: refresh the custom multi-repository VOD subscription.
+      # Four upstream configs are collected without pre-filter; only APIs that pass
+      # the strict CMS + bounded-sample-decode grading enter the subscription.
+      - name: Build strict custom multi-repository VOD subscription
+        timeout-minutes: 90
+        run: python scripts/build_vod_multi.py --workers 8 --output-dir dist/public
       - name: Export scan identity for exact post-deploy verification
         id: scan-meta
         run: |
@@ -74,10 +81,12 @@ jobs:
           from pathlib import Path
           daily = json.loads(Path("dist/public/daily-live-status.json").read_text(encoding="utf-8"))
           mine = json.loads(Path("dist/public/my-live-status.json").read_text(encoding="utf-8"))
+          vod = json.loads(Path("dist/public/reports/my-vod-multi-report.json").read_text(encoding="utf-8"))
           print(f"scan_id={daily['scan_id']}")
           print(f"candidate_count={daily['candidate_channel_count']}")
           print(f"published_count={daily['published_channel_count']}")
           print(f"my_live_count={mine['channel_count']}")
+          print(f"vod_multi_repos={vod['summary']['aggregate']['published_repos']}")
           PY
       - uses: actions/upload-artifact@v4
         with:
@@ -89,6 +98,10 @@ jobs:
             dist/public/my-live.m3u
             dist/public/my-live.txt
             dist/public/my-live-status.json
+            dist/public/subscriptions/my-vod-multi.json
+            dist/public/subscriptions/my-vod-multi-repos/
+            dist/public/reports/my-vod-multi-report.json
+            dist/public/reports/my-vod-multi-report.md
           retention-days: 1
           if-no-files-found: error
 
@@ -133,6 +146,10 @@ jobs:
           python scripts/build_subscriptions.py --output-dir _site
           cp dist/public/daily-live.m3u dist/public/daily-live.txt dist/public/daily-live-status.json _site/
           cp dist/public/my-live.m3u dist/public/my-live.txt dist/public/my-live-status.json _site/
+          mkdir -p _site/subscriptions/my-vod-multi-repos _site/reports
+          cp dist/public/subscriptions/my-vod-multi.json _site/subscriptions/
+          cp dist/public/subscriptions/my-vod-multi-repos/*.json _site/subscriptions/my-vod-multi-repos/
+          cp dist/public/reports/my-vod-multi-report.json dist/public/reports/my-vod-multi-report.md _site/reports/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
@@ -152,6 +169,7 @@ jobs:
           EXPECTED_CANDIDATES: ${{ needs.scan.outputs.candidate_count }}
           EXPECTED_PUBLISHED: ${{ needs.scan.outputs.published_count }}
           EXPECTED_MY_LIVE: ${{ needs.scan.outputs.my_live_count }}
+          EXPECTED_VOD_REPOS: ${{ needs.scan.outputs.vod_multi_repos }}
           SCAN_ID: ${{ needs.scan.outputs.scan_id }}
         run: |
           python - <<'PY'
@@ -165,6 +183,7 @@ jobs:
           expected_candidates = int(os.environ["EXPECTED_CANDIDATES"])
           expected_published = int(os.environ["EXPECTED_PUBLISHED"])
           expected_my_live = int(os.environ["EXPECTED_MY_LIVE"])
+          expected_vod_repos = int(os.environ["EXPECTED_VOD_REPOS"])
 
           def fetch(name, tag):
               url = base + name + "?" + tag + "=" + expected_scan + "&t=" + str(time.time_ns())
@@ -226,8 +245,32 @@ jobs:
                   actual = sum(bool(line.strip()) and not line.rstrip().endswith(marker) for line in text.splitlines())
               if actual != expected_count:
                   raise SystemExit(f"{name} has {actual} channels, expected {expected_count}")
+          verified = [base + name for name, _, _, _ in checks] + [base + "daily-live-status.json", base + "my-live-status.json"]
+
+          vod_sub = None
+          for attempt in range(18):
+              try:
+                  body = fetch("subscriptions/my-vod-multi.json", "scan")
+                  candidate = json.loads(body.decode("utf-8"))
+                  urls = candidate.get("urls")
+                  if isinstance(urls, list) and len(urls) == expected_vod_repos:
+                      vod_sub = candidate
+                      break
+              except (OSError, ValueError, KeyError, UnicodeDecodeError):
+                  pass
+              time.sleep(10)
+          if vod_sub is None:
+              raise SystemExit("public my-vod-multi subscription did not converge to this exact scan")
+          for entry in vod_sub["urls"]:
+              name = "subscriptions/my-vod-multi-repos/" + entry["url"].rsplit("/", 1)[-1]
+              body = fetch(name, "scan")
+              cfg = json.loads(body.decode("utf-8"))
+              if not isinstance(cfg.get("sites"), list) or not cfg["sites"]:
+                  raise SystemExit(name + " is empty or invalid")
+          verified.append(base + "subscriptions/my-vod-multi.json")
           print(json.dumps({
               "status": "ok", "scan_id": expected_scan,
-              "verified_urls": [base + name for name, _, _, _ in checks] + [base + "daily-live-status.json", base + "my-live-status.json"],
+              "vod_multi_repos": expected_vod_repos,
+              "verified_urls": verified,
           }, ensure_ascii=False))
           PY
