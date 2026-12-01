@@ -34,7 +34,7 @@ const CATEGORY_ORDER = {
 const SOURCE_STATS = { vod: null, live: null };
 
 const STAR_PATH = 'M8 .9l2.1 4.4 4.8.7-3.5 3.4.8 4.8L8 11.9l-4.2 2.3.8-4.8L1.1 6l4.8-.7z';
-const STAR_DEFS = `<svg class="star-defs" aria-hidden="true" width="0" height="0" focusable="false"><defs><linearGradient id="star-half"><stop offset="50%" stop-color="#f5a623"/><stop offset="50%" stop-color="#e3e3e8"/></linearGradient></defs></svg>`;
+const STAR_DEFS = `<svg class="star-defs" aria-hidden="true" width="0" height="0" focusable="false"><defs><linearGradient id="star-half"><stop offset="50%" style="stop-color:var(--star)"/><stop offset="50%" style="stop-color:var(--star-track)"/></linearGradient></defs></svg>`;
 
 const TEXT = {
   zh: {
@@ -55,6 +55,9 @@ const TEXT = {
     srcLiveStat: (channels, verified) => `${channels} 个频道 · 当日解码 ${verified} 个`,
     srcStatus: '状态 JSON', srcDaily: '全量直播清单',
     statTotal: '目录条目', statReachable: '最近一次可达', statRated: '带上游星级', statChecked: '检测时间',
+    statusTitle: '运行状态', statusReach: '可达 / 条目', statusRated: '星级覆盖', statusChecked: '上次检测',
+    colName: '名称 / 来源', colRating: '星级', colState: '状态',
+    themeToLight: '切换到浅色', themeToDark: '切换到深色',
     listEyebrow: '检测 · 排序',
     listTitle: '全部资源',
     allCategories: '全部', single: '单仓源', multi: '多仓源', live: '直播源', epg: 'EPG 节目单/台标',
@@ -110,6 +113,9 @@ const TEXT = {
     srcLiveStat: (channels, verified) => `${channels} channels · ${verified} decoded today`,
     srcStatus: 'Status JSON', srcDaily: 'Full live playlist',
     statTotal: 'Catalog entries', statReachable: 'Reachable last check', statRated: 'With upstream stars', statChecked: 'Checked',
+    statusTitle: 'System status', statusReach: 'Reachable / total', statusRated: 'With stars', statusChecked: 'Last check',
+    colName: 'Name / source', colRating: 'Rating', colState: 'State',
+    themeToLight: 'Switch to light', themeToDark: 'Switch to dark',
     listEyebrow: 'Checks · order',
     listTitle: 'All resources',
     allCategories: 'All', single: 'Single-source', multi: 'Multi-source', live: 'Live sources', epg: 'EPG / guide & logos',
@@ -157,6 +163,25 @@ let lang = localStorage.getItem('tvapi-language') || (navigator.language.toLower
 let activeCategory = 'all';
 
 function t() { return TEXT[lang]; }
+
+const THEME_KEY = 'tvapi-theme';
+const THEME_COLORS = { dark: '#08090b', light: '#ffffff' };
+
+function currentTheme() {
+  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = THEME_COLORS[theme];
+  const button = document.getElementById('theme-toggle');
+  if (button) {
+    const label = theme === 'dark' ? t().themeToLight : t().themeToDark;
+    button.setAttribute('aria-label', label);
+    button.title = label;
+  }
+}
 
 function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -317,23 +342,26 @@ function renderRow(entry) {
   const source = sourceHref && sourceHost && sourceHost !== displayHost(entry.url)
     ? `<span class="chip chip--source">${escapeHTML(t().via)} <a href="${escapeHTML(sourceHref)}" target="_blank" rel="noreferrer">${escapeHTML(sourceHost)}</a></span>`
     : '';
+  const name = href
+    ? `<a class="row-name" href="${escapeHTML(href)}" target="_blank" rel="noreferrer">${escapeHTML(entry.name)}</a>`
+    : `<span class="row-name">${escapeHTML(entry.name)}</span>`;
   return `<article class="row">
     <div class="row-main">
       <div class="row-line">
-        ${href ? `<a class="row-name" href="${escapeHTML(href)}" target="_blank" rel="noreferrer">${escapeHTML(entry.name)}</a>` : `<span class="row-name">${escapeHTML(entry.name)}</span>`}
+        ${name}
         <span class="row-host">${escapeHTML(displayHost(entry.url))}</span>
       </div>
       ${description ? `<p class="row-description">${escapeHTML(description)}</p>` : ''}
-      <div class="row-meta">
+      <div class="row-tags">
         <span class="chip">${escapeHTML(t().category[entry._category] || entry._category)}</span>
         <span class="chip">${escapeHTML(formatLabel(entry))}</span>
         ${platform ? `<span class="chip chip--platform">${escapeHTML(platform)}</span>` : ''}
         ${stars ? `<span class="chip chip--stars" title="${escapeHTML(t().starsTitle)}">★ ${escapeHTML(stars)}</span>` : ''}
-        ${rating}
-        ${probeChip(entry)}
         ${source}
       </div>
     </div>
+    <div class="row-rating">${rating}</div>
+    <div class="row-state">${probeChip(entry)}</div>
     <div class="row-actions">${actionsFor(entry)}</div>
   </article>`;
 }
@@ -395,6 +423,7 @@ function applyLanguage() {
   document.getElementById('language-toggle').textContent = lang === 'zh' ? 'EN' : '中文';
   document.getElementById('language-toggle').setAttribute('aria-label', lang === 'zh' ? 'Switch language' : '切换语言');
   document.title = lang === 'zh' ? 'TVBox 资源索引' : 'TVBox resource index';
+  applyTheme(currentTheme());
   renderSourceStats();
   if (verificationReport) renderVerification(verificationReport);
   if (upstreamReport) renderUpstream(upstreamReport);
@@ -606,6 +635,18 @@ document.getElementById('tabs').addEventListener('click', (event) => {
 });
 
 document.getElementById('search').addEventListener('input', render);
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  const next = currentTheme() === 'dark' ? 'light' : 'dark';
+  localStorage.setItem(THEME_KEY, next);
+  applyTheme(next);
+});
+// No saved preference means the page follows the OS; track later OS switches too.
+if (window.matchMedia) {
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (event) => {
+    if (localStorage.getItem(THEME_KEY)) return;
+    applyTheme(event.matches ? 'light' : 'dark');
+  });
+}
 document.getElementById('language-toggle').addEventListener('click', () => {
   lang = lang === 'zh' ? 'en' : 'zh';
   localStorage.setItem('tvapi-language', lang);
@@ -618,8 +659,24 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+function initReveal() {
+  const blocks = document.querySelectorAll('.block');
+  if (!('IntersectionObserver' in window)
+    || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.body.classList.add('reveal-ready');
+  const observer = new IntersectionObserver((items) => {
+    items.forEach((item) => {
+      if (!item.isIntersecting) return;
+      item.target.classList.add('is-in');
+      observer.unobserve(item.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  blocks.forEach((block) => observer.observe(block));
+}
+
 document.body.insertAdjacentHTML('afterbegin', STAR_DEFS);
 hydrateSourceLinks();
 applyLanguage();
 loadSourceStats();
+initReveal();
 loadData();
