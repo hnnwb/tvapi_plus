@@ -338,6 +338,18 @@ class WideTierTests(unittest.TestCase):
         self.assertNotIn("透传 Spider", headers[0])
         self.assertNotIn("passed through", report["grading"]["spider-excluded"])
 
+    def test_compact_report_drops_per_repo_site_lists(self):
+        repos = [{"key": "k", "name": "A", "site_count": 2, "passthrough_count": 900,
+                  "sites": [{"name": "S", "api": "a"}, {"name": "T", "api": "b"}]}]
+        report = vod.build_report("now", "m", {}, {}, {}, {"slow_ms": 3000, "limit": 50},
+                                  [], repos, {}, tier="wide")
+        slim = vod.compact_report(report)
+        self.assertNotIn("sites", slim["repos"][0])
+        self.assertEqual(slim["repos"][0]["site_count"], 2)
+        self.assertEqual(slim["repos"][0]["passthrough_count"], 900)
+        # The in-memory report is untouched so callers can still use it.
+        self.assertEqual(len(report["repos"][0]["sites"]), 2)
+
 
 class FFmpegGuardTests(unittest.TestCase):
     @patch("build_vod_multi.shutil.which", return_value="/usr/bin/ffmpeg")

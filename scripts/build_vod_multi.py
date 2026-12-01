@@ -638,8 +638,16 @@ def compact_report(report: dict) -> dict:
     strings. They dominate the report (~70% of bytes) but only the first couple
     of samples and the leading failure reason are useful for triage. Printed
     reports are written compactly; the in-memory report is left untouched.
+
+    Per-repo ``sites`` arrays are dropped as well: the wide tier passes through
+    hundreds of type-3 sites and the same lists are already published verbatim
+    in the per-repo config files. Only the counts belong in the report.
     """
     slim = dict(report)
+    slim["repos"] = [
+        {k: v for k, v in repo.items() if k != "sites"}
+        for repo in report.get("repos") or []
+    ]
     rows = report.get("apis", [])
     slim["apis"] = []
     for row in rows:
