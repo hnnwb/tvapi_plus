@@ -29,16 +29,31 @@ const CATEGORY_ORDER = {
   apps: 5, tools: 6, online: 7,
 };
 
+// The self-built section lives in the HTML with relative paths; the absolute
+// addresses are derived at runtime so the page keeps working on a custom host.
+const SOURCE_STATS = { vod: null, live: null };
+
 const STAR_PATH = 'M8 .9l2.1 4.4 4.8.7-3.5 3.4.8 4.8L8 11.9l-4.2 2.3.8-4.8L1.1 6l4.8-.7z';
 const STAR_DEFS = `<svg class="star-defs" aria-hidden="true" width="0" height="0" focusable="false"><defs><linearGradient id="star-half"><stop offset="50%" stop-color="#f5a623"/><stop offset="50%" stop-color="#e3e3e8"/></linearGradient></defs></svg>`;
 
 const TEXT = {
   zh: {
-    navCatalog: '全部资源', navVerification: '检测',
+    navSources: '自建源', navCatalog: '全部资源', navVerification: '检测',
     heroEyebrow: '配置 · 直播 · EPG · 磁力/BT/网盘/字幕 · 在线站 · 应用 · 开源',
     heroTitle: '资源索引',
     heroSub: '列表按检测结果与上游星级排序：能取到的、星多的排前面。星级来自上游自评，检测结果只说明当时能不能取到。',
     explore: '开始浏览', openIndex: '配置索引 JSON',
+    sourcesEyebrow: '自建 · 每日重新构建',
+    sourcesTitle: '直接导入的地址',
+    sourcesLead: '这两份由本站自己的流水线生成并每日刷新，不是转载别人的成品：多仓订阅来自四个上游的重新抓取与分级，直播清单来自当日逐频道解码。复制地址粘到客户端的「配置地址」或「直播源」即可。',
+    srcVodPill: '多仓 · JSON', srcVodTitle: '自定义多仓 007',
+    srcVodText: '四个上游聚合去重后逐仓抓取，type-3 站点连同 spider jar 原样透传。含未验证条目，能不能播要自己试。',
+    srcVodStat: (repos, sites, passthrough) => `${repos} 个仓 · ${sites} 个解码站点 · ${passthrough} 个透传 Spider`,
+    srcReport: '构建报告', srcReportJson: '报告 JSON',
+    srcLivePill: '直播 · M3U / TXT', srcLiveTitle: '自定义直播源',
+    srcLiveText: '频道集合固定，优先采用当日解码成功的地址；两种都取不到时保留种子地址并标为 seed-only。',
+    srcLiveStat: (channels, verified) => `${channels} 个频道 · 当日解码 ${verified} 个`,
+    srcStatus: '状态 JSON', srcDaily: '全量直播清单',
     statTotal: '目录条目', statReachable: '最近一次可达', statRated: '带上游星级', statChecked: '检测时间',
     listEyebrow: '检测 · 排序',
     listTitle: '全部资源',
@@ -78,11 +93,22 @@ const TEXT = {
     loadError: '目录文件读取失败，请刷新重试。',
   },
   en: {
-    navCatalog: 'All resources', navVerification: 'Checks',
+    navSources: 'Self-built', navCatalog: 'All resources', navVerification: 'Checks',
     heroEyebrow: 'Configs · Live · EPG · Magnet / BT / Cloud / Subs · Streaming sites · Apps · Open source',
     heroTitle: 'Resource index',
     heroSub: 'The list is ordered by check result, then by upstream stars: reachable and well-rated first. Stars are the upstream self-assessment; a check only says the URL answered.',
     explore: 'Start browsing', openIndex: 'Config index JSON',
+    sourcesEyebrow: 'Self-built · rebuilt daily',
+    sourcesTitle: 'Import these directly',
+    sourcesLead: 'Both files are produced by this site\'s own pipeline and rebuilt every day rather than reposted from elsewhere: the multi-source subscription is a fresh crawl and grading of four upstreams, the live playlist is decoded channel by channel today. Copy a URL into the client\'s config or live-source field.',
+    srcVodPill: 'Multi · JSON', srcVodTitle: 'Custom multi-source 007',
+    srcVodText: 'Deduped from four upstreams, fetched repo by repo, with type-3 sites and their spider jar passed through untouched. Some entries are unverified — try them yourself.',
+    srcVodStat: (repos, sites, passthrough) => `${repos} repos · ${sites} decoded sites · ${passthrough} passthrough Spider`,
+    srcReport: 'Build report', srcReportJson: 'Report JSON',
+    srcLivePill: 'Live · M3U / TXT', srcLiveTitle: 'Custom live playlist',
+    srcLiveText: 'A fixed channel set that prefers addresses decoded today; when neither works the seed address is kept and marked seed-only.',
+    srcLiveStat: (channels, verified) => `${channels} channels · ${verified} decoded today`,
+    srcStatus: 'Status JSON', srcDaily: 'Full live playlist',
     statTotal: 'Catalog entries', statReachable: 'Reachable last check', statRated: 'With upstream stars', statChecked: 'Checked',
     listEyebrow: 'Checks · order',
     listTitle: 'All resources',
@@ -318,6 +344,47 @@ function reachableIds() {
     .filter((probe) => probe.status === 'ok' && ids.has(probe.id)).map((probe) => probe.id));
 }
 
+function hydrateSourceLinks() {
+  document.querySelectorAll('[data-copy-path]').forEach((button) => {
+    button.dataset.copyUrl = new URL(button.dataset.copyPath, window.location.href).href;
+  });
+  document.querySelectorAll('[data-src-path]').forEach((node) => {
+    const absolute = new URL(node.dataset.srcPath, window.location.href).href;
+    node.textContent = absolute;
+    node.title = absolute;
+    if (node.tagName === 'A') node.href = absolute;
+  });
+}
+
+function renderSourceStats() {
+  const vod = document.getElementById('src-vod-stat');
+  const live = document.getElementById('src-live-stat');
+  if (vod && SOURCE_STATS.vod) vod.textContent = t().srcVodStat(...SOURCE_STATS.vod);
+  if (live && SOURCE_STATS.live) live.textContent = t().srcLiveStat(...SOURCE_STATS.live);
+}
+
+async function loadSourceStats() {
+  const [vodResponse, liveResponse] = await Promise.all([
+    fetch('reports/007-report.json', { cache: 'no-store' }).catch(() => null),
+    fetch('my-live-status.json', { cache: 'no-store' }).catch(() => null),
+  ]);
+  try {
+    if (vodResponse?.ok) {
+      const aggregate = (await vodResponse.json())?.summary?.aggregate || {};
+      SOURCE_STATS.vod = [aggregate.published_repos, aggregate.published_sites,
+        aggregate.passthrough_sites].map((value) => Number(value) || 0);
+    }
+  } catch { /* a malformed report only costs the stat line */ }
+  try {
+    if (liveResponse?.ok) {
+      const status = await liveResponse.json();
+      SOURCE_STATS.live = [Number(status.channel_count) || 0,
+        Number(status.daily_verified_count) || 0];
+    }
+  } catch { /* same here */ }
+  renderSourceStats();
+}
+
 function applyLanguage() {
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   document.querySelectorAll('[data-i18n]').forEach((node) => {
@@ -328,6 +395,7 @@ function applyLanguage() {
   document.getElementById('language-toggle').textContent = lang === 'zh' ? 'EN' : '中文';
   document.getElementById('language-toggle').setAttribute('aria-label', lang === 'zh' ? 'Switch language' : '切换语言');
   document.title = lang === 'zh' ? 'TVBox 资源索引' : 'TVBox resource index';
+  renderSourceStats();
   if (verificationReport) renderVerification(verificationReport);
   if (upstreamReport) renderUpstream(upstreamReport);
   render();
@@ -519,12 +587,14 @@ async function copyText(value) {
 
 document.body.addEventListener('click', async (event) => {
   const button = event.target.closest('[data-copy-url]');
-  if (!button) return;
+  if (!button || button.dataset.busy === '1' || !button.dataset.copyUrl) return;
+  const original = button.textContent;
+  button.dataset.busy = '1';
   const ok = await copyText(button.dataset.copyUrl);
-  const original = t().copy;
   button.textContent = ok ? t().copied : t().copyFailed;
   window.setTimeout(() => {
     if (button.isConnected) button.textContent = original;
+    delete button.dataset.busy;
   }, 1600);
 });
 
@@ -549,5 +619,7 @@ document.addEventListener('keydown', (event) => {
 });
 
 document.body.insertAdjacentHTML('afterbegin', STAR_DEFS);
+hydrateSourceLinks();
 applyLanguage();
+loadSourceStats();
 loadData();

@@ -16,6 +16,7 @@
     <div class="nav-inner">
       <a class="nav-brand" href="#top" aria-label="TVBox 资源索引首页">TVBox<span>索引</span></a>
       <nav class="nav-links" aria-label="主导航">
+        <a href="#sources" data-i18n="navSources">自建源</a>
         <a href="#list-panel" data-i18n="navCatalog">全部资源</a>
         <a href="#verification" data-i18n="navVerification">检测</a>
         <a href="https://github.com/hnnwb/tvapi_plus" target="_blank" rel="noreferrer">GitHub</a>
@@ -40,6 +41,57 @@
       <div class="stat"><span class="stat-num" id="verified-count">—</span><span class="stat-label" data-i18n="statReachable">最近一次可达</span></div>
       <div class="stat"><span class="stat-num" id="rated-count">—</span><span class="stat-label" data-i18n="statRated">带上游星级</span></div>
       <div class="stat"><span class="stat-num stat-num--text" id="checked-at">—</span><span class="stat-label" data-i18n="statChecked">检测时间</span></div>
+    </section>
+
+    <section class="sources" id="sources" aria-labelledby="sources-title">
+      <header class="sources-head">
+        <p class="sources-eyebrow" data-i18n="sourcesEyebrow">自建 · 每日重新构建</p>
+        <h2 id="sources-title" data-i18n="sourcesTitle">直接导入的地址</h2>
+        <p class="sources-lead" data-i18n="sourcesLead">这两份由本站自己的流水线生成并每日刷新，不是转载别人的成品：多仓订阅来自四个上游的重新抓取与分级，直播清单来自当日逐频道解码。复制地址粘到客户端的「配置地址」或「直播源」即可。</p>
+      </header>
+      <div class="sources-grid">
+        <article class="source-card">
+          <div class="source-top">
+            <span class="source-tag">VOD</span>
+            <span class="source-pill" data-i18n="srcVodPill">多仓 · JSON</span>
+          </div>
+          <h3 data-i18n="srcVodTitle">自定义多仓 007</h3>
+          <p class="source-desc" data-i18n="srcVodText">四个上游聚合去重后逐仓抓取，type-3 站点连同 spider jar 原样透传。含未验证条目，能不能播要自己试。</p>
+          <p class="source-stat" id="src-vod-stat" aria-live="polite">—</p>
+          <div class="source-link">
+            <code class="source-url" data-src-path="subscriptions/007.json">https://hnnwb.github.io/tvapi_plus/subscriptions/007.json</code>
+            <button class="source-copy" type="button" data-copy-path="subscriptions/007.json" data-copy-url="https://hnnwb.github.io/tvapi_plus/subscriptions/007.json" data-i18n="copy">复制</button>
+          </div>
+          <div class="source-foot">
+            <a href="reports/007-report.md" target="_blank" rel="noreferrer" data-i18n="srcReport">构建报告</a>
+            <a href="reports/007-report.json" target="_blank" rel="noreferrer" data-i18n="srcReportJson">报告 JSON</a>
+          </div>
+        </article>
+
+        <article class="source-card">
+          <div class="source-top">
+            <span class="source-tag">LIVE</span>
+            <span class="source-pill" data-i18n="srcLivePill">直播 · M3U / TXT</span>
+          </div>
+          <h3 data-i18n="srcLiveTitle">自定义直播源</h3>
+          <p class="source-desc" data-i18n="srcLiveText">频道集合固定，优先采用当日解码成功的地址；两种都取不到时保留种子地址并标为 seed-only。</p>
+          <p class="source-stat" id="src-live-stat" aria-live="polite">—</p>
+          <div class="source-link">
+            <span class="source-kind">M3U</span>
+            <code class="source-url" data-src-path="my-live.m3u">https://hnnwb.github.io/tvapi_plus/my-live.m3u</code>
+            <button class="source-copy" type="button" data-copy-path="my-live.m3u" data-copy-url="https://hnnwb.github.io/tvapi_plus/my-live.m3u" data-i18n="copy">复制</button>
+          </div>
+          <div class="source-link">
+            <span class="source-kind">TXT</span>
+            <code class="source-url" data-src-path="my-live.txt">https://hnnwb.github.io/tvapi_plus/my-live.txt</code>
+            <button class="source-copy" type="button" data-copy-path="my-live.txt" data-copy-url="https://hnnwb.github.io/tvapi_plus/my-live.txt" data-i18n="copy">复制</button>
+          </div>
+          <div class="source-foot">
+            <a href="my-live-status.json" target="_blank" rel="noreferrer" data-i18n="srcStatus">状态 JSON</a>
+            <a href="daily-live.m3u" target="_blank" rel="noreferrer" data-i18n="srcDaily">全量直播清单</a>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section class="list-panel" id="list-panel" aria-labelledby="list-title">
