@@ -29,8 +29,57 @@ const CATEGORY_ORDER = {
   apps: 5, tools: 6, online: 7,
 };
 
-// The import URLs live in the HTML with relative paths; the absolute
-// addresses are derived at runtime so the page keeps working on a custom host.
+// Files this repo builds and publishes itself. They are listed inside the catalog
+// category they belong to rather than in a section of their own; they carry no
+// upstream rating or probe result because neither applies to them.
+const OWN_SOURCES = [
+  {
+    id: 'tvapi-007',
+    path: 'subscriptions/007.json',
+    category: 'vod-multi',
+    format: 'tvbox-multi',
+    name: { zh: '007 多仓', en: '007 multi-source' },
+    notes: {
+      zh: '四个上游聚合去重后逐仓抓取，type-3 站点连同 spider jar 原样透传，每日重建。含未验证条目，能不能播要自己试。',
+      en: 'Deduped from four upstreams and crawled repo by repo, with type-3 sites and their spider jar passed through; rebuilt daily. Some entries are unverified.',
+    },
+  },
+  {
+    id: 'tvapi-live-m3u',
+    path: 'my-live.m3u',
+    category: 'live',
+    format: 'm3u',
+    name: { zh: '自定义直播源 M3U', en: 'Custom live playlist M3U' },
+    notes: {
+      zh: '频道集合固定，优先采用当日解码成功的地址；两种都取不到时保留种子地址并标为 seed-only。',
+      en: 'A fixed channel set that prefers addresses decoded today; when neither works the seed address is kept and marked seed-only.',
+    },
+  },
+  {
+    id: 'tvapi-live-txt',
+    path: 'my-live.txt',
+    category: 'live',
+    format: 'txt',
+    name: { zh: '自定义直播源 TXT', en: 'Custom live playlist TXT' },
+    notes: {
+      zh: '与 M3U 是同一份频道清单的 TXT 写法，供只认「频道名,地址」格式的客户端使用。',
+      en: 'The same channel list as the M3U, in the "name,url" TXT form for clients that only read that.',
+    },
+  },
+];
+
+function ownEntries() {
+  return OWN_SOURCES.map((item) => ({
+    id: item.id,
+    name: item.name[lang],
+    url: new URL(item.path, window.location.href).href,
+    format: item.format,
+    source: 'https://github.com/hnnwb/tvapi_plus',
+    notes: item.notes[lang],
+    _category: item.category,
+    _own: true,
+  }));
+}
 
 const STAR_PATH = 'M8 .9l2.1 4.4 4.8.7-3.5 3.4.8 4.8L8 11.9l-4.2 2.3.8-4.8L1.1 6l4.8-.7z';
 const STAR_DEFS = `<svg class="star-defs" aria-hidden="true" width="0" height="0" focusable="false"><defs><linearGradient id="star-half"><stop offset="50%" style="stop-color:var(--star)"/><stop offset="50%" style="stop-color:var(--star-track)"/></linearGradient></defs></svg>`;
@@ -42,7 +91,7 @@ const TEXT = {
     heroTitle: '资源索引',
     heroSub: '列表按检测结果与上游星级排序：能取到的、星多的排前面。星级来自上游自评，检测结果只说明当时能不能取到。',
     explore: '开始浏览', openIndex: '配置索引 JSON',
-    importVod: '多仓 007', importLiveM3U: '直播 M3U', importLiveTxt: '直播 TXT',
+    ownTag: '本站生成', ownTagTitle: '由本站流水线生成并随部署发布，不计入第三方检测',
     statTotal: '目录条目', statReachable: '最近一次可达', statRated: '带上游星级', statChecked: '检测时间',
     statusTitle: '运行状态', statusReach: '可达 / 条目', statusRated: '星级覆盖', statusChecked: '上次检测',
     colName: '名称 / 来源', colRating: '星级', colState: '状态',
@@ -90,7 +139,7 @@ const TEXT = {
     heroTitle: 'Resource index',
     heroSub: 'The list is ordered by check result, then by upstream stars: reachable and well-rated first. Stars are the upstream self-assessment; a check only says the URL answered.',
     explore: 'Start browsing', openIndex: 'Config index JSON',
-    importVod: 'Multi-source 007', importLiveM3U: 'Live M3U', importLiveTxt: 'Live TXT',
+    ownTag: 'Built here', ownTagTitle: 'Produced by this repo\'s own pipeline and shipped with each deploy; not part of the third-party probe',
     statTotal: 'Catalog entries', statReachable: 'Reachable last check', statRated: 'With upstream stars', statChecked: 'Checked',
     statusTitle: 'System status', statusReach: 'Reachable / total', statusRated: 'With stars', statusChecked: 'Last check',
     colName: 'Name / source', colRating: 'Rating', colState: 'State',
@@ -189,6 +238,7 @@ function probeFor(id) {
 }
 
 function probeChip(entry) {
+  if (entry._own) return `<span class="chip chip--own" title="${escapeHTML(t().ownTagTitle)}">${escapeHTML(t().ownTag)}</span>`;
   const probe = probeFor(entry.id);
   if (!probe) return `<span class="chip">${escapeHTML(t().noProbe)}</span>`;
   const date = formatDate(probe.status === 'ok' ? (probe.last_success_at || probe.checked_at) : probe.last_success_at);
@@ -252,6 +302,7 @@ function formatLabel(entry) {
 }
 
 function descriptionOf(entry) {
+  if (entry._own) return String(entry.notes || '').trim();
   if (entry.format === 'logo-library') {
     return lang === 'zh'
       ? '频道与台标图片 URL 的 JSON 索引；不是节目单，也不代表各图片均可自由复用。'
@@ -289,6 +340,10 @@ function dedupe(list) {
 
 function sortEntries(list, probeIds) {
   return list.slice().sort((a, b) => {
+    // Files this repo publishes itself sit at the top of their category: they are
+    // the ones that always exist, and they have no probe/rating to rank by.
+    const own = Number(Boolean(b._own)) - Number(Boolean(a._own));
+    if (own) return own;
     const passed = Number(probeIds.has(b.id)) - Number(probeIds.has(a.id));
     if (passed) return passed;
     const rated = (ratingOf(b) ?? -1) - (ratingOf(a) ?? -1);
@@ -314,7 +369,8 @@ function renderRow(entry) {
   const description = descriptionOf(entry);
   const rating = isRemoved(entry)
     ? `<span class="chip chip--removed">${escapeHTML(t().removed)}</span>`
-    : average === null ? `<span class="rating-num">${escapeHTML(t().ratedNone)}</span>` : starRow(average);
+    : entry._own ? ''
+      : average === null ? `<span class="rating-num">${escapeHTML(t().ratedNone)}</span>` : starRow(average);
   const sourceHref = safeHref(entry.source);
   const sourceHost = displayHost(entry.source);
   // Repeating the aggregator URL on every imported row is noise; name it once, short.
@@ -349,18 +405,6 @@ function reachableIds() {
   const ids = new Set(entries.map((entry) => entry.id));
   return new Set((probeReport?.probes || [])
     .filter((probe) => probe.status === 'ok' && ids.has(probe.id)).map((probe) => probe.id));
-}
-
-function hydrateSourceLinks() {
-  document.querySelectorAll('[data-copy-path]').forEach((button) => {
-    button.dataset.copyUrl = new URL(button.dataset.copyPath, window.location.href).href;
-  });
-  document.querySelectorAll('[data-src-path]').forEach((node) => {
-    const absolute = new URL(node.dataset.srcPath, window.location.href).href;
-    node.textContent = absolute;
-    node.title = absolute;
-    if (node.tagName === 'A') node.href = absolute;
-  });
 }
 
 function applyLanguage() {
@@ -494,7 +538,7 @@ async function loadData() {
       fetch(CONFIG_INDEX_URL, { cache: 'no-store' }).catch(() => null),
       fetch(UPSTREAM_URL, { cache: 'no-store' }).catch(() => null),
     ]);
-    entries = catalogs.flat();
+    entries = catalogs.flat().concat(ownEntries());
     if (indexResponse?.ok) {
       const configIndex = await indexResponse.json();
       const indexed = (configIndex.configs || [])
@@ -624,7 +668,6 @@ function initReveal() {
 }
 
 document.body.insertAdjacentHTML('afterbegin', STAR_DEFS);
-hydrateSourceLinks();
 applyLanguage();
 initReveal();
 loadData();

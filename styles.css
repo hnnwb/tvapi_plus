@@ -52,7 +52,7 @@ html[data-theme="light"] {
   --code-bg: #f2f4f8;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body {
   min-width: 320px;
   margin: 0;
@@ -99,7 +99,7 @@ html[data-theme="dark"] .icon-moon, html[data-theme="light"] .icon-sun { display
 
 /* hero */
 main { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: 0 56px; align-items: end; padding: 84px 0 48px; }
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: 56px; align-items: end; padding: 84px 0 56px; }
 .hero::before { position: absolute; z-index: -1; top: -56px; left: -160px; width: 760px; height: 420px; background: radial-gradient(closest-side, var(--glow), transparent 72%); content: ''; pointer-events: none; }
 .hero-eyebrow { display: flex; align-items: center; gap: 9px; margin-bottom: 22px; color: var(--ink-2); font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
 .hero-eyebrow::before { width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 18%, transparent); content: ''; }
@@ -123,15 +123,6 @@ h1 { font-size: clamp(40px, 6vw, 64px); font-weight: 600; line-height: 1.04; let
 .status-row b { color: var(--ink); font-family: var(--mono); font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .status-row b em { margin: 0 4px; color: var(--ink-3); font-style: normal; font-weight: 400; }
 .status-row .status-time { font-size: 12px; }
-
-/* import URLs, listed quietly under the hero buttons — no section of their own */
-.import { grid-column: 1 / -1; max-width: 600px; margin-top: 28px; }
-.import-row { display: flex; align-items: baseline; gap: 12px; padding: 5px 0; }
-.import-name { width: 68px; flex: 0 0 auto; color: var(--ink-2); font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; }
-.import-url { flex: 1 1 auto; min-width: 0; overflow: hidden; color: var(--ink-2); font-family: var(--mono); font-size: 11.5px; text-overflow: ellipsis; white-space: nowrap; }
-.import-copy { align-self: center; flex: 0 0 auto; padding: 2px 6px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--ink-2); font-size: 11px; cursor: pointer; }
-.import-row:hover .import-copy, .import-copy:focus-visible { border-color: var(--accent-soft); background: var(--accent-soft); color: var(--accent); }
-.import-copy:hover { color: var(--accent); }
 
 /* catalog panel */
 .list-panel { margin: 0 0 8px; overflow: hidden; border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--panel); }
@@ -177,12 +168,14 @@ h2 { font-size: 24px; font-weight: 600; letter-spacing: -.025em; }
 .row-description { display: -webkit-box; margin-top: 4px; overflow: hidden; color: var(--ink-3); font-size: 12px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 1; }
 .row-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 7px; }
 .row-rating, .row-state { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.row-rating:empty { display: none; }
 .row-actions { display: flex; justify-content: flex-end; gap: 6px; }
 .chip { padding: 1px 6px; border: 1px solid var(--line-soft); border-radius: 4px; background: transparent; color: var(--ink-3); font-family: var(--mono); font-size: 10px; letter-spacing: .02em; white-space: nowrap; }
 .chip--source a { color: var(--ink-3); text-decoration: underline; text-decoration-color: var(--line); }
 .chip--platform { color: var(--ink-2); }
 .chip--removed { border-color: color-mix(in srgb, var(--red) 32%, transparent); color: var(--red); }
 .chip--ok, .chip--fail, .chip--stale { padding-left: 0; padding-right: 0; border-color: transparent; background: transparent; font-family: var(--mono); }
+.chip--own { border-color: color-mix(in srgb, var(--accent) 36%, transparent); background: var(--accent-soft); color: var(--accent); }
 .chip--ok { color: var(--green); }
 .chip--fail { color: var(--red); }
 .chip--stale { color: var(--amber); }
@@ -271,10 +264,6 @@ h2 { font-size: 24px; font-weight: 600; letter-spacing: -.025em; }
   h2 { font-size: 20px; }
   .hero { padding: 48px 0 32px; }
   .hero-sub { font-size: 14px; margin: 16px 0 24px; }
-  .import { margin-top: 0; }
-  .import-name { width: 58px; font-size: 10px; }
-  .import-row { gap: 8px; }
-  .import-url { font-size: 10.5px; }
   .panel-head { padding: 16px 14px 10px; }
   .tabs { padding: 0 6px; }
   .toolbar { padding: 12px 14px 0; }
