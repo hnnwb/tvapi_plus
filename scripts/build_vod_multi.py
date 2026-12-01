@@ -427,7 +427,11 @@ def aggregate_repos(probed: list[dict], slow_ms: int = DEFAULT_SLOW_MS,
             "name": rows[0]["name"],
             "config_url": config_url,
             "sources": rows[0]["config_sources"],
-            "sites": [{"name": r["name"], "api": r["api"], "key": r["key"]} for r in rows],
+            # type 1 is mandatory: it tells the client this is a JSON CMS API.
+            # Omitting it makes TVBox/FongMi fall back to type 0 (XML) and the
+            # site renders empty even though the API itself is healthy.
+            "sites": [{"name": r["name"], "api": r["api"], "key": r["key"], "type": 1}
+                      for r in rows],
             "site_count": len(rows),
             "mean_control_ms": mean_ms,
             "slow_dropped": slow,
@@ -585,7 +589,10 @@ def write_outputs(output_dir: Path, subscription: dict, repos: list[dict], repor
         (output_dir / "subscriptions" / sub_name).write_text(
             json.dumps(tier_sub, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         for repo in tier_repos:
-            config = {"sites": repo["sites"]}
+            # Belt and braces: every emitted site must declare type 1 (JSON CMS)
+            # so a client never falls back to the XML parser.
+            sites = [{**site, "type": site.get("type", 1)} for site in repo["sites"]]
+            config = {"sites": sites}
             (repo_dir / f"{repo['key']}.json").write_text(
                 json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

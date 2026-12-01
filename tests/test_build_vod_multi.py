@@ -253,6 +253,12 @@ class WideTierTests(unittest.TestCase):
             self.assertTrue((root / vod.WIDE_REPO_DIR / "raw_same.json").exists())
             self.assertTrue((root / "reports" / "my-vod-multi-wide-report.json").exists())
             self.assertTrue((root / "reports" / "my-vod-multi-wide-report.md").exists())
+            # A site without an explicit type makes clients parse it as XML and
+            # render an empty page. Every emitted site must declare type 1.
+            for path in (root / vod.REPO_DIR / "raw_same.json",
+                         root / vod.WIDE_REPO_DIR / "raw_same.json"):
+                sites = json.loads(path.read_text(encoding="utf-8"))["sites"]
+                self.assertEqual([s["type"] for s in sites], [1])
 
 
 class FFmpegGuardTests(unittest.TestCase):
