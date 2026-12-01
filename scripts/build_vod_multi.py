@@ -546,7 +546,8 @@ def build_report(generated_at: str, method: str, candidate_stats: dict, config_s
             "config-unreadable": "config could not be parsed; excluded",
             "rejected-url": "URL rejected by public-address/credential policy; excluded",
             "fetch-failed": "config fetch failed; excluded",
-            "spider-excluded": "type-3 sites; never executed, excluded",
+            "spider-excluded": ("type-3 sites; never executed by this pipeline, passed through unverified in the wide tier"
+                                if is_wide else "type-3 sites; never executed, excluded"),
         },
         "quantity_policy": "v2.1: accepted repos included in full; mean control response over slow threshold dropped; loose cap only as extreme guard",
         "summary": {
@@ -595,7 +596,8 @@ def render_markdown(report: dict) -> str:
         f"- 候选 URL：{summary['candidates'].get('unique', 0)}（四源全纳入去重）",
         f"- 配置状态：{summary['configs']}",
         f"- API 分级：{summary['api_levels']}",
-        f"- 入选仓数：{summary['aggregate'].get('published_repos', 0)}，站点数：{summary['aggregate'].get('published_sites', 0)}",
+        f"- 入选仓数：{summary['aggregate'].get('published_repos', 0)}，"
+        f"{'已验证站点' if is_wide else '站点数'}：{summary['aggregate'].get('published_sites', 0)}",
         *(["- 透传 Spider 站点："
            f"{summary['aggregate'].get('passthrough_sites', 0)}（未验证，需客户端自行加载 jar）"]
           if is_wide else []),
@@ -603,11 +605,10 @@ def render_markdown(report: dict) -> str:
         "",
         "## 入选仓",
         "",
-        "| 名称 | 站点数 | 平均响应(ms) | 来源 |",
-        "|---|---:|---:|---|",
     ]
     if is_wide:
-        lines += ["| 名称 | 验证站点 | 透传 Spider | 平均响应(ms) | 来源 |", "|---|---:|---:|---:|---|"]
+        lines += ["| 名称 | 验证站点 | 透传 Spider | 平均响应(ms) | 来源 |",
+                  "|---|---:|---:|---:|---|"]
     else:
         lines += ["| 名称 | 站点数 | 平均响应(ms) | 来源 |", "|---|---:|---:|---|"]
     for repo in report["repos"]:

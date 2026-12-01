@@ -313,6 +313,30 @@ class WideTierTests(unittest.TestCase):
             # and must never leak into the strict tier.
             self.assertNotIn("spider", strict_config)
             self.assertEqual(wide_config["spider"], "https://cfg.example/sp.jar")
+            # Extra Spider-only fields (ext/jar/playerType) must survive the
+            # round-trip; dropping them leaves the site unusable in the client.
+            passthrough = [s for s in wide_config["sites"] if s["type"] == 3][0]
+            self.assertEqual(passthrough["api"], "csp_A")
+
+    def test_wide_markdown_has_one_table_header(self):
+        report = vod.build_report("now", "m", {}, {}, {}, {"slow_ms": 3000, "limit": 50},
+                                  [], [], {}, tier="wide")
+        md = vod.render_markdown(report)
+        headers = [line for line in md.splitlines() if line.startswith("| 名称 |")]
+        self.assertEqual(len(headers), 1)
+        self.assertIn("透传 Spider", headers[0])
+        separators = [line for line in md.splitlines() if line.startswith("|---")]
+        self.assertEqual(len(separators), 1)
+        self.assertIn("passed through", report["grading"]["spider-excluded"])
+
+    def test_strict_markdown_keeps_single_header_and_excludes_spider(self):
+        report = vod.build_report("now", "m", {}, {}, {}, {"slow_ms": 3000, "limit": 50},
+                                  [], [], {}, tier="strict")
+        md = vod.render_markdown(report)
+        headers = [line for line in md.splitlines() if line.startswith("| 名称 |")]
+        self.assertEqual(len(headers), 1)
+        self.assertNotIn("透传 Spider", headers[0])
+        self.assertNotIn("passed through", report["grading"]["spider-excluded"])
 
 
 class FFmpegGuardTests(unittest.TestCase):
