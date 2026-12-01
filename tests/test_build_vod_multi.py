@@ -104,7 +104,7 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(out["spider_sites"], [])
         self.assertEqual(out["spider_excluded"], 1)
 
-    def test_wide_aggregate_carries_spider_only_when_requested(self):
+    def test_aggregate_carries_spider_only_when_requested(self):
         rows = [{"api": "https://api.example/vod", "name": "CMS", "key": "k",
                  "config_url": "https://cfg.example/c.json", "config_sources": [],
                  "level": "cms-only", "control_ms": 100}]
@@ -112,15 +112,14 @@ class ConfigTests(unittest.TestCase):
             "spider": "https://cfg.example/sp.jar",
             "spider_sites": [{"type": 3, "name": "S", "api": "csp_A", "key": "s1"}],
         }}
-        wide, stats = vod.aggregate_repos(rows, accepted_levels=vod.WIDE_LEVELS,
-                                          config_meta=meta, include_spider=True)
-        self.assertEqual(wide[0]["spider"], "https://cfg.example/sp.jar")
-        self.assertEqual([s["type"] for s in wide[0]["sites"]], [1, 3])
-        self.assertEqual(wide[0]["passthrough_count"], 1)
-        self.assertEqual(wide[0]["site_count"], 1)
+        repos, stats = vod.aggregate_repos(rows, config_meta=meta)
+        self.assertEqual(repos[0]["spider"], "https://cfg.example/sp.jar")
+        self.assertEqual([s["type"] for s in repos[0]["sites"]], [1, 3])
+        self.assertEqual(repos[0]["passthrough_count"], 1)
+        self.assertEqual(repos[0]["site_count"], 1)
         self.assertEqual(stats["passthrough_sites"], 1)
 
-        plain, _ = vod.aggregate_repos(rows, accepted_levels=vod.WIDE_LEVELS)
+        plain, _ = vod.aggregate_repos(rows, config_meta=meta, include_spider=False)
         self.assertEqual(plain[0]["spider"], "")
         self.assertEqual([s["type"] for s in plain[0]["sites"]], [1])
 
@@ -200,13 +199,17 @@ class AggregateTests(unittest.TestCase):
         self.assertTrue(stats["cap_hit"])
         self.assertEqual(repos[0]["mean_control_ms"], 100)
 
-    def test_only_strict_pass_counted(self):
+    def test_accepted_levels_are_filtered_not_assumed(self):
         rows = [self._passing("https://api.example/a"),
                 {"api": "https://api.example/b", "name": "B", "key": "", "config_url": "https://cfg.example/b.json",
                  "config_sources": [], "level": "cms-only", "control_ms": 50}]
         repos, stats = vod.aggregate_repos(rows)
-        self.assertEqual(stats["strict_pass_apis"], 1)
-        self.assertEqual(len(repos), 1)
+        self.assertEqual(stats["strict_pass_apis"], 2)
+        self.assertEqual(len(repos), 2)
+        decoded, decoded_stats = vod.aggregate_repos(
+            rows, accepted_levels=("cms-sample-decoded",))
+        self.assertEqual(decoded_stats["strict_pass_apis"], 1)
+        self.assertEqual(len(decoded), 1)
 
 
 class BuildIntegrationTests(unittest.TestCase):
@@ -219,12 +222,12 @@ class BuildIntegrationTests(unittest.TestCase):
         passed = {"api": "https://api.example/a", "name": "CMS", "key": "", "config_url": "https://cfg.example/c.json",
                   "config_sources": ["jiji262"], "level": "cms-sample-decoded", "control_ms": 100}
         probe_all.return_value = [passed]
-        sub, repos, report, wide = vod.build(Path("/tmp"), {"jiji262": ""})
-        self.assertEqual(len(repos), 1)
-        self.assertEqual(len(sub["urls"]), 1)
-        self.assertEqual(report["summary"]["aggregate"]["published_sites"], 1)
-        self.assertEqual(len(wide["repos"]), 1)
-        self.assertFalse(wide["report"]["verified"])
+        bundle = vod.build(Path("/tmp"), {"jiji262": ""})
+        self.assertEqual(len(bundle["repos"]), 1)
+        self.assertEqual(len(bundle["subscription"]["urls"]), 1)
+        self.assertEqual(bundle["subscription"]["name"], "007")
+        self.assertEqual(bundle["report"]["summary"]["aggregate"]["published_sites"], 1)
+        self.assertFalse(bundle["report"]["verified"])
 
 
 class OutputTests(unittest.TestCase):
@@ -237,90 +240,75 @@ class OutputTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             repos = [{"key": "cms_abc", "name": "CMS", "sites": [{"name": "S", "api": "https://api.example/vod", "key": ""}]}]
-            sub = vod.build_subscription(repos)
             report = {"generated_at": "now", "repos": repos, "summary": {"aggregate": {"slow_ms": 3000, "limit": 50}, "candidates": {}, "configs": {}, "api_levels": {}, "upstream_errors": {}}}
-            vod.write_outputs(root, sub, repos, report)
-            self.assertTrue((root / "subscriptions" / "my-vod-multi.json").exists())
-            self.assertTrue((root / "subscriptions" / "my-vod-multi-repos" / "cms_abc.json").exists())
-            self.assertTrue((root / "reports" / "my-vod-multi-report.json").exists())
-            self.assertTrue((root / "reports" / "my-vod-multi-report.md").exists())
+            vod.write_outputs(root, {"subscription": vod.build_subscription(repos),
+                                     "repos": repos, "report": report})
+            self.assertTrue((root / "subscriptions" / "007.json").exists())
+            self.assertTrue((root / vod.REPO_DIR / "cms_abc.json").exists())
+            self.assertTrue((root / "reports" / "007-report.json").exists())
+            self.assertTrue((root / "reports" / "007-report.md").exists())
+            # Nothing from the old two-tier layout may come back.
+            self.assertFalse((root / "subscriptions" / "my-vod-multi.json").exists())
+            self.assertFalse((root / "reports" / "my-vod-multi-report.json").exists())
 
 
-class WideTierTests(unittest.TestCase):
+class SingleTierTests(unittest.TestCase):
     def _row(self, api, level, config="https://cfg.example/c.json"):
         return {"api": api, "name": "CMS", "key": "", "config_url": config,
                 "config_sources": ["jiji262"], "level": level, "control_ms": 100}
 
-    def test_wide_tier_includes_cms_only(self):
+    def test_published_tier_takes_both_accepted_levels(self):
         rows = [self._row("https://api.example/a", "cms-sample-decoded"),
                 self._row("https://api.example/b", "cms-only")]
-        strict, s_stats = vod.aggregate_repos(rows)
-        wide, w_stats = vod.aggregate_repos(rows, accepted_levels=vod.WIDE_LEVELS)
-        self.assertEqual(len(strict), 1)
-        self.assertEqual(strict[0]["site_count"], 1)
-        self.assertEqual(len(wide), 1)
-        self.assertEqual(wide[0]["site_count"], 2)
-        self.assertEqual(w_stats["published_sites"], 2)
+        repos, stats = vod.aggregate_repos(rows)
+        self.assertEqual(len(repos), 1)
+        self.assertEqual(repos[0]["site_count"], 2)
+        self.assertEqual(stats["published_sites"], 2)
+        self.assertEqual(stats["accepted_levels"], list(vod.ACCEPTED_LEVELS))
 
-    def test_wide_report_is_flagged_unverified(self):
+    def test_report_is_flagged_unverified(self):
         agg = {"slow_ms": 3000, "limit": 50}
-        report = vod.build_report("now", "m", {}, {}, {}, agg, [], [], {}, tier="wide")
-        self.assertEqual(report["tier"], "wide")
+        report = vod.build_report("now", "m", {}, {}, {}, agg, [], [], {})
+        self.assertEqual(report["tier"], "single")
         self.assertFalse(report["verified"])
         self.assertIn("UNVERIFIED", report["playback_warning"])
         md = vod.render_markdown(report)
         self.assertIn("未验证", md)
 
-    def test_strict_report_still_verified_flag(self):
-        report = vod.build_report("now", "m", {}, {}, {}, {"slow_ms": 3000, "limit": 50}, [], [], {}, tier="strict")
-        self.assertTrue(report["verified"])
+    def test_subscription_is_named_007(self):
+        repos = [{"key": "raw_same", "name": "A",
+                  "sites": [{"name": "S", "api": "https://api.example", "key": ""}]}]
+        sub = vod.build_subscription(repos)
+        self.assertEqual(sub["name"], "007")
+        self.assertEqual(vod.SUBSCRIPTION_NAME, "007.json")
+        self.assertIn(vod.REPO_DIR + "/raw_same.json", sub["urls"][0]["url"])
+        self.assertTrue(sub["urls"][0]["url"].startswith(vod.BASE_URL))
 
-    def test_two_tiers_use_separate_repo_dirs(self):
-        repos = [{"key": "raw_same", "name": "A", "sites": [{"name": "S", "api": "https://api.example", "key": ""}]}]
-        strict_sub = vod.build_subscription(repos)
-        wide_sub = vod.build_subscription(repos, repo_dir=vod.WIDE_REPO_DIR)
-        self.assertIn(vod.REPO_DIR, strict_sub["urls"][0]["url"])
-        self.assertIn(vod.WIDE_REPO_DIR, wide_sub["urls"][0]["url"])
-        self.assertNotEqual(strict_sub["urls"][0]["url"], wide_sub["urls"][0]["url"])
-
-    def test_write_outputs_creates_both_tiers(self):
+    def test_write_outputs_emits_one_subscription_with_spider(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            repos = [{"key": "raw_same", "name": "A", "sites": [{"name": "S", "api": "https://api.example", "key": ""}]}]
-            wide_repos = [{**repos[0], "spider": "https://cfg.example/sp.jar",
-                           "sites": repos[0]["sites"] + [{"type": 3, "name": "SP",
-                                                          "api": "csp_A", "key": "s1"}],
-                           "passthrough_count": 1}]
-            sub = vod.build_subscription(repos)
-            report = vod.build_report("now", "m", {}, {}, {}, {"slow_ms": 3000, "limit": 50}, repos, [], {})
-            wide_report = vod.build_report("now", "m", {}, {}, {}, {"slow_ms": 3000, "limit": 50}, repos, [], {}, tier="wide")
-            wide = {"subscription": vod.build_subscription(wide_repos, repo_dir=vod.WIDE_REPO_DIR),
-                    "repos": wide_repos, "report": wide_report}
-            vod.write_outputs(root, sub, repos, report, wide_bundle=wide)
-            self.assertTrue((root / "subscriptions" / "my-vod-multi.json").exists())
-            self.assertTrue((root / "subscriptions" / "my-vod-multi-wide.json").exists())
-            self.assertTrue((root / vod.REPO_DIR / "raw_same.json").exists())
-            self.assertTrue((root / vod.WIDE_REPO_DIR / "raw_same.json").exists())
-            self.assertTrue((root / "reports" / "my-vod-multi-wide-report.json").exists())
-            self.assertTrue((root / "reports" / "my-vod-multi-wide-report.md").exists())
-            # A site without an explicit type makes clients parse it as XML and
-            # render an empty page. Every emitted site must declare a type.
-            strict_config = json.loads((root / vod.REPO_DIR / "raw_same.json").read_text(encoding="utf-8"))
-            wide_config = json.loads((root / vod.WIDE_REPO_DIR / "raw_same.json").read_text(encoding="utf-8"))
-            self.assertEqual([s["type"] for s in strict_config["sites"]], [1])
-            self.assertEqual([s["type"] for s in wide_config["sites"]], [1, 3])
-            # The jar address is required for the client to run type-3 sites,
-            # and must never leak into the strict tier.
-            self.assertNotIn("spider", strict_config)
-            self.assertEqual(wide_config["spider"], "https://cfg.example/sp.jar")
-            # Extra Spider-only fields (ext/jar/playerType) must survive the
-            # round-trip; dropping them leaves the site unusable in the client.
-            passthrough = [s for s in wide_config["sites"] if s["type"] == 3][0]
+            repos = [{"key": "raw_same", "name": "A",
+                      "sites": [{"name": "S", "api": "https://api.example", "key": ""},
+                                {"type": 3, "name": "SP", "api": "csp_A", "key": "s1",
+                                 "ext": "https://api.example/ext"}],
+                      "spider": "https://cfg.example/sp.jar", "passthrough_count": 1}]
+            report = vod.build_report("now", "m", {}, {}, {}, {"slow_ms": 3000, "limit": 50},
+                                      [], repos, {})
+            vod.write_outputs(root, {"subscription": vod.build_subscription(repos),
+                                     "repos": repos, "report": report})
+            config = json.loads((root / vod.REPO_DIR / "raw_same.json").read_text(encoding="utf-8"))
+            self.assertEqual([s["type"] for s in config["sites"]], [1, 3])
+            self.assertEqual(config["spider"], "https://cfg.example/sp.jar")
+            # Spider-only fields (ext/jar/playerType) must survive the round-trip;
+            # dropping them leaves the site unusable in the client.
+            passthrough = [s for s in config["sites"] if s["type"] == 3][0]
             self.assertEqual(passthrough["api"], "csp_A")
+            self.assertEqual(passthrough["ext"], "https://api.example/ext")
+            self.assertFalse((root / "subscriptions" / "my-vod-multi-wide.json").exists())
 
-    def test_wide_markdown_has_one_table_header(self):
+    def test_markdown_has_one_table_header(self):
         report = vod.build_report("now", "m", {}, {}, {}, {"slow_ms": 3000, "limit": 50},
-                                  [], [], {}, tier="wide")
+                                  [], [], {})
         md = vod.render_markdown(report)
         headers = [line for line in md.splitlines() if line.startswith("| 名称 |")]
         self.assertEqual(len(headers), 1)
@@ -329,20 +317,11 @@ class WideTierTests(unittest.TestCase):
         self.assertEqual(len(separators), 1)
         self.assertIn("passed through", report["grading"]["spider-excluded"])
 
-    def test_strict_markdown_keeps_single_header_and_excludes_spider(self):
-        report = vod.build_report("now", "m", {}, {}, {}, {"slow_ms": 3000, "limit": 50},
-                                  [], [], {}, tier="strict")
-        md = vod.render_markdown(report)
-        headers = [line for line in md.splitlines() if line.startswith("| 名称 |")]
-        self.assertEqual(len(headers), 1)
-        self.assertNotIn("透传 Spider", headers[0])
-        self.assertNotIn("passed through", report["grading"]["spider-excluded"])
-
     def test_compact_report_drops_per_repo_site_lists(self):
         repos = [{"key": "k", "name": "A", "site_count": 2, "passthrough_count": 900,
                   "sites": [{"name": "S", "api": "a"}, {"name": "T", "api": "b"}]}]
         report = vod.build_report("now", "m", {}, {}, {}, {"slow_ms": 3000, "limit": 50},
-                                  [], repos, {}, tier="wide")
+                                  [], repos, {})
         slim = vod.compact_report(report)
         self.assertNotIn("sites", slim["repos"][0])
         self.assertEqual(slim["repos"][0]["site_count"], 2)

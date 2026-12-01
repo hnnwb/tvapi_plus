@@ -57,7 +57,7 @@ jobs:
           python3 -m unittest discover -s tests
           python3 scripts/assemble_site.py --site-dir _site
           # This deploy path does not rebuild either artifact, so both the live
-          # playlists and the two custom VOD tiers must be carried forward.
+          # playlists and the custom VOD subscription must be carried forward.
           python3 scripts/preserve_custom_live.py --site-dir _site
           python3 scripts/preserve_vod_multi.py --site-dir _site
           python3 scripts/assemble_site.py --site-dir _site --verify

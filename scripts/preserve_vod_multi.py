@@ -18,22 +18,14 @@ except ImportError:  # imported as scripts.<module> from the repository root
     from scripts.site_config import PAGES_BASE
 
 MAX_FILE_BYTES = 16 * 1024 * 1024
-# Strict tier constants are kept as module names for backward compatibility.
-SUBSCRIPTION = "subscriptions/my-vod-multi.json"
-REPO_DIR = "subscriptions/my-vod-multi-repos"
-REPORT_JSON = "reports/my-vod-multi-report.json"
-REPORT_MD = "reports/my-vod-multi-report.md"
-# Wide tier: control-plane-passed but media-unverified. Separate paths so both
-# tiers survive a full-site deploy without overwriting each other.
-WIDE_SUBSCRIPTION = "subscriptions/my-vod-multi-wide.json"
-WIDE_REPO_DIR = "subscriptions/my-vod-multi-wide-repos"
-WIDE_REPORT_JSON = "reports/my-vod-multi-wide-report.json"
-WIDE_REPORT_MD = "reports/my-vod-multi-wide-report.md"
+SUBSCRIPTION = "subscriptions/007.json"
+REPO_DIR = "subscriptions/007-repos"
+REPORT_JSON = "reports/007-report.json"
+REPORT_MD = "reports/007-report.md"
 
 # (subscription, repo_dir, report_json, report_md, expected_tier)
 TIERS = (
-    (SUBSCRIPTION, REPO_DIR, REPORT_JSON, REPORT_MD, None),
-    (WIDE_SUBSCRIPTION, WIDE_REPO_DIR, WIDE_REPORT_JSON, WIDE_REPORT_MD, "wide"),
+    (SUBSCRIPTION, REPO_DIR, REPORT_JSON, REPORT_MD, "single"),
 )
 
 
@@ -100,8 +92,8 @@ def _preserve_tier(site_dir: Path, subscription: str, repo_dir: str,
         raise RuntimeError(f"published {label} report repo count does not match the subscription")
 
     # Validate every filename before issuing any request, then fetch all repo
-    # configs concurrently. A strict tier has one repo, the wide tier has ~15;
-    # serial fetches made the worst case 20s x N on top of every deploy.
+    # configs concurrently. Serial fetches made the worst case 20s x N on top of
+    # every deploy.
     names: list[str] = []
     for entry in urls:
         if not isinstance(entry, dict) or not isinstance(entry.get("url"), str):
@@ -136,12 +128,11 @@ def _preserve_tier(site_dir: Path, subscription: str, repo_dir: str,
 
 
 def preserve(site_dir: Path) -> bool:
-    """Preserve both tiers. A tier absent from Pages is skipped, not an error."""
+    """Preserve the published subscription. A missing prior publication is skipped."""
     preserved_any = False
     for subscription, repo_dir, report_json, report_md, expected_tier in TIERS:
-        label = "my-vod-multi wide" if expected_tier == "wide" else "my-vod-multi strict"
         if _preserve_tier(site_dir, subscription, repo_dir, report_json,
-                          report_md, expected_tier, label):
+                          report_md, expected_tier, "007"):
             preserved_any = True
     return preserved_any
 
@@ -153,7 +144,7 @@ def main() -> int:
     try:
         preserve(args.site_dir)
     except (OSError, RuntimeError, ValueError, KeyError, TypeError, urllib.error.URLError) as exc:
-        print(f"Could not preserve existing my-vod-multi files: {exc}", file=sys.stderr)
+        print(f"Could not preserve existing 007 subscription files: {exc}", file=sys.stderr)
         return 1
     return 0
 

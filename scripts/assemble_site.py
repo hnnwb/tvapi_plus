@@ -9,7 +9,7 @@ Every workflow that deploys Pages must call this script twice:
 
 The second call refuses to continue when any required published file is
 missing, empty, malformed, or internally inconsistent. That is what prevents a
-full-site replacement from silently dropping the two custom VOD tiers or the
+full-site replacement from silently dropping the custom VOD subscription or the
 verified live playlists -- a failure mode that copy-pasted ``cp`` blocks in
 four different workflows could not catch on their own.
 """
@@ -45,12 +45,9 @@ REQUIRED_FILES = (
     "probe-status.json",
     "subscriptions/tvbox-multi.json",
     "subscriptions/tvbox-custom-single.json",
-    "subscriptions/my-vod-multi.json",
-    "subscriptions/my-vod-multi-wide.json",
-    "reports/my-vod-multi-report.json",
-    "reports/my-vod-multi-report.md",
-    "reports/my-vod-multi-wide-report.json",
-    "reports/my-vod-multi-wide-report.md",
+    "subscriptions/007.json",
+    "reports/007-report.json",
+    "reports/007-report.md",
     "daily-live.m3u", "daily-live.txt", "daily-live-status.json",
     "my-live.m3u", "my-live.txt", "my-live-status.json",
     *(f"catalog/{name}" for name in CATALOG_FILES),
@@ -59,10 +56,7 @@ REQUIRED_FILES = (
 
 # (subscription path, repo directory, report path, expected tier)
 TIERS = (
-    ("subscriptions/my-vod-multi.json", "subscriptions/my-vod-multi-repos",
-     "reports/my-vod-multi-report.json", "strict"),
-    ("subscriptions/my-vod-multi-wide.json", "subscriptions/my-vod-multi-wide-repos",
-     "reports/my-vod-multi-wide-report.json", "wide"),
+    ("subscriptions/007.json", "subscriptions/007-repos", "reports/007-report.json", "single"),
 )
 
 LIVE_PREFIXES = ("daily-live", "my-live")
@@ -194,7 +188,7 @@ def main() -> int:
         if args.verify:
             verify(args.site_dir)
             print(f"Pages site verified: {len(REQUIRED_FILES)} required files, "
-                  f"{len(TIERS)} VOD tiers, {len(LIVE_PREFIXES)} live playlists")
+                  f"{len(TIERS)} VOD subscription, {len(LIVE_PREFIXES)} live playlists")
         else:
             assemble(args.site_dir)
             print(f"Assembled static Pages site at {args.site_dir}")

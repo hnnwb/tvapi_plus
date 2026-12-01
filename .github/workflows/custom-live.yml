@@ -130,7 +130,7 @@ jobs:
           python scripts/assemble_site.py --site-dir _site
           cp dist/public/daily-live.m3u dist/public/daily-live.txt dist/public/daily-live-status.json _site/
           cp dist/public/my-live.m3u dist/public/my-live.txt dist/public/my-live-status.json _site/
-          # Both multi-repo tiers (strict + unverified wide) are produced by
+          # The multi-repo subscription (007, partly unverified) is produced by
           # catalog-check. Carry the last published copies forward so this
           # deploy cannot erase them.
           python scripts/preserve_vod_multi.py --site-dir _site

@@ -80,20 +80,20 @@ class VerifyTests(unittest.TestCase):
             populate_site(site)
             asm.verify(site)
 
-    def test_missing_wide_tier_is_rejected(self):
+    def test_missing_subscription_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp)
             populate_site(site)
-            (site / "subscriptions/my-vod-multi-wide.json").unlink()
-            with self.assertRaisesRegex(RuntimeError, "my-vod-multi-wide.json"):
+            (site / "subscriptions/007.json").unlink()
+            with self.assertRaisesRegex(RuntimeError, "007.json"):
                 asm.verify(site)
 
-    def test_missing_strict_report_is_rejected(self):
+    def test_missing_subscription_report_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp)
             populate_site(site)
-            (site / "reports/my-vod-multi-report.json").unlink()
-            with self.assertRaisesRegex(RuntimeError, "my-vod-multi-report.json"):
+            (site / "reports/007-report.json").unlink()
+            with self.assertRaisesRegex(RuntimeError, "007-report.json"):
                 asm.verify(site)
 
     def test_missing_live_playlist_is_rejected(self):
@@ -108,7 +108,7 @@ class VerifyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp)
             populate_site(site)
-            report = site / "reports/my-vod-multi-report.json"
+            report = site / "reports/007-report.json"
             body = json.loads(report.read_text(encoding="utf-8"))
             body["summary"]["aggregate"]["published_repos"] = 2
             write_json(report, body)
@@ -119,9 +119,9 @@ class VerifyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp)
             populate_site(site)
-            report = site / "reports/my-vod-multi-wide-report.json"
+            report = site / "reports/007-report.json"
             body = json.loads(report.read_text(encoding="utf-8"))
-            body["tier"] = "strict"
+            body["tier"] = "wide"
             write_json(report, body)
             with self.assertRaisesRegex(RuntimeError, "tier"):
                 asm.verify(site)
@@ -160,8 +160,8 @@ class WorkflowContractTests(unittest.TestCase):
     """Guard against a deploy path silently dropping published artifacts.
 
     Every workflow that uploads a Pages artifact must assemble through the
-    shared script, verify afterward, and either build or preserve both VOD
-    tiers. The original P0 bug was two workflows that did none of these.
+    shared script, verify afterward, and either build or preserve the VOD
+    subscription. The original P0 bug was two workflows that did none of these.
     """
     WORKFLOWS = (
         "catalog-check.yml",
@@ -177,17 +177,17 @@ class WorkflowContractTests(unittest.TestCase):
                 self.assertIn("assemble_site.py --site-dir _site", text, name)
                 self.assertIn("--verify", text, name)
 
-    def test_every_deploy_path_sources_both_vod_tiers(self):
+    def test_every_deploy_path_sources_the_vod_subscription(self):
         for name in self.WORKFLOWS:
             with self.subTest(workflow=name):
                 text = (asm.ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
                 self.assertTrue(
                     "preserve_vod_multi.py --site-dir _site" in text
                     or "build_vod_multi.py --workers 8 --output-dir _site" in text,
-                    f"{name} neither builds nor preserves the VOD tiers",
+                    f"{name} neither builds nor preserves the VOD subscription",
                 )
 
-    def test_pages_and_reclassify_preserve_vod_tiers(self):
+    def test_pages_and_reclassify_preserve_vod_subscription(self):
         for name in ("pages.yml", "reclassify-custom-live.yml"):
             with self.subTest(workflow=name):
                 text = (asm.ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")

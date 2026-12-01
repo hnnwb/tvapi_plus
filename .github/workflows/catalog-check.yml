@@ -158,10 +158,10 @@ jobs:
         run: |
           python3 -m unittest discover -s tests
           python3 scripts/assemble_site.py --site-dir _site
-          # Both custom multi-repo tiers are refreshed here, in the fast catalog
-          # job, instead of trailing the hour-long live scan. Strict tier is
-          # media-verified; wide tier is control-plane-only and UNVERIFIED.
-          # The live job preserves both tiers when it deploys later in the day.
+          # The custom multi-repo subscription (007) is refreshed here, in the
+          # fast catalog job, instead of trailing the hour-long live scan. It
+          # carries cms-only entries too, so parts of it are UNVERIFIED.
+          # The live job preserves it when it deploys later in the day.
           python3 scripts/build_vod_multi.py --workers 8 --output-dir _site
           python3 scripts/preserve_custom_live.py --site-dir _site
           # Refuse to deploy if any published artifact was lost or malformed.

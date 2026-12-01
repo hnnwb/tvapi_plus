@@ -45,7 +45,7 @@ jobs:
           cp dist/reclassified/daily-live-status.json _site/
           # This deploy must not erase the personal curated playlist...
           python scripts/preserve_custom_live.py --site-dir _site --prefix my-live
-          # ...or either of the two custom multi-repo VOD tiers.
+          # ...or the custom multi-repo VOD subscription.
           python scripts/preserve_vod_multi.py --site-dir _site
           python scripts/assemble_site.py --site-dir _site --verify
       - uses: actions/upload-pages-artifact@v3
