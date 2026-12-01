@@ -29,9 +29,8 @@ const CATEGORY_ORDER = {
   apps: 5, tools: 6, online: 7,
 };
 
-// The self-built section lives in the HTML with relative paths; the absolute
+// The import URLs live in the HTML with relative paths; the absolute
 // addresses are derived at runtime so the page keeps working on a custom host.
-const SOURCE_STATS = { vod: null, live: null };
 
 const STAR_PATH = 'M8 .9l2.1 4.4 4.8.7-3.5 3.4.8 4.8L8 11.9l-4.2 2.3.8-4.8L1.1 6l4.8-.7z';
 const STAR_DEFS = `<svg class="star-defs" aria-hidden="true" width="0" height="0" focusable="false"><defs><linearGradient id="star-half"><stop offset="50%" style="stop-color:var(--star)"/><stop offset="50%" style="stop-color:var(--star-track)"/></linearGradient></defs></svg>`;
@@ -43,11 +42,7 @@ const TEXT = {
     heroTitle: '资源索引',
     heroSub: '列表按检测结果与上游星级排序：能取到的、星多的排前面。星级来自上游自评，检测结果只说明当时能不能取到。',
     explore: '开始浏览', openIndex: '配置索引 JSON',
-    importTitle: '直接导入', importNote: '本站生成 · 每日重建',
     importVod: '多仓 007', importLiveM3U: '直播 M3U', importLiveTxt: '直播 TXT',
-    srcReport: '构建报告', srcStatus: '状态 JSON',
-    srcVodStat: (repos, sites, passthrough) => `${repos} 仓 · ${sites} 解码站点 · ${passthrough} 透传`,
-    srcLiveStat: (channels, verified) => `${channels} 频道 · 当日解码 ${verified}`,
     statTotal: '目录条目', statReachable: '最近一次可达', statRated: '带上游星级', statChecked: '检测时间',
     statusTitle: '运行状态', statusReach: '可达 / 条目', statusRated: '星级覆盖', statusChecked: '上次检测',
     colName: '名称 / 来源', colRating: '星级', colState: '状态',
@@ -95,11 +90,7 @@ const TEXT = {
     heroTitle: 'Resource index',
     heroSub: 'The list is ordered by check result, then by upstream stars: reachable and well-rated first. Stars are the upstream self-assessment; a check only says the URL answered.',
     explore: 'Start browsing', openIndex: 'Config index JSON',
-    importTitle: 'Import', importNote: 'Built here · rebuilt daily',
     importVod: 'Multi-source 007', importLiveM3U: 'Live M3U', importLiveTxt: 'Live TXT',
-    srcReport: 'Build report', srcStatus: 'Status JSON',
-    srcVodStat: (repos, sites, passthrough) => `${repos} repos · ${sites} sites · ${passthrough} passthrough`,
-    srcLiveStat: (channels, verified) => `${channels} channels · ${verified} decoded today`,
     statTotal: 'Catalog entries', statReachable: 'Reachable last check', statRated: 'With upstream stars', statChecked: 'Checked',
     statusTitle: 'System status', statusReach: 'Reachable / total', statusRated: 'With stars', statusChecked: 'Last check',
     colName: 'Name / source', colRating: 'Rating', colState: 'State',
@@ -372,35 +363,6 @@ function hydrateSourceLinks() {
   });
 }
 
-function renderSourceStats() {
-  const vod = document.getElementById('src-vod-stat');
-  const live = document.getElementById('src-live-stat');
-  if (vod && SOURCE_STATS.vod) vod.textContent = t().srcVodStat(...SOURCE_STATS.vod);
-  if (live && SOURCE_STATS.live) live.textContent = t().srcLiveStat(...SOURCE_STATS.live);
-}
-
-async function loadSourceStats() {
-  const [vodResponse, liveResponse] = await Promise.all([
-    fetch('reports/007-report.json', { cache: 'no-store' }).catch(() => null),
-    fetch('my-live-status.json', { cache: 'no-store' }).catch(() => null),
-  ]);
-  try {
-    if (vodResponse?.ok) {
-      const aggregate = (await vodResponse.json())?.summary?.aggregate || {};
-      SOURCE_STATS.vod = [aggregate.published_repos, aggregate.published_sites,
-        aggregate.passthrough_sites].map((value) => Number(value) || 0);
-    }
-  } catch { /* a malformed report only costs the stat line */ }
-  try {
-    if (liveResponse?.ok) {
-      const status = await liveResponse.json();
-      SOURCE_STATS.live = [Number(status.channel_count) || 0,
-        Number(status.daily_verified_count) || 0];
-    }
-  } catch { /* same here */ }
-  renderSourceStats();
-}
-
 function applyLanguage() {
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   document.querySelectorAll('[data-i18n]').forEach((node) => {
@@ -412,7 +374,6 @@ function applyLanguage() {
   document.getElementById('language-toggle').setAttribute('aria-label', lang === 'zh' ? 'Switch language' : '切换语言');
   document.title = lang === 'zh' ? 'TVBox 资源索引' : 'TVBox resource index';
   applyTheme(currentTheme());
-  renderSourceStats();
   if (verificationReport) renderVerification(verificationReport);
   if (upstreamReport) renderUpstream(upstreamReport);
   render();
@@ -665,6 +626,5 @@ function initReveal() {
 document.body.insertAdjacentHTML('afterbegin', STAR_DEFS);
 hydrateSourceLinks();
 applyLanguage();
-loadSourceStats();
 initReveal();
 loadData();
