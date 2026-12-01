@@ -52,6 +52,10 @@ MAX_SEARCH_CALLS = 3
 MAX_VOD_IDS = 4
 MAX_DETAIL_CALLS = 5
 MAX_DECODE_CANDIDATES = 6
+# Wide tier only: type-3 sites are passed through untouched for clients that can
+# load the config's own Spider jar. They are never fetched, executed or verified
+# here, so they are capped to keep each repo config a reasonable size.
+MAX_SPIDER_SITES = 400
 GENERIC_URL = re.compile(r"https?://[^\s`\"'<>|\\)\]}]+")
 PROXY_PREFIXES = (
     "https://gh-proxy.com/", "https://gh-proxy.org/", "https://ghproxy.net/",
@@ -204,9 +208,38 @@ def repo_key(url: str) -> str:
     return f"{base[:24]}_{hashlib.sha1(url.encode()).hexdigest()[:10]}"
 
 
+def resolve_spider(raw: object, config_url: str) -> str:
+    """Return an absolute http(s) Spider jar address, or "" when unusable.
+
+    TVBox writes jar references as "./spider.jar" or "./spider.jar;md5;<hash>".
+    The suffix is a client-side integrity hint, so it is kept verbatim.
+    """
+    if not isinstance(raw, str) or not raw.strip():
+        return ""
+    base, sep, suffix = raw.strip().partition(";")
+    if not base:
+        return ""
+    resolved = urllib.parse.urljoin(config_url, base)
+    if not resolved.lower().startswith(("http://", "https://")):
+        return ""
+    return resolved + (sep + suffix if sep else "")
+
+
+def passthrough_site(site: dict) -> dict | None:
+    """Copy a type-3 site for the wide tier without touching its fields.
+
+    Fields such as ext/jar/playerType are Spider-specific and are consumed by
+    the client, so dropping them would break the site.
+    """
+    if not site.get("key") or not site.get("api"):
+        return None
+    return {**site, "type": 3}
+
+
 def parse_config(candidate: dict, body: bytes) -> dict:
     """Classify a config and extract its type-1 CMS APIs (type-3 is never run)."""
-    out = {"candidate": candidate, "level": "config-unreadable", "apis": [], "spider_excluded": 0, "reason": ""}
+    out = {"candidate": candidate, "level": "config-unreadable", "apis": [],
+           "spider_excluded": 0, "spider": "", "spider_sites": [], "reason": ""}
     try:
         config = audit.json_doc(body)
         sites = config.get("sites") if isinstance(config, dict) else None
@@ -214,13 +247,24 @@ def parse_config(candidate: dict, body: bytes) -> dict:
             out["level"] = "config-only"
             out["reason"] = "config readable but has no non-empty sites array"
             return out
+        spider = resolve_spider(config.get("spider"), candidate["url"])
+        out["spider"] = spider
         seen: set[str] = set()
+        spider_keys: set[str] = set()
         for site in sites:
             if not isinstance(site, dict):
                 continue
             site_type = str(site.get("type"))
             if site_type == "3":
                 out["spider_excluded"] += 1
+                # Only pass these through when the config ships a loadable jar;
+                # a type-3 site without its jar is dead weight in the client.
+                copied = passthrough_site(site) if spider else None
+                key = str(site.get("key") or "")
+                if (copied is not None and key not in spider_keys
+                        and len(out["spider_sites"]) < MAX_SPIDER_SITES):
+                    spider_keys.add(key)
+                    out["spider_sites"].append(copied)
                 continue
             if site_type != "1":
                 continue
@@ -253,7 +297,9 @@ def load_configs(candidates: list[dict], workers: int = 8) -> tuple[list[dict], 
         except Exception as exc:
             reason = str(exc)
             level = "rejected-url" if "public" in reason or "credential" in reason or "DNS" in reason else "fetch-failed"
-            return {"candidate": candidate, "level": level, "apis": [], "spider_excluded": 0, "reason": f"{type(exc).__name__}: {reason[:180]}"}
+            return {"candidate": candidate, "level": level, "apis": [], "spider_excluded": 0,
+                    "spider": "", "spider_sites": [],
+                    "reason": f"{type(exc).__name__}: {reason[:180]}"}
         parsed = parse_config(candidate, response["body"])
         parsed["http"] = response["status"]
         parsed["config_ms"] = response["ms"]
@@ -400,11 +446,16 @@ def probe_all(apis: list[dict], workers: int = 6) -> list[dict]:
 
 def aggregate_repos(probed: list[dict], slow_ms: int = DEFAULT_SLOW_MS,
                     limit: int = DEFAULT_REPOS_LIMIT,
-                    accepted_levels: tuple[str, ...] = ("cms-sample-decoded",)) -> tuple[list[dict], dict]:
+                    accepted_levels: tuple[str, ...] = ("cms-sample-decoded",),
+                    config_meta: dict[str, dict] | None = None,
+                    include_spider: bool = False) -> tuple[list[dict], dict]:
     """Group accepted APIs by config; drop slow repos; cap only as a guard.
 
     accepted_levels defaults to the strict tier. The wide tier passes both
     cms-sample-decoded and cms-only (control plane passed, media not decoded).
+    include_spider is wide-tier only: it appends the config's own type-3 sites
+    verbatim and carries its Spider jar address. Those sites are never fetched
+    or executed here, so they count as passthrough, not as verified sites.
     """
     accepted = [row for row in probed if row["level"] in accepted_levels]
     by_config: dict[str, list[dict]] = {}
@@ -422,17 +473,24 @@ def aggregate_repos(probed: list[dict], slow_ms: int = DEFAULT_SLOW_MS,
         samples = [r.get("control_ms") for r in rows if isinstance(r.get("control_ms"), int)]
         mean_ms = round(sum(samples) / len(samples)) if samples else None
         slow = mean_ms is not None and mean_ms > slow_ms
+        meta = (config_meta or {}).get(config_url, {})
+        spider = str(meta.get("spider") or "")
+        # type 1 is mandatory: it tells the client this is a JSON CMS API.
+        # Omitting it makes TVBox/FongMi fall back to type 0 (XML) and the
+        # site renders empty even though the API itself is healthy.
+        verified = [{"name": r["name"], "api": r["api"], "key": r["key"], "type": 1}
+                    for r in rows]
+        passthrough = (list(meta.get("spider_sites") or [])
+                       if include_spider and spider else [])
         repos.append({
             "key": repo_key(config_url),
             "name": rows[0]["name"],
             "config_url": config_url,
             "sources": rows[0]["config_sources"],
-            # type 1 is mandatory: it tells the client this is a JSON CMS API.
-            # Omitting it makes TVBox/FongMi fall back to type 0 (XML) and the
-            # site renders empty even though the API itself is healthy.
-            "sites": [{"name": r["name"], "api": r["api"], "key": r["key"], "type": 1}
-                      for r in rows],
-            "site_count": len(rows),
+            "spider": spider if include_spider else "",
+            "sites": verified + passthrough,
+            "site_count": len(verified),
+            "passthrough_count": len(passthrough),
             "mean_control_ms": mean_ms,
             "slow_dropped": slow,
         })
@@ -450,6 +508,7 @@ def aggregate_repos(probed: list[dict], slow_ms: int = DEFAULT_SLOW_MS,
         "cap_hit": cap_hit,
         "published_repos": len(kept),
         "published_sites": sum(r["site_count"] for r in kept),
+        "passthrough_sites": sum(r["passthrough_count"] for r in kept),
         "slow_ms": slow_ms,
         "limit": limit,
     }
@@ -511,6 +570,8 @@ def render_markdown(report: dict) -> str:
             "**宽松档**：`cms-sample-decoded` 与 `cms-only`（CMS 控制面 list/搜索/详情全通，"
             "但媒体样本未解码成功）均进入订阅。**这些源未经真实解码验证，可能无法播放**，"
             "仅供自行挑选试用；需要能播的清单请用严格档 `my-vod-multi.json`。"
+            "本档还会把每个配置自带的 type-3（Spider）站点连同其 jar 地址原样透传，"
+            "供能加载 jar 的客户端使用；这些站点同样未验证，且本流程从不下载或执行 jar。"
         )
     else:
         criterion = (
@@ -535,6 +596,9 @@ def render_markdown(report: dict) -> str:
         f"- 配置状态：{summary['configs']}",
         f"- API 分级：{summary['api_levels']}",
         f"- 入选仓数：{summary['aggregate'].get('published_repos', 0)}，站点数：{summary['aggregate'].get('published_sites', 0)}",
+        *(["- 透传 Spider 站点："
+           f"{summary['aggregate'].get('passthrough_sites', 0)}（未验证，需客户端自行加载 jar）"]
+          if is_wide else []),
         f"- 上游抓取失败：{summary['upstream_errors'] or '无'}",
         "",
         "## 入选仓",
@@ -542,8 +606,20 @@ def render_markdown(report: dict) -> str:
         "| 名称 | 站点数 | 平均响应(ms) | 来源 |",
         "|---|---:|---:|---|",
     ]
+    if is_wide:
+        lines += ["| 名称 | 验证站点 | 透传 Spider | 平均响应(ms) | 来源 |", "|---|---:|---:|---:|---|"]
+    else:
+        lines += ["| 名称 | 站点数 | 平均响应(ms) | 来源 |", "|---|---:|---:|---|"]
     for repo in report["repos"]:
-        lines.append(f"| {repo.get('name', '')} | {repo.get('site_count', 0)} | {repo.get('mean_control_ms', '')} | {', '.join(repo.get('sources', []))} |")
+        if is_wide:
+            lines.append(
+                f"| {repo.get('name', '')} | {repo.get('site_count', 0)} | "
+                f"{repo.get('passthrough_count', 0)} | {repo.get('mean_control_ms', '')} | "
+                f"{', '.join(repo.get('sources', []))} |")
+        else:
+            lines.append(
+                f"| {repo.get('name', '')} | {repo.get('site_count', 0)} | "
+                f"{repo.get('mean_control_ms', '')} | {', '.join(repo.get('sources', []))} |")
     lines += [
         "",
         ("> 警告：宽松档未经媒体解码验证，条目可能无法播放；不代表客户端实播、持续可用或版权授权。"
@@ -593,6 +669,10 @@ def write_outputs(output_dir: Path, subscription: dict, repos: list[dict], repor
             # so a client never falls back to the XML parser.
             sites = [{**site, "type": site.get("type", 1)} for site in repo["sites"]]
             config = {"sites": sites}
+            # Wide tier only: the client needs the config's own jar to run its
+            # type-3 sites. The jar is never downloaded or executed here.
+            if repo.get("spider"):
+                config = {"spider": repo["spider"], **config}
             (repo_dir / f"{repo['key']}.json").write_text(
                 json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -618,7 +698,9 @@ METHOD = (
     "Four upstream sources are collected without manual pre-filtering and deduped by normalized URL. "
     "Each config is fetched with a bounded GET; type-1 CMS APIs are extracted without running Spider/JS/JAR. "
     "Each API is probed list -> deterministic search -> detail, then a direct play URL is fetched as a bounded "
-    "sample and decoded locally by FFmpeg. Only cms-sample-decoded APIs enter the subscription."
+    "sample and decoded locally by FFmpeg. Only cms-sample-decoded APIs enter the subscription. "
+    "The wide tier additionally passes each config's own type-3 sites and Spider jar address through untouched "
+    "for clients that can load the jar; those sites are never fetched, executed or verified by this pipeline."
 )
 
 
@@ -644,13 +726,21 @@ def build(catalog_dir: Path, texts: dict[str, object], upstream_errors: dict | N
             level_stats[config["level"]] = level_stats.get(config["level"], 0) + 1
     generated_at = dt.datetime.now(dt.timezone.utc).isoformat()
 
+    config_meta = {
+        config["candidate"]["url"]: {
+            "spider": config.get("spider", ""),
+            "spider_sites": config.get("spider_sites", []),
+        }
+        for config in configs
+    }
     repos, aggregate_stats = aggregate_repos(probed, slow_ms=slow_ms, limit=limit)
     report = build_report(
         generated_at, METHOD, candidate_stats, config_stats,
         level_stats, aggregate_stats, probed, repos, upstream_errors or {}, tier="strict")
 
     wide_repos, wide_stats = aggregate_repos(
-        probed, slow_ms=slow_ms, limit=limit, accepted_levels=WIDE_LEVELS)
+        probed, slow_ms=slow_ms, limit=limit, accepted_levels=WIDE_LEVELS,
+        config_meta=config_meta, include_spider=True)
     wide_report = build_report(
         generated_at, METHOD, candidate_stats, config_stats,
         level_stats, wide_stats, probed, wide_repos, upstream_errors or {}, tier="wide")

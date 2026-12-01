@@ -78,6 +78,52 @@ class ConfigTests(unittest.TestCase):
         out = vod.parse_config({"url": "https://cfg.example/c.json", "sources": []}, b'{"sites":[]}')
         self.assertEqual(out["level"], "config-only")
 
+    def test_parse_config_resolves_spider_and_passes_type3_through(self):
+        body = json.dumps({"spider": "./sp.jar;md5;abc", "sites": [
+            {"type": 1, "name": "CMS", "api": "https://api.example/vod", "key": "k"},
+            {"type": 3, "name": "S1", "api": "csp_A", "key": "s1",
+             "ext": "https://api.example/ext"},
+            {"type": 3, "name": "S2", "api": "csp_B", "key": "s1"},
+            {"type": 3, "name": "S3", "api": "csp_C", "key": "s3"},
+        ]}, ensure_ascii=False).encode()
+        out = vod.parse_config({"url": "https://host/dir/cfg.json", "sources": []}, body)
+        self.assertEqual(out["spider"], "https://host/dir/sp.jar;md5;abc")
+        # Duplicate key is dropped, ext is preserved verbatim.
+        self.assertEqual([s["key"] for s in out["spider_sites"]], ["s1", "s3"])
+        self.assertEqual(out["spider_sites"][0]["ext"], "https://api.example/ext")
+        self.assertEqual([s["type"] for s in out["spider_sites"]], [3, 3])
+        self.assertEqual(out["spider_excluded"], 3)
+
+    def test_parse_config_keeps_type3_out_when_no_spider(self):
+        body = json.dumps({"sites": [
+            {"type": 1, "name": "CMS", "api": "https://api.example/vod", "key": "k"},
+            {"type": 3, "name": "S1", "api": "csp_A", "key": "s1"},
+        ]}).encode()
+        out = vod.parse_config({"url": "https://cfg.example/c.json", "sources": []}, body)
+        self.assertEqual(out["spider"], "")
+        self.assertEqual(out["spider_sites"], [])
+        self.assertEqual(out["spider_excluded"], 1)
+
+    def test_wide_aggregate_carries_spider_only_when_requested(self):
+        rows = [{"api": "https://api.example/vod", "name": "CMS", "key": "k",
+                 "config_url": "https://cfg.example/c.json", "config_sources": [],
+                 "level": "cms-only", "control_ms": 100}]
+        meta = {"https://cfg.example/c.json": {
+            "spider": "https://cfg.example/sp.jar",
+            "spider_sites": [{"type": 3, "name": "S", "api": "csp_A", "key": "s1"}],
+        }}
+        wide, stats = vod.aggregate_repos(rows, accepted_levels=vod.WIDE_LEVELS,
+                                          config_meta=meta, include_spider=True)
+        self.assertEqual(wide[0]["spider"], "https://cfg.example/sp.jar")
+        self.assertEqual([s["type"] for s in wide[0]["sites"]], [1, 3])
+        self.assertEqual(wide[0]["passthrough_count"], 1)
+        self.assertEqual(wide[0]["site_count"], 1)
+        self.assertEqual(stats["passthrough_sites"], 1)
+
+        plain, _ = vod.aggregate_repos(rows, accepted_levels=vod.WIDE_LEVELS)
+        self.assertEqual(plain[0]["spider"], "")
+        self.assertEqual([s["type"] for s in plain[0]["sites"]], [1])
+
 
 class ProbeTests(unittest.TestCase):
     def _api(self, api="https://api.example/vod"):
@@ -241,11 +287,15 @@ class WideTierTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             repos = [{"key": "raw_same", "name": "A", "sites": [{"name": "S", "api": "https://api.example", "key": ""}]}]
+            wide_repos = [{**repos[0], "spider": "https://cfg.example/sp.jar",
+                           "sites": repos[0]["sites"] + [{"type": 3, "name": "SP",
+                                                          "api": "csp_A", "key": "s1"}],
+                           "passthrough_count": 1}]
             sub = vod.build_subscription(repos)
             report = vod.build_report("now", "m", {}, {}, {}, {"slow_ms": 3000, "limit": 50}, repos, [], {})
             wide_report = vod.build_report("now", "m", {}, {}, {}, {"slow_ms": 3000, "limit": 50}, repos, [], {}, tier="wide")
-            wide = {"subscription": vod.build_subscription(repos, repo_dir=vod.WIDE_REPO_DIR),
-                    "repos": repos, "report": wide_report}
+            wide = {"subscription": vod.build_subscription(wide_repos, repo_dir=vod.WIDE_REPO_DIR),
+                    "repos": wide_repos, "report": wide_report}
             vod.write_outputs(root, sub, repos, report, wide_bundle=wide)
             self.assertTrue((root / "subscriptions" / "my-vod-multi.json").exists())
             self.assertTrue((root / "subscriptions" / "my-vod-multi-wide.json").exists())
@@ -254,11 +304,15 @@ class WideTierTests(unittest.TestCase):
             self.assertTrue((root / "reports" / "my-vod-multi-wide-report.json").exists())
             self.assertTrue((root / "reports" / "my-vod-multi-wide-report.md").exists())
             # A site without an explicit type makes clients parse it as XML and
-            # render an empty page. Every emitted site must declare type 1.
-            for path in (root / vod.REPO_DIR / "raw_same.json",
-                         root / vod.WIDE_REPO_DIR / "raw_same.json"):
-                sites = json.loads(path.read_text(encoding="utf-8"))["sites"]
-                self.assertEqual([s["type"] for s in sites], [1])
+            # render an empty page. Every emitted site must declare a type.
+            strict_config = json.loads((root / vod.REPO_DIR / "raw_same.json").read_text(encoding="utf-8"))
+            wide_config = json.loads((root / vod.WIDE_REPO_DIR / "raw_same.json").read_text(encoding="utf-8"))
+            self.assertEqual([s["type"] for s in strict_config["sites"]], [1])
+            self.assertEqual([s["type"] for s in wide_config["sites"]], [1, 3])
+            # The jar address is required for the client to run type-3 sites,
+            # and must never leak into the strict tier.
+            self.assertNotIn("spider", strict_config)
+            self.assertEqual(wide_config["spider"], "https://cfg.example/sp.jar")
 
 
 class FFmpegGuardTests(unittest.TestCase):
