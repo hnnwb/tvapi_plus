@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-02T14:43:57.243909+00:00",
+  "generated_at": "2026-12-03T19:02:24.552645+00:00",
   "schema_version": 2,
   "probes": [
     {
       "id": "xiaoma-tvbox-config",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:31:06.580153+00:00",
-      "last_success_at": "2026-12-02T14:31:06.580153+00:00",
+      "checked_at": "2026-12-03T18:55:05.661042+00:00",
+      "last_success_at": "2026-12-03T18:55:05.661042+00:00",
       "configured_url": "https://szyyds.cn/tv/x.json",
       "used_endpoint": "https://szyyds.cn/tv/x.json",
       "used_fallback": false,
@@ -18,13 +18,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:27:52.849396+00:00"
+      "previous_last_success_at": "2026-12-02T14:31:06.580153+00:00"
     },
     {
       "id": "zhuiju-fan-tai-ying",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:31:07.948641+00:00",
+      "checked_at": "2026-12-03T18:55:06.863498+00:00",
       "last_success_at": null,
       "configured_url": "http://www.xn--sss604efuw.net/tv",
       "used_endpoint": null,
@@ -55,7 +55,7 @@
       "id": "zhuiju-fei-mao",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:31:13.682172+00:00",
+      "checked_at": "2026-12-03T18:55:13.966521+00:00",
       "last_success_at": null,
       "configured_url": "http://xn--z7x900a.net/",
       "used_endpoint": null,
@@ -86,8 +86,8 @@
       "id": "zhuiju-lao-liu-bei",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:31:24.192487+00:00",
-      "last_success_at": "2026-12-02T14:31:24.192487+00:00",
+      "checked_at": "2026-12-03T18:55:25.299834+00:00",
+      "last_success_at": "2026-12-03T18:55:25.299834+00:00",
       "configured_url": "https://raw.liucn.cc/box/m.json",
       "used_endpoint": "https://raw.liucn.cc/box/m.json",
       "used_fallback": false,
@@ -98,13 +98,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:28:10.782655+00:00"
+      "previous_last_success_at": "2026-12-02T14:31:24.192487+00:00"
     },
     {
       "id": "zhuiju-mo-yu-er",
       "status": "failed",
       "stale": true,
-      "checked_at": "2026-12-02T14:31:24.439009+00:00",
+      "checked_at": "2026-12-03T18:55:25.532974+00:00",
       "last_success_at": "2026-11-24T08:56:44.120235+00:00",
       "configured_url": "http://www.y456y.com",
       "used_endpoint": null,
@@ -135,7 +135,7 @@
       "id": "zhuiju-wang-er-xiao",
       "status": "failed",
       "stale": true,
-      "checked_at": "2026-12-02T14:31:31.494697+00:00",
+      "checked_at": "2026-12-03T18:55:32.841163+00:00",
       "last_success_at": "2026-11-24T08:56:44.250744+00:00",
       "configured_url": "http://new.xn--4kq62z5rby2qupq9ub.top",
       "used_endpoint": null,
@@ -166,8 +166,8 @@
       "id": "zhuiju-xiao-he-zi-4k",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:31:35.766158+00:00",
-      "last_success_at": "2026-12-02T14:31:35.766158+00:00",
+      "checked_at": "2026-12-03T18:55:37.367054+00:00",
+      "last_success_at": "2026-12-03T18:55:37.367054+00:00",
       "configured_url": "http://xhztv.top/4k.json",
       "used_endpoint": "http://xhztv.top/4k.json",
       "used_fallback": false,
@@ -178,14 +178,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:28:31.232841+00:00"
+      "previous_last_success_at": "2026-12-02T14:31:35.766158+00:00"
     },
     {
       "id": "zhuiju-chuang-xiang-ying-shi-tvbox",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:31:36.022861+00:00",
-      "last_success_at": "2026-12-02T14:31:36.022861+00:00",
+      "checked_at": "2026-12-03T18:55:37.709419+00:00",
+      "last_success_at": "2026-12-03T18:55:37.709419+00:00",
       "configured_url": "https://ys.cxkjg.cn/api/provide/tvbox",
       "used_endpoint": "https://ys.cxkjg.cn/api/provide/tvbox",
       "used_fallback": false,
@@ -196,14 +196,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:28:31.595137+00:00"
+      "previous_last_success_at": "2026-12-02T14:31:36.022861+00:00"
     },
     {
       "id": "zhuiju-ying-cang-tvbox",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:31:38.660898+00:00",
-      "last_success_at": "2026-12-02T14:31:38.660898+00:00",
+      "checked_at": "2026-12-03T18:55:41.171505+00:00",
+      "last_success_at": "2026-12-03T18:55:41.171505+00:00",
       "configured_url": "http://124.71.19.220/c/1",
       "used_endpoint": "http://124.71.19.220/c/1",
       "used_fallback": false,
@@ -214,14 +214,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:28:33.072889+00:00"
+      "previous_last_success_at": "2026-12-02T14:31:38.660898+00:00"
     },
     {
       "id": "zhuiju-lun-li-tvbox",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:31:39.298289+00:00",
-      "last_success_at": "2026-12-02T14:31:39.298289+00:00",
+      "checked_at": "2026-12-03T18:55:41.842927+00:00",
+      "last_success_at": "2026-12-03T18:55:41.842927+00:00",
       "configured_url": "http://47.96.82.41:5188/rose/18/xgg.json",
       "used_endpoint": "http://47.96.82.41:5188/rose/18/xgg.json",
       "used_fallback": false,
@@ -232,14 +232,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:28:33.655381+00:00"
+      "previous_last_success_at": "2026-12-02T14:31:39.298289+00:00"
     },
     {
       "id": "zhuiju-xiao-he-zi-single",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:31:39.681769+00:00",
-      "last_success_at": "2026-12-02T14:31:39.681769+00:00",
+      "checked_at": "2026-12-03T18:55:42.298587+00:00",
+      "last_success_at": "2026-12-03T18:55:42.298587+00:00",
       "configured_url": "http://xhztv.top/xhz",
       "used_endpoint": "http://xhztv.top/xhz",
       "used_fallback": false,
@@ -250,13 +250,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:28:34.048991+00:00"
+      "previous_last_success_at": "2026-12-02T14:31:39.681769+00:00"
     },
     {
       "id": "zhuiju-ao-wu",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:31:40.102370+00:00",
+      "checked_at": "2026-12-03T18:55:42.799353+00:00",
       "last_success_at": null,
       "configured_url": "http://itv666.cc/aowu/config.webp",
       "used_endpoint": null,
@@ -287,8 +287,8 @@
       "id": "zhuiju-wu-ming",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:31:56.163382+00:00",
-      "last_success_at": "2026-12-02T14:31:56.163382+00:00",
+      "checked_at": "2026-12-03T18:55:53.202513+00:00",
+      "last_success_at": "2026-12-03T18:55:53.202513+00:00",
       "configured_url": "https://6800.kstore.vip/fish.json",
       "used_endpoint": "https://6800.kstore.vip/fish.json",
       "used_fallback": false,
@@ -299,13 +299,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:28:45.005819+00:00"
+      "previous_last_success_at": "2026-12-02T14:31:56.163382+00:00"
     },
     {
       "id": "zhuiju-xiao-he-zi",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:31:58.112153+00:00",
+      "checked_at": "2026-12-03T18:55:54.224692+00:00",
       "last_success_at": null,
       "configured_url": "https://www.xhztv.pro/",
       "used_endpoint": null,
@@ -336,8 +336,8 @@
       "id": "backup-xingfu-niannian",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:01.975628+00:00",
-      "last_success_at": "2026-12-02T14:32:01.975628+00:00",
+      "checked_at": "2026-12-03T18:55:58.269707+00:00",
+      "last_success_at": "2026-12-03T18:55:58.269707+00:00",
       "configured_url": "http://150.158.52.248/tgyg/bbm.json",
       "used_endpoint": "http://150.158.52.248/tgyg/bbm.json",
       "used_fallback": false,
@@ -348,14 +348,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:28:49.723552+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:01.975628+00:00"
     },
     {
       "id": "backup-lao-zhang",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:02.907428+00:00",
-      "last_success_at": "2026-12-02T14:32:02.907428+00:00",
+      "checked_at": "2026-12-03T18:55:59.192208+00:00",
+      "last_success_at": "2026-12-03T18:55:59.192208+00:00",
       "configured_url": "https://zhangqun1818.serv00.net/zq/api.json",
       "used_endpoint": "https://zhangqun1818.serv00.net/zq/api.json",
       "used_fallback": false,
@@ -366,14 +366,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:00.726573+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:02.907428+00:00"
     },
     {
       "id": "backup-zhou-j",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:03.954271+00:00",
-      "last_success_at": "2026-12-02T14:32:03.954271+00:00",
+      "checked_at": "2026-12-03T18:56:00.525312+00:00",
+      "last_success_at": "2026-12-03T18:56:00.525312+00:00",
       "configured_url": "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/box",
       "used_endpoint": "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/box",
       "used_fallback": false,
@@ -384,14 +384,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:02.339398+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:03.954271+00:00"
     },
     {
       "id": "backup-xiao-mi",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:04.192245+00:00",
-      "last_success_at": "2026-12-02T14:32:04.192245+00:00",
+      "checked_at": "2026-12-03T18:56:00.865919+00:00",
+      "last_success_at": "2026-12-03T18:56:00.865919+00:00",
       "configured_url": "https://gh-proxy.org/raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo...",
       "used_endpoint": "https://gh-proxy.org/raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo...",
       "used_fallback": false,
@@ -402,14 +402,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:02.642029+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:04.192245+00:00"
     },
     {
       "id": "backup-xin-mo",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:04.648611+00:00",
-      "last_success_at": "2026-12-02T14:32:04.648611+00:00",
+      "checked_at": "2026-12-03T18:56:01.254909+00:00",
+      "last_success_at": "2026-12-03T18:56:01.254909+00:00",
       "configured_url": "https://gh-proxy.com/raw.githubusercontent.com/yw88075/tvbox/main/yw.json",
       "used_endpoint": "https://gh-proxy.com/raw.githubusercontent.com/yw88075/tvbox/main/yw.json",
       "used_fallback": false,
@@ -420,14 +420,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:02.880230+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:04.648611+00:00"
     },
     {
       "id": "backup-jun-yu",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:04.798257+00:00",
-      "last_success_at": "2026-12-02T14:32:04.798257+00:00",
+      "checked_at": "2026-12-03T18:56:01.586934+00:00",
+      "last_success_at": "2026-12-03T18:56:01.586934+00:00",
       "configured_url": "http://home.jundie.top:81/top98.json",
       "used_endpoint": "http://home.jundie.top:81/top98.json",
       "used_fallback": false,
@@ -438,14 +438,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:03.021258+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:04.798257+00:00"
     },
     {
       "id": "backup-clun",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:06.268126+00:00",
-      "last_success_at": "2026-12-02T14:32:06.268126+00:00",
+      "checked_at": "2026-12-03T18:56:03.072640+00:00",
+      "last_success_at": "2026-12-03T18:56:03.072640+00:00",
       "configured_url": "https://clun.top/box.json",
       "used_endpoint": "https://clun.top/box.json",
       "used_fallback": false,
@@ -456,14 +456,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:04.428621+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:06.268126+00:00"
     },
     {
       "id": "backup-xia-xia",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:06.559176+00:00",
-      "last_success_at": "2026-12-02T14:32:06.559176+00:00",
+      "checked_at": "2026-12-03T18:56:03.384293+00:00",
+      "last_success_at": "2026-12-03T18:56:03.384293+00:00",
       "configured_url": "https://11405.kstore.space/xiaye/qk4k.json",
       "used_endpoint": "https://11405.kstore.space/xiaye/qk4k.json",
       "used_fallback": false,
@@ -474,14 +474,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:04.755562+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:06.559176+00:00"
     },
     {
       "id": "backup-kai-di",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:07.401972+00:00",
-      "last_success_at": "2026-12-02T14:32:07.401972+00:00",
+      "checked_at": "2026-12-03T18:56:04.532142+00:00",
+      "last_success_at": "2026-12-03T18:56:04.532142+00:00",
       "configured_url": "https://jihulab.com/jyqhkd1/kai/-/raw/main/%E6%9C%BA%E7%BC%98%E5%B7%A7%E7%9B%92%E5%87%AF%EF%BF%BD%9...",
       "used_endpoint": "https://jihulab.com/jyqhkd1/kai/-/raw/main/%E6%9C%BA%E7%BC%98%E5%B7%A7%E7%9B%92%E5%87%AF%EF%BF%BD%9...",
       "used_fallback": false,
@@ -489,29 +489,17 @@
         {
           "endpoint": "https://jihulab.com/jyqhkd1/kai/-/raw/main/%E6%9C%BA%E7%BC%98%E5%B7%A7%E7%9B%92%E5%87%AF%EF%BF%BD%9...",
           "attempt": 1,
-          "result": "failed",
-          "error": "HTTPError: HTTP Error 429: Too Many Requests"
-        },
-        {
-          "endpoint": "https://jihulab.com/jyqhkd1/kai/-/raw/main/%E6%9C%BA%E7%BC%98%E5%B7%A7%E7%9B%92%E5%87%AF%EF%BF%BD%9...",
-          "attempt": 2,
-          "result": "failed",
-          "error": "HTTPError: HTTP Error 429: Too Many Requests"
-        },
-        {
-          "endpoint": "https://jihulab.com/jyqhkd1/kai/-/raw/main/%E6%9C%BA%E7%BC%98%E5%B7%A7%E7%9B%92%E5%87%AF%EF%BF%BD%9...",
-          "attempt": 3,
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:05.399516+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:07.401972+00:00"
     },
     {
       "id": "backup-ha-ji-mi",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:12.251651+00:00",
-      "last_success_at": "2026-12-02T14:32:12.251651+00:00",
+      "checked_at": "2026-12-03T18:56:05.304270+00:00",
+      "last_success_at": "2026-12-03T18:56:05.304270+00:00",
       "configured_url": "https://17264.kstore.space/%E5%93%88%E5%9F%BA%E7%B1%B3.png",
       "used_endpoint": "https://17264.kstore.space/%E5%93%88%E5%9F%BA%E7%B1%B3.png",
       "used_fallback": false,
@@ -522,14 +510,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:06.408331+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:12.251651+00:00"
     },
     {
       "id": "backup-yingm-dm",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:13.275984+00:00",
-      "last_success_at": "2026-12-02T14:32:13.275984+00:00",
+      "checked_at": "2026-12-03T18:56:07.465594+00:00",
+      "last_success_at": "2026-12-03T18:56:07.465594+00:00",
       "configured_url": "https://www.yingm.cc/dm/dm.json",
       "used_endpoint": "https://www.yingm.cc/dm/dm.json",
       "used_fallback": false,
@@ -540,14 +528,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:07.074983+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:13.275984+00:00"
     },
     {
       "id": "backup-xing-wei",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:14.116406+00:00",
-      "last_success_at": "2026-12-02T14:32:14.116406+00:00",
+      "checked_at": "2026-12-03T18:56:08.534073+00:00",
+      "last_success_at": "2026-12-03T18:56:08.534073+00:00",
       "configured_url": "https://7337.kstore.vip/xw/%E6%B5%8B%E8%AF%95%E5%8B%BF%E4%BC%A0",
       "used_endpoint": "https://7337.kstore.vip/xw/%E6%B5%8B%E8%AF%95%E5%8B%BF%E4%BC%A0",
       "used_fallback": false,
@@ -558,14 +546,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:08.491813+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:14.116406+00:00"
     },
     {
       "id": "backup-gao-tian-liu-yun",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:15.102404+00:00",
-      "last_success_at": "2026-12-02T14:32:15.102404+00:00",
+      "checked_at": "2026-12-03T18:56:09.694997+00:00",
+      "last_success_at": "2026-12-03T18:56:09.694997+00:00",
       "configured_url": "https://gh-proxy.com/raw.githubusercontent.com/gaotianliuyun/gao/master/js.json",
       "used_endpoint": "https://gh-proxy.com/raw.githubusercontent.com/gaotianliuyun/gao/master/js.json",
       "used_fallback": false,
@@ -576,14 +564,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:09.227474+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:15.102404+00:00"
     },
     {
       "id": "backup-x4-children",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:15.286005+00:00",
-      "last_success_at": "2026-12-02T14:32:15.286005+00:00",
+      "checked_at": "2026-12-03T18:56:10.007629+00:00",
+      "last_success_at": "2026-12-03T18:56:10.007629+00:00",
       "configured_url": "https://0.wudaozhe.net/5/tv%E5%B0%91%E5%84%BF.json",
       "used_endpoint": "https://0.wudaozhe.net/5/tv%E5%B0%91%E5%84%BF.json",
       "used_fallback": false,
@@ -594,14 +582,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:09.353707+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:15.286005+00:00"
     },
     {
       "id": "tvboxorg-multi-subscription",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:15.476724+00:00",
-      "last_success_at": "2026-12-02T14:32:15.476724+00:00",
+      "checked_at": "2026-12-03T18:56:10.288023+00:00",
+      "last_success_at": "2026-12-03T18:56:10.288023+00:00",
       "configured_url": "https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/tvbox.json",
       "used_endpoint": "https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/tvbox.json",
       "used_fallback": false,
@@ -612,14 +600,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:09.644741+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:15.476724+00:00"
     },
     {
       "id": "zhuiju-xiao-he-zi-multi",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:15.542138+00:00",
-      "last_success_at": "2026-12-02T14:32:15.542138+00:00",
+      "checked_at": "2026-12-03T18:56:10.460366+00:00",
+      "last_success_at": "2026-12-03T18:56:10.460366+00:00",
       "configured_url": "http://xhztv.top/dc",
       "used_endpoint": "http://xhztv.top/dc",
       "used_fallback": false,
@@ -630,14 +618,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:09.769542+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:15.542138+00:00"
     },
     {
       "id": "zhuiju-shi-guang-multi",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:15.881226+00:00",
-      "last_success_at": "2026-12-02T14:32:15.881226+00:00",
+      "checked_at": "2026-12-03T18:56:11.001145+00:00",
+      "last_success_at": "2026-12-03T18:56:11.001145+00:00",
       "configured_url": "http://xmbjm.fh4u.org/dc.txt",
       "used_endpoint": "http://xmbjm.fh4u.org/dc.txt",
       "used_fallback": false,
@@ -648,14 +636,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:10.426897+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:15.881226+00:00"
     },
     {
       "id": "zhuiju-ting-hao-share-multi",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:17.222986+00:00",
-      "last_success_at": "2026-12-02T14:32:17.222986+00:00",
+      "checked_at": "2026-12-03T18:56:11.496235+00:00",
+      "last_success_at": "2026-12-03T18:56:11.496235+00:00",
       "configured_url": "http://ztha.top/TVBox/GYCK.json",
       "used_endpoint": "http://ztha.top/TVBox/GYCK.json",
       "used_fallback": false,
@@ -666,14 +654,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:10.945995+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:17.222986+00:00"
     },
     {
       "id": "noimank-multi-subscription",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:19.816716+00:00",
-      "last_success_at": "2026-12-02T14:32:19.816716+00:00",
+      "checked_at": "2026-12-03T18:56:14.011310+00:00",
+      "last_success_at": "2026-12-03T18:56:14.011310+00:00",
       "configured_url": "https://gitlab.com/noimank/tvbox/-/raw/main/tvboxmuti.json",
       "used_endpoint": "https://gitlab.com/noimank/tvbox/-/raw/main/tvboxmuti.json",
       "used_fallback": false,
@@ -684,14 +672,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:12.776431+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:19.816716+00:00"
     },
     {
       "id": "lightconer-multi-subscription",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:19.941720+00:00",
-      "last_success_at": "2026-12-02T14:32:19.941720+00:00",
+      "checked_at": "2026-12-03T18:56:14.364398+00:00",
+      "last_success_at": "2026-12-03T18:56:14.364398+00:00",
       "configured_url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/%E5%A4%9A%E4%BB%93%E8%AE%A2%E9%98%85...",
       "used_endpoint": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/%E5%A4%9A%E4%BB%93%E8%AE%A2%E9%98%85...",
       "used_fallback": false,
@@ -702,14 +690,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:12.882508+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:19.941720+00:00"
     },
     {
       "id": "free-tv-global-playlist",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:20.035072+00:00",
-      "last_success_at": "2026-12-02T14:32:20.035072+00:00",
+      "checked_at": "2026-12-03T18:56:14.514942+00:00",
+      "last_success_at": "2026-12-03T18:56:14.514942+00:00",
       "configured_url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
       "used_endpoint": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
       "used_fallback": false,
@@ -720,14 +708,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:12.996619+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:20.035072+00:00"
     },
     {
       "id": "iptv-org-global",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:20.135801+00:00",
-      "last_success_at": "2026-12-02T14:32:20.135801+00:00",
+      "checked_at": "2026-12-03T18:56:14.623659+00:00",
+      "last_success_at": "2026-12-03T18:56:14.623659+00:00",
       "configured_url": "https://iptv-org.github.io/iptv/index.m3u",
       "used_endpoint": "https://iptv-org.github.io/iptv/index.m3u",
       "used_fallback": false,
@@ -738,14 +726,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:13.092270+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:20.135801+00:00"
     },
     {
       "id": "iptv-org-china",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:20.265890+00:00",
-      "last_success_at": "2026-12-02T14:32:20.265890+00:00",
+      "checked_at": "2026-12-03T18:56:14.783330+00:00",
+      "last_success_at": "2026-12-03T18:56:14.783330+00:00",
       "configured_url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
       "used_endpoint": "https://iptv-org.github.io/iptv/countries/cn.m3u",
       "used_fallback": false,
@@ -756,14 +744,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:13.161669+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:20.265890+00:00"
     },
     {
       "id": "iptv-org-chinese-language",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:20.295474+00:00",
-      "last_success_at": "2026-12-02T14:32:20.295474+00:00",
+      "checked_at": "2026-12-03T18:56:14.822747+00:00",
+      "last_success_at": "2026-12-03T18:56:14.822747+00:00",
       "configured_url": "https://iptv-org.github.io/iptv/languages/zho.m3u",
       "used_endpoint": "https://iptv-org.github.io/iptv/languages/zho.m3u",
       "used_fallback": false,
@@ -774,14 +762,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:13.186490+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:20.295474+00:00"
     },
     {
       "id": "iptv-org-hong-kong",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:20.328143+00:00",
-      "last_success_at": "2026-12-02T14:32:20.328143+00:00",
+      "checked_at": "2026-12-03T18:56:14.903227+00:00",
+      "last_success_at": "2026-12-03T18:56:14.903227+00:00",
       "configured_url": "https://iptv-org.github.io/iptv/countries/hk.m3u",
       "used_endpoint": "https://iptv-org.github.io/iptv/countries/hk.m3u",
       "used_fallback": false,
@@ -792,14 +780,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:13.213442+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:20.328143+00:00"
     },
     {
       "id": "iptv-org-taiwan",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:20.364388+00:00",
-      "last_success_at": "2026-12-02T14:32:20.364388+00:00",
+      "checked_at": "2026-12-03T18:56:14.976042+00:00",
+      "last_success_at": "2026-12-03T18:56:14.976042+00:00",
       "configured_url": "https://iptv-org.github.io/iptv/countries/tw.m3u",
       "used_endpoint": "https://iptv-org.github.io/iptv/countries/tw.m3u",
       "used_fallback": false,
@@ -810,14 +798,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:13.303235+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:20.364388+00:00"
     },
     {
       "id": "iptv-org-macao",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:20.395772+00:00",
-      "last_success_at": "2026-12-02T14:32:20.395772+00:00",
+      "checked_at": "2026-12-03T18:56:15.062616+00:00",
+      "last_success_at": "2026-12-03T18:56:15.062616+00:00",
       "configured_url": "https://iptv-org.github.io/iptv/countries/mo.m3u",
       "used_endpoint": "https://iptv-org.github.io/iptv/countries/mo.m3u",
       "used_fallback": false,
@@ -828,14 +816,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:13.402690+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:20.395772+00:00"
     },
     {
       "id": "iptv-org-cantonese",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:20.423901+00:00",
-      "last_success_at": "2026-12-02T14:32:20.423901+00:00",
+      "checked_at": "2026-12-03T18:56:15.300936+00:00",
+      "last_success_at": "2026-12-03T18:56:15.300936+00:00",
       "configured_url": "https://iptv-org.github.io/iptv/languages/yue.m3u",
       "used_endpoint": "https://iptv-org.github.io/iptv/languages/yue.m3u",
       "used_fallback": false,
@@ -846,14 +834,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:13.570125+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:20.423901+00:00"
     },
     {
       "id": "iptv-org-kids-category",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:20.456736+00:00",
-      "last_success_at": "2026-12-02T14:32:20.456736+00:00",
+      "checked_at": "2026-12-03T18:56:15.365240+00:00",
+      "last_success_at": "2026-12-03T18:56:15.365240+00:00",
       "configured_url": "https://iptv-org.github.io/iptv/categories/kids.m3u",
       "used_endpoint": "https://iptv-org.github.io/iptv/categories/kids.m3u",
       "used_fallback": false,
@@ -864,14 +852,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:13.710214+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:20.456736+00:00"
     },
     {
       "id": "iptv-org-news-category",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:20.507656+00:00",
-      "last_success_at": "2026-12-02T14:32:20.507656+00:00",
+      "checked_at": "2026-12-03T18:56:15.474405+00:00",
+      "last_success_at": "2026-12-03T18:56:15.474405+00:00",
       "configured_url": "https://iptv-org.github.io/iptv/categories/news.m3u",
       "used_endpoint": "https://iptv-org.github.io/iptv/categories/news.m3u",
       "used_fallback": false,
@@ -882,14 +870,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:13.840888+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:20.507656+00:00"
     },
     {
       "id": "iptv-org-public-category",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:32:20.546674+00:00",
-      "last_success_at": "2026-12-02T14:32:20.546674+00:00",
+      "checked_at": "2026-12-03T18:56:15.700029+00:00",
+      "last_success_at": "2026-12-03T18:56:15.700029+00:00",
       "configured_url": "https://iptv-org.github.io/iptv/categories/public.m3u",
       "used_endpoint": "https://iptv-org.github.io/iptv/categories/public.m3u",
       "used_fallback": false,
@@ -900,44 +888,31 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:29:13.996276+00:00"
+      "previous_last_success_at": "2026-12-02T14:32:20.546674+00:00"
     },
     {
       "id": "zhuiju-vma-iptv-source",
-      "status": "failed",
-      "stale": true,
-      "checked_at": "2026-12-02T14:32:20.588295+00:00",
-      "last_success_at": "2026-11-29T14:26:45.460642+00:00",
+      "status": "ok",
+      "stale": false,
+      "checked_at": "2026-12-03T18:56:15.770692+00:00",
+      "last_success_at": "2026-12-03T18:56:15.770692+00:00",
       "configured_url": "https://pan.vma.cc/down.php/f83b92a24d61858666f13c5db938a292.txt",
-      "used_endpoint": null,
+      "used_endpoint": "https://pan.vma.cc/down.php/f83b92a24d61858666f13c5db938a292.txt",
       "used_fallback": false,
       "attempts": [
         {
           "endpoint": "https://pan.vma.cc/down.php/f83b92a24d61858666f13c5db938a292.txt",
           "attempt": 1,
-          "result": "failed",
-          "error": "ValueError: URL hostname did not resolve to a safe public address"
-        },
-        {
-          "endpoint": "https://pan.vma.cc/down.php/f83b92a24d61858666f13c5db938a292.txt",
-          "attempt": 2,
-          "result": "failed",
-          "error": "ValueError: URL hostname did not resolve to a safe public address"
-        },
-        {
-          "endpoint": "https://pan.vma.cc/down.php/f83b92a24d61858666f13c5db938a292.txt",
-          "attempt": 3,
-          "result": "failed",
-          "error": "ValueError: URL hostname did not resolve to a safe public address"
+          "result": "ok"
         }
       ],
-      "error": "https://pan.vma.cc/down.php/f83b92a24d61858666f13c5db938a292.txt: ValueError: URL hostname did not resolve to a safe public address"
+      "previous_last_success_at": "2026-11-29T14:26:45.460642+00:00"
     },
     {
       "id": "zhuiju-fan-tai-ying-iptv",
       "status": "failed",
       "stale": true,
-      "checked_at": "2026-12-02T14:32:56.873134+00:00",
+      "checked_at": "2026-12-03T18:56:18.649804+00:00",
       "last_success_at": "2026-11-23T16:14:15.116179+00:00",
       "configured_url": "http://www.xn--sss604efuw.cc/tv",
       "used_endpoint": null,
@@ -968,7 +943,7 @@
       "id": "zhuiju-fei-mao-iptv",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:33:01.447382+00:00",
+      "checked_at": "2026-12-03T18:56:23.110898+00:00",
       "last_success_at": null,
       "configured_url": "http://xn--z7x900a.net/tv",
       "used_endpoint": null,
@@ -999,8 +974,8 @@
       "id": "zhuiju-iptv-cqshushu-com-31",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:33:07.382193+00:00",
-      "last_success_at": "2026-12-02T14:33:07.382193+00:00",
+      "checked_at": "2026-12-03T18:56:28.810071+00:00",
+      "last_success_at": "2026-12-03T18:56:28.810071+00:00",
       "configured_url": "https://iptv.cqshushu.com/",
       "used_endpoint": "https://iptv.cqshushu.com/",
       "used_fallback": false,
@@ -1011,14 +986,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:00.616326+00:00"
+      "previous_last_success_at": "2026-12-02T14:33:07.382193+00:00"
     },
     {
       "id": "backup-clun-iptv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:33:08.065145+00:00",
-      "last_success_at": "2026-12-02T14:33:08.065145+00:00",
+      "checked_at": "2026-12-03T18:56:29.460179+00:00",
+      "last_success_at": "2026-12-03T18:56:29.460179+00:00",
       "configured_url": "https://clun.top/lib/iptv.m3u",
       "used_endpoint": "https://clun.top/lib/iptv.m3u",
       "used_fallback": false,
@@ -1029,14 +1004,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:01.093957+00:00"
+      "previous_last_success_at": "2026-12-02T14:33:08.065145+00:00"
     },
     {
       "id": "backup-ottiptv-huyayu",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:33:08.309197+00:00",
-      "last_success_at": "2026-12-02T14:33:08.309197+00:00",
+      "checked_at": "2026-12-03T18:56:30.001650+00:00",
+      "last_success_at": "2026-12-03T18:56:30.001650+00:00",
       "configured_url": "https://sub.ottiptv.cc/huyayqk.m3u",
       "used_endpoint": "https://sub.ottiptv.cc/huyayqk.m3u",
       "used_fallback": false,
@@ -1047,14 +1022,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:01.455952+00:00"
+      "previous_last_success_at": "2026-12-02T14:33:08.309197+00:00"
     },
     {
       "id": "backup-ottiptv-douyu",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:33:09.374751+00:00",
-      "last_success_at": "2026-12-02T14:33:09.374751+00:00",
+      "checked_at": "2026-12-03T18:56:31.205332+00:00",
+      "last_success_at": "2026-12-03T18:56:31.205332+00:00",
       "configured_url": "https://sub.ottiptv.cc/douyuyqk.m3u",
       "used_endpoint": "https://sub.ottiptv.cc/douyuyqk.m3u",
       "used_fallback": false,
@@ -1065,14 +1040,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:01.894224+00:00"
+      "previous_last_success_at": "2026-12-02T14:33:09.374751+00:00"
     },
     {
       "id": "backup-ottiptv-bili",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:33:10.556842+00:00",
-      "last_success_at": "2026-12-02T14:33:10.556842+00:00",
+      "checked_at": "2026-12-03T18:56:32.478905+00:00",
+      "last_success_at": "2026-12-03T18:56:32.478905+00:00",
       "configured_url": "https://sub.ottiptv.cc/bililive.m3u",
       "used_endpoint": "https://sub.ottiptv.cc/bililive.m3u",
       "used_fallback": false,
@@ -1083,14 +1058,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:02.199288+00:00"
+      "previous_last_success_at": "2026-12-02T14:33:10.556842+00:00"
     },
     {
       "id": "backup-ottiptv-yy",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:33:11.476243+00:00",
-      "last_success_at": "2026-12-02T14:33:11.476243+00:00",
+      "checked_at": "2026-12-03T18:56:33.523987+00:00",
+      "last_success_at": "2026-12-03T18:56:33.523987+00:00",
       "configured_url": "https://sub.ottiptv.cc/yylunbo.m3u",
       "used_endpoint": "https://sub.ottiptv.cc/yylunbo.m3u",
       "used_fallback": false,
@@ -1101,14 +1076,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:02.483847+00:00"
+      "previous_last_success_at": "2026-12-02T14:33:11.476243+00:00"
     },
     {
       "id": "backup-ottiptv-mgtv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:33:12.322755+00:00",
-      "last_success_at": "2026-12-02T14:33:12.322755+00:00",
+      "checked_at": "2026-12-03T18:56:34.439125+00:00",
+      "last_success_at": "2026-12-03T18:56:34.439125+00:00",
       "configured_url": "https://mgtv.ottiptv.cc/mglist.m3u",
       "used_endpoint": "https://mgtv.ottiptv.cc/mglist.m3u",
       "used_fallback": false,
@@ -1119,14 +1094,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:02.767258+00:00"
+      "previous_last_success_at": "2026-12-02T14:33:12.322755+00:00"
     },
     {
       "id": "backup-kimentanm-aptv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:33:13.575557+00:00",
-      "last_success_at": "2026-12-02T14:33:13.575557+00:00",
+      "checked_at": "2026-12-03T18:56:35.845885+00:00",
+      "last_success_at": "2026-12-03T18:56:35.845885+00:00",
       "configured_url": "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
       "used_endpoint": "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
       "used_fallback": false,
@@ -1137,14 +1112,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:03.763570+00:00"
+      "previous_last_success_at": "2026-12-02T14:33:13.575557+00:00"
     },
     {
       "id": "backup-suxuang-ipv4",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:33:13.633008+00:00",
-      "last_success_at": "2026-12-02T14:33:13.633008+00:00",
+      "checked_at": "2026-12-03T18:56:35.981239+00:00",
+      "last_success_at": "2026-12-03T18:56:35.981239+00:00",
       "configured_url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
       "used_endpoint": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
       "used_fallback": false,
@@ -1155,14 +1130,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:03.787310+00:00"
+      "previous_last_success_at": "2026-12-02T14:33:13.633008+00:00"
     },
     {
       "id": "backup-guovin-iptv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:33:13.723417+00:00",
-      "last_success_at": "2026-12-02T14:33:13.723417+00:00",
+      "checked_at": "2026-12-03T18:56:36.115074+00:00",
+      "last_success_at": "2026-12-03T18:56:36.115074+00:00",
       "configured_url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
       "used_endpoint": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
       "used_fallback": false,
@@ -1173,14 +1148,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:03.887561+00:00"
+      "previous_last_success_at": "2026-12-02T14:33:13.723417+00:00"
     },
     {
       "id": "backup-mlzlzj-tv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:33:13.825583+00:00",
-      "last_success_at": "2026-12-02T14:33:13.825583+00:00",
+      "checked_at": "2026-12-03T18:56:36.261037+00:00",
+      "last_success_at": "2026-12-03T18:56:36.261037+00:00",
       "configured_url": "https://raw.githubusercontent.com/mlzlzj/TV/main/output/result.m3u",
       "used_endpoint": "https://raw.githubusercontent.com/mlzlzj/TV/main/output/result.m3u",
       "used_fallback": false,
@@ -1191,14 +1166,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:03.995226+00:00"
+      "previous_last_success_at": "2026-12-02T14:33:13.825583+00:00"
     },
     {
       "id": "backup-gambiarras-legal",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:33:13.959383+00:00",
-      "last_success_at": "2026-12-02T14:33:13.959383+00:00",
+      "checked_at": "2026-12-03T18:56:36.542090+00:00",
+      "last_success_at": "2026-12-03T18:56:36.542090+00:00",
       "configured_url": "https://raw.githubusercontent.com/gambiarras/legal-iptv/refs/heads/main/playlist.m3u",
       "used_endpoint": "https://raw.githubusercontent.com/gambiarras/legal-iptv/refs/heads/main/playlist.m3u",
       "used_fallback": false,
@@ -1209,14 +1184,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:04.191454+00:00"
+      "previous_last_success_at": "2026-12-02T14:33:13.959383+00:00"
     },
     {
       "id": "backup-wirili-iptv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:33:14.103366+00:00",
-      "last_success_at": "2026-12-02T14:33:14.103366+00:00",
+      "checked_at": "2026-12-03T18:56:36.697151+00:00",
+      "last_success_at": "2026-12-03T18:56:36.697151+00:00",
       "configured_url": "https://gh-proxy.org/https://raw.githubusercontent.com/Wirili/IPTV/main/live.txt",
       "used_endpoint": "https://gh-proxy.org/https://raw.githubusercontent.com/Wirili/IPTV/main/live.txt",
       "used_fallback": false,
@@ -1227,14 +1202,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:04.354971+00:00"
+      "previous_last_success_at": "2026-12-02T14:33:14.103366+00:00"
     },
     {
       "id": "backup-supprise-tvbox-live",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:33:14.597688+00:00",
-      "last_success_at": "2026-12-02T14:33:14.597688+00:00",
+      "checked_at": "2026-12-03T18:56:37.077695+00:00",
+      "last_success_at": "2026-12-03T18:56:37.077695+00:00",
       "configured_url": "https://gh-proxy.org/raw.githubusercontent.com/Supprise0901/TVBox_live/main/live.txt",
       "used_endpoint": "https://gh-proxy.org/raw.githubusercontent.com/Supprise0901/TVBox_live/main/live.txt",
       "used_fallback": false,
@@ -1245,14 +1220,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:04.459030+00:00"
+      "previous_last_success_at": "2026-12-02T14:33:14.597688+00:00"
     },
     {
       "id": "backup-youhun-zb",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:33:14.912449+00:00",
-      "last_success_at": "2026-12-02T14:33:14.912449+00:00",
+      "checked_at": "2026-12-03T18:56:37.399891+00:00",
+      "last_success_at": "2026-12-03T18:56:37.399891+00:00",
       "configured_url": "https://www.iyouhun.com/tv/zb",
       "used_endpoint": "https://www.iyouhun.com/tv/zb",
       "used_fallback": false,
@@ -1263,14 +1238,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:04.639575+00:00"
+      "previous_last_success_at": "2026-12-02T14:33:14.912449+00:00"
     },
     {
       "id": "backup-yang-gather",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:33:32.384467+00:00",
-      "last_success_at": "2026-12-02T14:33:32.384467+00:00",
+      "checked_at": "2026-12-03T18:56:40.839100+00:00",
+      "last_success_at": "2026-12-03T18:56:40.839100+00:00",
       "configured_url": "https://gh-proxy.org/https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u",
       "used_endpoint": "https://gh-proxy.org/https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u",
       "used_fallback": false,
@@ -1281,14 +1256,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:15.233169+00:00"
+      "previous_last_success_at": "2026-12-02T14:33:32.384467+00:00"
     },
     {
       "id": "backup-yoursmile-live",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:33:32.705124+00:00",
-      "last_success_at": "2026-12-02T14:33:32.705124+00:00",
+      "checked_at": "2026-12-03T18:56:41.089909+00:00",
+      "last_success_at": "2026-12-03T18:56:41.089909+00:00",
       "configured_url": "https://gh-proxy.com/https://raw.githubusercontent.com/yoursmile66/TVBox/main/live.txt",
       "used_endpoint": "https://gh-proxy.com/https://raw.githubusercontent.com/yoursmile66/TVBox/main/live.txt",
       "used_fallback": false,
@@ -1299,14 +1274,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:15.356966+00:00"
+      "previous_last_success_at": "2026-12-02T14:33:32.705124+00:00"
     },
     {
       "id": "backup-zhoujck-ext-mobile",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:33:32.889461+00:00",
-      "last_success_at": "2026-12-02T14:33:32.889461+00:00",
+      "checked_at": "2026-12-03T18:56:41.437798+00:00",
+      "last_success_at": "2026-12-03T18:56:41.437798+00:00",
       "configured_url": "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/ext/%E7%A7%BB%E5%8A%A8",
       "used_endpoint": "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/ext/%E7%A7%BB%E5%8A%A8",
       "used_fallback": false,
@@ -1317,14 +1292,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:15.522715+00:00"
+      "previous_last_success_at": "2026-12-02T14:33:32.889461+00:00"
     },
     {
       "id": "backup-zhoujck-ext-unicom",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:33:33.056729+00:00",
-      "last_success_at": "2026-12-02T14:33:33.056729+00:00",
+      "checked_at": "2026-12-03T18:56:41.632062+00:00",
+      "last_success_at": "2026-12-03T18:56:41.632062+00:00",
       "configured_url": "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/ext/%E8%81%94%E9%80%9A",
       "used_endpoint": "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/ext/%E8%81%94%E9%80%9A",
       "used_fallback": false,
@@ -1335,14 +1310,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:15.816617+00:00"
+      "previous_last_success_at": "2026-12-02T14:33:33.056729+00:00"
     },
     {
       "id": "backup-zhoujck-ext-live",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:33:33.309397+00:00",
-      "last_success_at": "2026-12-02T14:33:33.309397+00:00",
+      "checked_at": "2026-12-03T18:56:41.921306+00:00",
+      "last_success_at": "2026-12-03T18:56:41.921306+00:00",
       "configured_url": "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/ext/live.txt",
       "used_endpoint": "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/ext/live.txt",
       "used_fallback": false,
@@ -1353,14 +1328,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:16.028274+00:00"
+      "previous_last_success_at": "2026-12-02T14:33:33.309397+00:00"
     },
     {
       "id": "backup-wangziduoqing-zb",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:33:33.523901+00:00",
-      "last_success_at": "2026-12-02T14:33:33.523901+00:00",
+      "checked_at": "2026-12-03T18:56:42.132051+00:00",
+      "last_success_at": "2026-12-03T18:56:42.132051+00:00",
       "configured_url": "http://wangziduoqing.com/yuan/zb.txt",
       "used_endpoint": "http://wangziduoqing.com/yuan/zb.txt",
       "used_fallback": false,
@@ -1371,14 +1346,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:16.191964+00:00"
+      "previous_last_success_at": "2026-12-02T14:33:33.523901+00:00"
     },
     {
       "id": "backup-vinkerq-iptv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:35:40.191417+00:00",
-      "last_success_at": "2026-12-02T14:35:40.191417+00:00",
+      "checked_at": "2026-12-03T18:56:55.133350+00:00",
+      "last_success_at": "2026-12-03T18:56:55.133350+00:00",
       "configured_url": "https://gh-proxy.org/raw.githubusercontent.com/vinkerq/iptv-api/refs/heads/master/iptv.txt",
       "used_endpoint": "https://gh-proxy.org/raw.githubusercontent.com/vinkerq/iptv-api/refs/heads/master/iptv.txt",
       "used_fallback": false,
@@ -1389,14 +1364,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:41.946037+00:00"
+      "previous_last_success_at": "2026-12-02T14:35:40.191417+00:00"
     },
     {
       "id": "backup-tv-iptv-php",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:35:40.782961+00:00",
-      "last_success_at": "2026-12-02T14:35:40.782961+00:00",
+      "checked_at": "2026-12-03T18:56:55.372315+00:00",
+      "last_success_at": "2026-12-03T18:56:55.372315+00:00",
       "configured_url": "http://193.123.86.190:14888/TV/iptv.php",
       "used_endpoint": "http://193.123.86.190:14888/TV/iptv.php",
       "used_fallback": false,
@@ -1407,14 +1382,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:42.033654+00:00"
+      "previous_last_success_at": "2026-12-02T14:35:40.782961+00:00"
     },
     {
       "id": "backup-fanmingming-ipv6",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:35:41.313959+00:00",
-      "last_success_at": "2026-12-02T14:35:41.313959+00:00",
+      "checked_at": "2026-12-03T18:56:55.929290+00:00",
+      "last_success_at": "2026-12-03T18:56:55.929290+00:00",
       "configured_url": "https://ztha.top/TVBox/lib/3d75a78a0fc7ede372c03598d6d10367.m3u",
       "used_endpoint": "https://ztha.top/TVBox/lib/3d75a78a0fc7ede372c03598d6d10367.m3u",
       "used_fallback": false,
@@ -1425,45 +1400,32 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:42.706006+00:00"
+      "previous_last_success_at": "2026-12-02T14:35:41.313959+00:00"
     },
     {
       "id": "backup-eastscreen-migu",
-      "status": "failed",
-      "stale": true,
-      "checked_at": "2026-12-02T14:35:45.741420+00:00",
-      "last_success_at": "2026-11-29T23:16:15.169160+00:00",
+      "status": "ok",
+      "stale": false,
+      "checked_at": "2026-12-03T18:56:57.804035+00:00",
+      "last_success_at": "2026-12-03T18:56:57.804035+00:00",
       "configured_url": "https://eastscreen.tv/iptvlist.php?token=%5BREDACTED%5D",
-      "used_endpoint": null,
+      "used_endpoint": "https://eastscreen.tv/iptvlist.php?token=%5BREDACTED%5D",
       "used_fallback": false,
       "attempts": [
         {
           "endpoint": "https://eastscreen.tv/iptvlist.php?token=%5BREDACTED%5D",
           "attempt": 1,
-          "result": "failed",
-          "error": "HTTPError: HTTP Error 500: Internal Server Error"
-        },
-        {
-          "endpoint": "https://eastscreen.tv/iptvlist.php?token=%5BREDACTED%5D",
-          "attempt": 2,
-          "result": "failed",
-          "error": "HTTPError: HTTP Error 500: Internal Server Error"
-        },
-        {
-          "endpoint": "https://eastscreen.tv/iptvlist.php?token=%5BREDACTED%5D",
-          "attempt": 3,
-          "result": "failed",
-          "error": "HTTPError: HTTP Error 500: Internal Server Error"
+          "result": "ok"
         }
       ],
-      "error": "https://eastscreen.tv/iptvlist.php?token=%5BREDACTED%5D: HTTPError: HTTP Error 500: Internal Server Error"
+      "previous_last_success_at": "2026-11-29T23:16:15.169160+00:00"
     },
     {
       "id": "backup-kulao-iptv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:35:49.754713+00:00",
-      "last_success_at": "2026-12-02T14:35:49.754713+00:00",
+      "checked_at": "2026-12-03T18:57:01.180538+00:00",
+      "last_success_at": "2026-12-03T18:57:01.180538+00:00",
       "configured_url": "https://iptv.445569.xyz/live.m3u",
       "used_endpoint": "https://iptv.445569.xyz/live.m3u",
       "used_fallback": false,
@@ -1474,14 +1436,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:47.864382+00:00"
+      "previous_last_success_at": "2026-12-02T14:35:49.754713+00:00"
     },
     {
       "id": "backup-kulao-sports",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:35:57.682240+00:00",
-      "last_success_at": "2026-12-02T14:35:57.682240+00:00",
+      "checked_at": "2026-12-03T18:57:06.424938+00:00",
+      "last_success_at": "2026-12-03T18:57:06.424938+00:00",
       "configured_url": "https://jsnzkpg.de5.net/all.m3u",
       "used_endpoint": "https://jsnzkpg.de5.net/all.m3u",
       "used_fallback": false,
@@ -1492,14 +1454,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:52.063914+00:00"
+      "previous_last_success_at": "2026-12-02T14:35:57.682240+00:00"
     },
     {
       "id": "backup-xiaoma-live",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:04.868935+00:00",
-      "last_success_at": "2026-12-02T14:36:04.868935+00:00",
+      "checked_at": "2026-12-03T18:57:09.040560+00:00",
+      "last_success_at": "2026-12-03T18:57:09.040560+00:00",
       "configured_url": "https://szyyds.cn/tv/live/x.txt",
       "used_endpoint": "https://szyyds.cn/tv/live/x.txt",
       "used_fallback": false,
@@ -1510,14 +1472,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:30:56.937412+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:04.868935+00:00"
     },
     {
       "id": "backup-xhz-live",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:08.606853+00:00",
-      "last_success_at": "2026-12-02T14:36:08.606853+00:00",
+      "checked_at": "2026-12-03T18:57:11.127495+00:00",
+      "last_success_at": "2026-12-03T18:57:11.127495+00:00",
       "configured_url": "http://xhztv.top/xhz/live.txt",
       "used_endpoint": "http://xhztv.top/xhz/live.txt",
       "used_fallback": false,
@@ -1528,14 +1490,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:31:49.055012+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:08.606853+00:00"
     },
     {
       "id": "backup-chuqiuyu-list",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:09.040632+00:00",
-      "last_success_at": "2026-12-02T14:36:09.040632+00:00",
+      "checked_at": "2026-12-03T18:57:11.624070+00:00",
+      "last_success_at": "2026-12-03T18:57:11.624070+00:00",
       "configured_url": "https://gh-proxy.com/raw.githubusercontent.com/gaotianliuyun/gao/master/list.txt",
       "used_endpoint": "https://gh-proxy.com/raw.githubusercontent.com/gaotianliuyun/gao/master/list.txt",
       "used_fallback": false,
@@ -1546,33 +1508,32 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:31:49.487962+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:09.040632+00:00"
     },
     {
       "id": "backup-shandong-difang",
-      "status": "failed",
-      "stale": true,
-      "checked_at": "2026-12-02T14:36:09.262315+00:00",
-      "last_success_at": "2026-12-01T12:31:49.628576+00:00",
+      "status": "ok",
+      "stale": false,
+      "checked_at": "2026-12-03T18:57:11.884044+00:00",
+      "last_success_at": "2026-12-03T18:57:11.884044+00:00",
       "configured_url": "https://sd.shandong.bbroot.com/xk/zb.txt",
-      "used_endpoint": null,
+      "used_endpoint": "https://sd.shandong.bbroot.com/xk/zb.txt",
       "used_fallback": false,
       "attempts": [
         {
           "endpoint": "https://sd.shandong.bbroot.com/xk/zb.txt",
           "attempt": 1,
-          "result": "failed",
-          "error": "HTTPError: HTTP Error 403: Forbidden"
+          "result": "ok"
         }
       ],
-      "error": "https://sd.shandong.bbroot.com/xk/zb.txt: HTTPError: HTTP Error 403: Forbidden"
+      "previous_last_success_at": "2026-12-01T12:31:49.628576+00:00"
     },
     {
       "id": "backup-yifa-tv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:10.876965+00:00",
-      "last_success_at": "2026-12-02T14:36:10.876965+00:00",
+      "checked_at": "2026-12-03T18:57:14.159533+00:00",
+      "last_success_at": "2026-12-03T18:57:14.159533+00:00",
       "configured_url": "https://445569.pages.dev/https://raw.githubusercontent.com/fafa002/yf2025/refs/heads/main/yiyifafa.txt",
       "used_endpoint": "https://445569.pages.dev/https://raw.githubusercontent.com/fafa002/yf2025/refs/heads/main/yiyifafa.txt",
       "used_fallback": false,
@@ -1583,14 +1544,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:31:53.610448+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:10.876965+00:00"
     },
     {
       "id": "backup-huashi-tv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:11.159587+00:00",
-      "last_success_at": "2026-12-02T14:36:11.159587+00:00",
+      "checked_at": "2026-12-03T18:57:14.543790+00:00",
+      "last_success_at": "2026-12-03T18:57:14.543790+00:00",
       "configured_url": "https://445569.pages.dev/https://raw.githubusercontent.com/swhtv/111/refs/heads/main/%E5%8D%8E%EF%BF%BD%...",
       "used_endpoint": "https://445569.pages.dev/https://raw.githubusercontent.com/swhtv/111/refs/heads/main/%E5%8D%8E%EF%BF%BD%...",
       "used_fallback": false,
@@ -1601,14 +1562,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:31:53.718712+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:11.159587+00:00"
     },
     {
       "id": "backup-ppv-sports",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:11.334485+00:00",
-      "last_success_at": "2026-12-02T14:36:11.334485+00:00",
+      "checked_at": "2026-12-03T18:57:14.787205+00:00",
+      "last_success_at": "2026-12-03T18:57:14.787205+00:00",
       "configured_url": "https://jsnzkpg4.pages.dev/https://www.korice.eu.org/ppv_m3u.php",
       "used_endpoint": "https://jsnzkpg4.pages.dev/https://www.korice.eu.org/ppv_m3u.php",
       "used_fallback": false,
@@ -1619,13 +1580,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:31:53.853716+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:11.334485+00:00"
     },
     {
       "id": "backup-panda-kr",
       "status": "failed",
       "stale": true,
-      "checked_at": "2026-12-02T14:36:11.884170+00:00",
+      "checked_at": "2026-12-03T18:57:15.092915+00:00",
       "last_success_at": "2026-12-01T08:39:42.120221+00:00",
       "configured_url": "https://jsnzkpg4.pages.dev/https://xiongmao.caonizuzong.indevs.in/all.m3u",
       "used_endpoint": null,
@@ -1635,23 +1596,17 @@
           "endpoint": "https://jsnzkpg4.pages.dev/https://xiongmao.caonizuzong.indevs.in/all.m3u",
           "attempt": 1,
           "result": "failed",
-          "error": "TimeoutError: The read operation timed out"
-        },
-        {
-          "endpoint": "https://jsnzkpg4.pages.dev/https://xiongmao.caonizuzong.indevs.in/all.m3u",
-          "attempt": 2,
-          "result": "failed",
-          "error": "HTTPError: HTTP Error 530: <none>"
+          "error": "HTTPError: HTTP Error 403: Forbidden"
         }
       ],
-      "error": "https://jsnzkpg4.pages.dev/https://xiongmao.caonizuzong.indevs.in/all.m3u: HTTPError: HTTP Error 530: <none>"
+      "error": "https://jsnzkpg4.pages.dev/https://xiongmao.caonizuzong.indevs.in/all.m3u: HTTPError: HTTP Error 403: Forbidden"
     },
     {
       "id": "backup-wula-tv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:31.008434+00:00",
-      "last_success_at": "2026-12-02T14:36:31.008434+00:00",
+      "checked_at": "2026-12-03T18:57:23.908498+00:00",
+      "last_success_at": "2026-12-03T18:57:23.908498+00:00",
       "configured_url": "https://jsnzkpg4.pages.dev/https://ilook.epg.one/5CM5SY98BF24PL/2",
       "used_endpoint": "https://jsnzkpg4.pages.dev/https://ilook.epg.one/5CM5SY98BF24PL/2",
       "used_fallback": false,
@@ -1662,14 +1617,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:08.913963+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:31.008434+00:00"
     },
     {
       "id": "live-zhi35-iptv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:31.967194+00:00",
-      "last_success_at": "2026-12-02T14:36:31.967194+00:00",
+      "checked_at": "2026-12-03T18:57:25.553311+00:00",
+      "last_success_at": "2026-12-03T18:57:25.553311+00:00",
       "configured_url": "https://raw.githubusercontent.com/zhi35/iptv/master/iptv.m3u",
       "used_endpoint": "https://raw.githubusercontent.com/zhi35/iptv/master/iptv.m3u",
       "used_fallback": false,
@@ -1680,14 +1635,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:10.441589+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:31.967194+00:00"
     },
     {
       "id": "live-vbskycn-iptv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:32.038641+00:00",
-      "last_success_at": "2026-12-02T14:36:32.038641+00:00",
+      "checked_at": "2026-12-03T18:57:25.609980+00:00",
+      "last_success_at": "2026-12-03T18:57:25.609980+00:00",
       "configured_url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
       "used_endpoint": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
       "used_fallback": false,
@@ -1698,14 +1653,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:10.564413+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:32.038641+00:00"
     },
     {
       "id": "live-hujingguang-chinaiptv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:32.068460+00:00",
-      "last_success_at": "2026-12-02T14:36:32.068460+00:00",
+      "checked_at": "2026-12-03T18:57:25.749283+00:00",
+      "last_success_at": "2026-12-03T18:57:25.749283+00:00",
       "configured_url": "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8",
       "used_endpoint": "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8",
       "used_fallback": false,
@@ -1716,14 +1671,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:10.641275+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:32.068460+00:00"
     },
     {
       "id": "live-zwc456baby-iptv-alive",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:32.092272+00:00",
-      "last_success_at": "2026-12-02T14:36:32.092272+00:00",
+      "checked_at": "2026-12-03T18:57:25.900196+00:00",
+      "last_success_at": "2026-12-03T18:57:25.900196+00:00",
       "configured_url": "https://raw.githubusercontent.com/zwc456baby/iptv_alive/master/live.m3u",
       "used_endpoint": "https://raw.githubusercontent.com/zwc456baby/iptv_alive/master/live.m3u",
       "used_fallback": false,
@@ -1734,14 +1689,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:10.714628+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:32.092272+00:00"
     },
     {
       "id": "live-ccsh-iptv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:32.175313+00:00",
-      "last_success_at": "2026-12-02T14:36:32.175313+00:00",
+      "checked_at": "2026-12-03T18:57:26.004036+00:00",
+      "last_success_at": "2026-12-03T18:57:26.004036+00:00",
       "configured_url": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
       "used_endpoint": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
       "used_fallback": false,
@@ -1752,14 +1707,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:10.814631+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:32.175313+00:00"
     },
     {
       "id": "suzukua-xmltv-epg",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:32.291857+00:00",
-      "last_success_at": "2026-12-02T14:36:32.291857+00:00",
+      "checked_at": "2026-12-03T18:57:26.253141+00:00",
+      "last_success_at": "2026-12-03T18:57:26.253141+00:00",
       "configured_url": "https://epg.zsdc.eu.org/t.xml",
       "used_endpoint": "https://epg.zsdc.eu.org/t.xml",
       "used_fallback": false,
@@ -1770,14 +1725,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:10.928362+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:32.291857+00:00"
     },
     {
       "id": "epg-pw-china-xmltv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:32.818285+00:00",
-      "last_success_at": "2026-12-02T14:36:32.818285+00:00",
+      "checked_at": "2026-12-03T18:57:26.865916+00:00",
+      "last_success_at": "2026-12-03T18:57:26.865916+00:00",
       "configured_url": "https://epg.pw/xmltv/epg_CN.xml",
       "used_endpoint": "https://epg.pw/xmltv/epg_CN.xml",
       "used_fallback": false,
@@ -1788,13 +1743,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:11.798606+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:32.818285+00:00"
     },
     {
       "id": "epg-pw-hong-kong-xmltv",
       "status": "failed",
       "stale": true,
-      "checked_at": "2026-12-02T14:36:33.664445+00:00",
+      "checked_at": "2026-12-03T18:57:27.578281+00:00",
       "last_success_at": "2026-12-01T12:32:12.173299+00:00",
       "configured_url": "https://epg.pw/xmltv/epg_HK.xml",
       "used_endpoint": null,
@@ -1804,29 +1759,29 @@
           "endpoint": "https://epg.pw/xmltv/epg_HK.xml",
           "attempt": 1,
           "result": "failed",
-          "error": "ParseError: not well-formed (invalid token): line 35447, column 52"
+          "error": "ParseError: not well-formed (invalid token): line 35379, column 52"
         },
         {
           "endpoint": "https://epg.pw/xmltv/epg_HK.xml",
           "attempt": 2,
           "result": "failed",
-          "error": "ParseError: not well-formed (invalid token): line 35447, column 52"
+          "error": "ParseError: not well-formed (invalid token): line 35379, column 52"
         },
         {
           "endpoint": "https://epg.pw/xmltv/epg_HK.xml",
           "attempt": 3,
           "result": "failed",
-          "error": "ParseError: not well-formed (invalid token): line 35447, column 52"
+          "error": "ParseError: not well-formed (invalid token): line 35379, column 52"
         }
       ],
-      "error": "https://epg.pw/xmltv/epg_HK.xml: ParseError: not well-formed (invalid token): line 35447, column 52"
+      "error": "https://epg.pw/xmltv/epg_HK.xml: ParseError: not well-formed (invalid token): line 35379, column 52"
     },
     {
       "id": "iptv-org-channel-logo-library",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:38.068206+00:00",
-      "last_success_at": "2026-12-02T14:36:38.068206+00:00",
+      "checked_at": "2026-12-03T18:57:32.154928+00:00",
+      "last_success_at": "2026-12-03T18:57:32.154928+00:00",
       "configured_url": "https://iptv-org.github.io/api/logos.json",
       "used_endpoint": "https://iptv-org.github.io/api/logos.json",
       "used_fallback": false,
@@ -1837,14 +1792,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:12.846900+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:38.068206+00:00"
     },
     {
       "id": "zhuiju-moontvplus",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:38.394622+00:00",
-      "last_success_at": "2026-12-02T14:36:38.394622+00:00",
+      "checked_at": "2026-12-03T18:57:32.745486+00:00",
+      "last_success_at": "2026-12-03T18:57:32.745486+00:00",
       "configured_url": "https://github.com/mtvpls/MoonTVPlus",
       "used_endpoint": "https://github.com/mtvpls/MoonTVPlus",
       "used_fallback": false,
@@ -1855,14 +1810,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:13.137938+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:38.394622+00:00"
     },
     {
       "id": "zhuiju-zyfun",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:38.944869+00:00",
-      "last_success_at": "2026-12-02T14:36:38.944869+00:00",
+      "checked_at": "2026-12-03T18:57:33.520938+00:00",
+      "last_success_at": "2026-12-03T18:57:33.520938+00:00",
       "configured_url": "https://github.com/Hiram-Wong/zyfun",
       "used_endpoint": "https://github.com/Hiram-Wong/zyfun",
       "used_fallback": false,
@@ -1873,14 +1828,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:13.605794+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:38.944869+00:00"
     },
     {
       "id": "zhuiju-pansou",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:39.627560+00:00",
-      "last_success_at": "2026-12-02T14:36:39.627560+00:00",
+      "checked_at": "2026-12-03T18:57:34.275194+00:00",
+      "last_success_at": "2026-12-03T18:57:34.275194+00:00",
       "configured_url": "https://github.com/fish2018/pansou",
       "used_endpoint": "https://github.com/fish2018/pansou",
       "used_fallback": false,
@@ -1891,14 +1846,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:14.157207+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:39.627560+00:00"
     },
     {
       "id": "zhuiju-cloudsaver",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:40.233612+00:00",
-      "last_success_at": "2026-12-02T14:36:40.233612+00:00",
+      "checked_at": "2026-12-03T18:57:34.916988+00:00",
+      "last_success_at": "2026-12-03T18:57:34.916988+00:00",
       "configured_url": "https://github.com/jiangrui1994/CloudSaver",
       "used_endpoint": "https://github.com/jiangrui1994/CloudSaver",
       "used_fallback": false,
@@ -1909,14 +1864,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:14.616275+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:40.233612+00:00"
     },
     {
       "id": "zhuiju-quark-auto-save",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:40.863599+00:00",
-      "last_success_at": "2026-12-02T14:36:40.863599+00:00",
+      "checked_at": "2026-12-03T18:57:35.582662+00:00",
+      "last_success_at": "2026-12-03T18:57:35.582662+00:00",
       "configured_url": "https://github.com/Cp0204/quark-auto-save",
       "used_endpoint": "https://github.com/Cp0204/quark-auto-save",
       "used_fallback": false,
@@ -1927,14 +1882,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:15.132744+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:40.863599+00:00"
     },
     {
       "id": "zhuiju-animeko",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:41.374730+00:00",
-      "last_success_at": "2026-12-02T14:36:41.374730+00:00",
+      "checked_at": "2026-12-03T18:57:36.329322+00:00",
+      "last_success_at": "2026-12-03T18:57:36.329322+00:00",
       "configured_url": "https://github.com/open-ani/animeko",
       "used_endpoint": "https://github.com/open-ani/animeko",
       "used_fallback": false,
@@ -1945,14 +1900,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:15.560662+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:41.374730+00:00"
     },
     {
       "id": "zhuiju-predidit-kazumi",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:42.003238+00:00",
-      "last_success_at": "2026-12-02T14:36:42.003238+00:00",
+      "checked_at": "2026-12-03T18:57:37.281067+00:00",
+      "last_success_at": "2026-12-03T18:57:37.281067+00:00",
       "configured_url": "https://github.com/Predidit/Kazumi",
       "used_endpoint": "https://github.com/Predidit/Kazumi",
       "used_fallback": false,
@@ -1963,14 +1918,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:16.103539+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:42.003238+00:00"
     },
     {
       "id": "zhuiju-selenetv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:42.534640+00:00",
-      "last_success_at": "2026-12-02T14:36:42.534640+00:00",
+      "checked_at": "2026-12-03T18:57:37.923142+00:00",
+      "last_success_at": "2026-12-03T18:57:37.923142+00:00",
       "configured_url": "https://github.com/MoonTechLab/Selene",
       "used_endpoint": "https://github.com/MoonTechLab/Selene",
       "used_fallback": false,
@@ -1981,14 +1936,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:16.478491+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:42.534640+00:00"
     },
     {
       "id": "zhuiju-webhometv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:43.035663+00:00",
-      "last_success_at": "2026-12-02T14:36:43.035663+00:00",
+      "checked_at": "2026-12-03T18:57:38.502715+00:00",
+      "last_success_at": "2026-12-03T18:57:38.502715+00:00",
       "configured_url": "https://github.com/fish2018/webhtv",
       "used_endpoint": "https://github.com/fish2018/webhtv",
       "used_fallback": false,
@@ -1999,14 +1954,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:16.860059+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:43.035663+00:00"
     },
     {
       "id": "zhuiju-webhometv2",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:43.782163+00:00",
-      "last_success_at": "2026-12-02T14:36:43.782163+00:00",
+      "checked_at": "2026-12-03T18:57:39.518706+00:00",
+      "last_success_at": "2026-12-03T18:57:39.518706+00:00",
       "configured_url": "https://github.com/Silent1566/webhtv",
       "used_endpoint": "https://github.com/Silent1566/webhtv",
       "used_fallback": false,
@@ -2017,14 +1972,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:17.428829+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:43.782163+00:00"
     },
     {
       "id": "zhuiju-iptv-api",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:44.429096+00:00",
-      "last_success_at": "2026-12-02T14:36:44.429096+00:00",
+      "checked_at": "2026-12-03T18:57:40.363754+00:00",
+      "last_success_at": "2026-12-03T18:57:40.363754+00:00",
       "configured_url": "https://github.com/Guovin/iptv-api",
       "used_endpoint": "https://github.com/Guovin/iptv-api",
       "used_fallback": false,
@@ -2035,14 +1990,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:18.058711+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:44.429096+00:00"
     },
     {
       "id": "zhuiju-iptv-org-iptv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:45.028576+00:00",
-      "last_success_at": "2026-12-02T14:36:45.028576+00:00",
+      "checked_at": "2026-12-03T18:57:41.097321+00:00",
+      "last_success_at": "2026-12-03T18:57:41.097321+00:00",
       "configured_url": "https://github.com/iptv-org/iptv",
       "used_endpoint": "https://github.com/iptv-org/iptv",
       "used_fallback": false,
@@ -2053,14 +2008,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:18.551135+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:45.028576+00:00"
     },
     {
       "id": "zhuiju-github-com-12",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:45.558646+00:00",
-      "last_success_at": "2026-12-02T14:36:45.558646+00:00",
+      "checked_at": "2026-12-03T18:57:41.706600+00:00",
+      "last_success_at": "2026-12-03T18:57:41.706600+00:00",
       "configured_url": "https://github.com/sky22333/sky-tv",
       "used_endpoint": "https://github.com/sky22333/sky-tv",
       "used_fallback": false,
@@ -2071,14 +2026,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:18.976358+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:45.558646+00:00"
     },
     {
       "id": "zhuiju-fongmi-tv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:46.024449+00:00",
-      "last_success_at": "2026-12-02T14:36:46.024449+00:00",
+      "checked_at": "2026-12-03T18:57:42.385636+00:00",
+      "last_success_at": "2026-12-03T18:57:42.385636+00:00",
       "configured_url": "https://github.com/FongMi/TV",
       "used_endpoint": "https://github.com/FongMi/TV",
       "used_fallback": false,
@@ -2089,14 +2044,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:19.395904+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:46.024449+00:00"
     },
     {
       "id": "zhuiju-czy0729-bangumi",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:46.637009+00:00",
-      "last_success_at": "2026-12-02T14:36:46.637009+00:00",
+      "checked_at": "2026-12-03T18:57:43.051598+00:00",
+      "last_success_at": "2026-12-03T18:57:43.051598+00:00",
       "configured_url": "https://github.com/czy0729/Bangumi",
       "used_endpoint": "https://github.com/czy0729/Bangumi",
       "used_fallback": false,
@@ -2107,14 +2062,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:19.805950+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:46.637009+00:00"
     },
     {
       "id": "zhuiju-github-com-49",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:47.444521+00:00",
-      "last_success_at": "2026-12-02T14:36:47.444521+00:00",
+      "checked_at": "2026-12-03T18:57:43.915688+00:00",
+      "last_success_at": "2026-12-03T18:57:43.915688+00:00",
       "configured_url": "https://github.com/buhanzhe/NativeWasmTv",
       "used_endpoint": "https://github.com/buhanzhe/NativeWasmTv",
       "used_fallback": false,
@@ -2125,14 +2080,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:20.260743+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:47.444521+00:00"
     },
     {
       "id": "zhuiju-xiugou-tv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:48.038628+00:00",
-      "last_success_at": "2026-12-02T14:36:48.038628+00:00",
+      "checked_at": "2026-12-03T18:57:44.744097+00:00",
+      "last_success_at": "2026-12-03T18:57:44.744097+00:00",
       "configured_url": "https://github.com/qfw66/xiugou-tv",
       "used_endpoint": "https://github.com/qfw66/xiugou-tv",
       "used_fallback": false,
@@ -2143,14 +2098,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:20.834791+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:48.038628+00:00"
     },
     {
       "id": "reference-awesome-tvbox",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:48.685445+00:00",
-      "last_success_at": "2026-12-02T14:36:48.685445+00:00",
+      "checked_at": "2026-12-03T18:57:45.396039+00:00",
+      "last_success_at": "2026-12-03T18:57:45.396039+00:00",
       "configured_url": "https://github.com/jiji262/awesome-tvbox",
       "used_endpoint": "https://github.com/jiji262/awesome-tvbox",
       "used_fallback": false,
@@ -2161,14 +2116,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:21.212599+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:48.685445+00:00"
     },
     {
       "id": "reference-awesome-zhuiju-free",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:49.449587+00:00",
-      "last_success_at": "2026-12-02T14:36:49.449587+00:00",
+      "checked_at": "2026-12-03T18:57:46.132719+00:00",
+      "last_success_at": "2026-12-03T18:57:46.132719+00:00",
       "configured_url": "https://github.com/laoma528/awesome-zhuiju-free",
       "used_endpoint": "https://github.com/laoma528/awesome-zhuiju-free",
       "used_fallback": false,
@@ -2179,14 +2134,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:21.703876+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:49.449587+00:00"
     },
     {
       "id": "reference-youhun-tvapp",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:50.830917+00:00",
-      "last_success_at": "2026-12-02T14:36:50.830917+00:00",
+      "checked_at": "2026-12-03T18:57:46.813436+00:00",
+      "last_success_at": "2026-12-03T18:57:46.813436+00:00",
       "configured_url": "https://github.com/youhunwl/TVAPP",
       "used_endpoint": "https://github.com/youhunwl/TVAPP",
       "used_fallback": false,
@@ -2197,14 +2152,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:22.128475+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:50.830917+00:00"
     },
     {
       "id": "zhuiju-github-com-59",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:51.272556+00:00",
-      "last_success_at": "2026-12-02T14:36:51.272556+00:00",
+      "checked_at": "2026-12-03T18:57:47.477273+00:00",
+      "last_success_at": "2026-12-03T18:57:47.477273+00:00",
       "configured_url": "https://github.com/incldue/CineFlow",
       "used_endpoint": "https://github.com/incldue/CineFlow",
       "used_fallback": false,
@@ -2215,14 +2170,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:22.515147+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:51.272556+00:00"
     },
     {
       "id": "zhuiju-prodclub",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:51.828332+00:00",
-      "last_success_at": "2026-12-02T14:36:51.828332+00:00",
+      "checked_at": "2026-12-03T18:57:48.271584+00:00",
+      "last_success_at": "2026-12-03T18:57:48.271584+00:00",
       "configured_url": "https://github.com/laoma528/ProdClub",
       "used_endpoint": "https://github.com/laoma528/ProdClub",
       "used_fallback": false,
@@ -2233,14 +2188,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:23.077004+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:51.828332+00:00"
     },
     {
       "id": "zhuiju-kankanya",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:52.575195+00:00",
-      "last_success_at": "2026-12-02T14:36:52.575195+00:00",
+      "checked_at": "2026-12-03T18:57:49.020390+00:00",
+      "last_success_at": "2026-12-03T18:57:49.020390+00:00",
       "configured_url": "https://www.kankanya.me/",
       "used_endpoint": "https://www.kankanya.me/",
       "used_fallback": false,
@@ -2251,13 +2206,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:23.577073+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:52.575195+00:00"
     },
     {
       "id": "zhuiju-no-video",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:53.341176+00:00",
+      "checked_at": "2026-12-03T18:57:49.883690+00:00",
       "last_success_at": null,
       "configured_url": "https://novipnoad.org/",
       "used_endpoint": null,
@@ -2276,8 +2231,8 @@
       "id": "zhuiju-gaze-red",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:54.947711+00:00",
-      "last_success_at": "2026-12-02T14:36:54.947711+00:00",
+      "checked_at": "2026-12-03T18:57:51.070520+00:00",
+      "last_success_at": "2026-12-03T18:57:51.070520+00:00",
       "configured_url": "https://gaze.red/",
       "used_endpoint": "https://gaze.red/",
       "used_fallback": false,
@@ -2288,14 +2243,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:25.392496+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:54.947711+00:00"
     },
     {
       "id": "zhuiju-sotvla",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:56.430297+00:00",
-      "last_success_at": "2026-12-02T14:36:56.430297+00:00",
+      "checked_at": "2026-12-03T18:57:52.687563+00:00",
+      "last_success_at": "2026-12-03T18:57:52.687563+00:00",
       "configured_url": "https://www.sotvla.cc/",
       "used_endpoint": "https://www.sotvla.cc/",
       "used_fallback": false,
@@ -2306,13 +2261,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:28.773753+00:00"
+      "previous_last_success_at": "2026-12-02T14:36:56.430297+00:00"
     },
     {
       "id": "zhuiju-xlys",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:36:56.804388+00:00",
+      "checked_at": "2026-12-03T18:57:53.017048+00:00",
       "last_success_at": null,
       "configured_url": "https://xlys.me/",
       "used_endpoint": null,
@@ -2343,7 +2298,7 @@
       "id": "zhuiju-duonao-video",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:37:00.361347+00:00",
+      "checked_at": "2026-12-03T18:57:56.950270+00:00",
       "last_success_at": null,
       "configured_url": "https://www.duonaovod.com",
       "used_endpoint": null,
@@ -2362,8 +2317,8 @@
       "id": "zhuiju-tdgo",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:37:00.629550+00:00",
-      "last_success_at": "2026-12-02T14:37:00.629550+00:00",
+      "checked_at": "2026-12-03T18:57:57.505541+00:00",
+      "last_success_at": "2026-12-03T18:57:57.505541+00:00",
       "configured_url": "https://www.tdgo.shop",
       "used_endpoint": "https://www.tdgo.shop",
       "used_fallback": false,
@@ -2374,14 +2329,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:33.708291+00:00"
+      "previous_last_success_at": "2026-12-02T14:37:00.629550+00:00"
     },
     {
       "id": "zhuiju-ddmf",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:37:00.742269+00:00",
-      "last_success_at": "2026-12-02T14:37:00.742269+00:00",
+      "checked_at": "2026-12-03T18:57:57.879627+00:00",
+      "last_success_at": "2026-12-03T18:57:57.879627+00:00",
       "configured_url": "https://ddmf.net",
       "used_endpoint": "https://ddmf.net",
       "used_fallback": false,
@@ -2392,13 +2347,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:33.919947+00:00"
+      "previous_last_success_at": "2026-12-02T14:37:00.742269+00:00"
     },
     {
       "id": "zhuiju-appmovie",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:37:01.915169+00:00",
+      "checked_at": "2026-12-03T18:57:59.386016+00:00",
       "last_success_at": null,
       "configured_url": "https://www.appmovie.art",
       "used_endpoint": null,
@@ -2408,28 +2363,16 @@
           "endpoint": "https://www.appmovie.art",
           "attempt": 1,
           "result": "failed",
-          "error": "ValueError: landing page did not return document markup (gateway or interstitial page)"
-        },
-        {
-          "endpoint": "https://www.appmovie.art",
-          "attempt": 2,
-          "result": "failed",
-          "error": "ValueError: landing page did not return document markup (gateway or interstitial page)"
-        },
-        {
-          "endpoint": "https://www.appmovie.art",
-          "attempt": 3,
-          "result": "failed",
-          "error": "ValueError: landing page did not return document markup (gateway or interstitial page)"
+          "error": "HTTPError: HTTP Error 403: Forbidden"
         }
       ],
-      "error": "https://www.appmovie.art: ValueError: landing page did not return document markup (gateway or interstitial page)"
+      "error": "https://www.appmovie.art: HTTPError: HTTP Error 403: Forbidden"
     },
     {
       "id": "zhuiju-ai-movie",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:37:06.964797+00:00",
+      "checked_at": "2026-12-03T18:58:00.062146+00:00",
       "last_success_at": null,
       "configured_url": "https://kuhh4jo.com",
       "used_endpoint": null,
@@ -2448,7 +2391,7 @@
       "id": "zhuiju-jpyy",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:37:14.257172+00:00",
+      "checked_at": "2026-12-03T18:58:04.824057+00:00",
       "last_success_at": null,
       "configured_url": "https://www.vv3nwjk.com",
       "used_endpoint": null,
@@ -2467,7 +2410,7 @@
       "id": "zhuiju-tv-937",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:37:16.537486+00:00",
+      "checked_at": "2026-12-03T18:58:06.601608+00:00",
       "last_success_at": null,
       "configured_url": "https://www.937tv.vip",
       "used_endpoint": null,
@@ -2498,7 +2441,7 @@
       "id": "zhuiju-iyf",
       "status": "failed",
       "stale": true,
-      "checked_at": "2026-12-02T14:37:19.866105+00:00",
+      "checked_at": "2026-12-03T18:58:09.841564+00:00",
       "last_success_at": "2026-12-01T07:11:51.148633+00:00",
       "configured_url": "https://iyf.tv",
       "used_endpoint": null,
@@ -2517,7 +2460,7 @@
       "id": "zhuiju-czzymovie",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:37:19.969589+00:00",
+      "checked_at": "2026-12-03T18:58:09.981890+00:00",
       "last_success_at": null,
       "configured_url": "https://www.czzymovie.com",
       "used_endpoint": null,
@@ -2536,7 +2479,7 @@
       "id": "zhuiju-libvio",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:37:21.545520+00:00",
+      "checked_at": "2026-12-03T18:58:10.810024+00:00",
       "last_success_at": null,
       "configured_url": "https://libviobd.com",
       "used_endpoint": null,
@@ -2555,8 +2498,8 @@
       "id": "zhuiju-auete-video",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:37:22.382423+00:00",
-      "last_success_at": "2026-12-02T14:37:22.382423+00:00",
+      "checked_at": "2026-12-03T18:58:11.751956+00:00",
+      "last_success_at": "2026-12-03T18:58:11.751956+00:00",
       "configured_url": "https://www.aeete.com",
       "used_endpoint": "https://www.aeete.com",
       "used_fallback": false,
@@ -2567,14 +2510,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:58.586217+00:00"
+      "previous_last_success_at": "2026-12-02T14:37:22.382423+00:00"
     },
     {
       "id": "zhuiju-dyrs",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:37:23.037804+00:00",
-      "last_success_at": "2026-12-02T14:37:23.037804+00:00",
+      "checked_at": "2026-12-03T18:58:12.473238+00:00",
+      "last_success_at": "2026-12-03T18:58:12.473238+00:00",
       "configured_url": "https://dyrs.tv",
       "used_endpoint": "https://dyrs.tv",
       "used_fallback": false,
@@ -2585,14 +2528,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:58.929536+00:00"
+      "previous_last_success_at": "2026-12-02T14:37:23.037804+00:00"
     },
     {
       "id": "zhuiju-netflixgc",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:37:23.814552+00:00",
-      "last_success_at": "2026-12-02T14:37:23.814552+00:00",
+      "checked_at": "2026-12-03T18:58:13.019092+00:00",
+      "last_success_at": "2026-12-03T18:58:13.019092+00:00",
       "configured_url": "https://www.netflixgc.com",
       "used_endpoint": "https://www.netflixgc.com",
       "used_fallback": false,
@@ -2603,13 +2546,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:32:59.440978+00:00"
+      "previous_last_success_at": "2026-12-02T14:37:23.814552+00:00"
     },
     {
       "id": "zhuiju-nfyingshi",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:37:24.049929+00:00",
+      "checked_at": "2026-12-03T18:58:13.533188+00:00",
       "last_success_at": null,
       "configured_url": "https://www.nfyingshi.com",
       "used_endpoint": null,
@@ -2618,12 +2561,6 @@
         {
           "endpoint": "https://www.nfyingshi.com",
           "attempt": 1,
-          "result": "failed",
-          "error": "TimeoutError: The read operation timed out"
-        },
-        {
-          "endpoint": "https://www.nfyingshi.com",
-          "attempt": 2,
           "result": "failed",
           "error": "ValueError: response exceeded 524288 bytes"
         }
@@ -2634,7 +2571,7 @@
       "id": "zhuiju-nivod",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:37:46.261756+00:00",
+      "checked_at": "2026-12-03T18:58:14.743975+00:00",
       "last_success_at": null,
       "configured_url": "https://www.nivod.vip",
       "used_endpoint": null,
@@ -2653,8 +2590,8 @@
       "id": "zhuiju-ppnix",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:37:51.828068+00:00",
-      "last_success_at": "2026-12-02T14:37:51.828068+00:00",
+      "checked_at": "2026-12-03T18:58:18.514565+00:00",
+      "last_success_at": "2026-12-03T18:58:18.514565+00:00",
       "configured_url": "https://www.ppnix.com/cn/",
       "used_endpoint": "https://www.ppnix.com/cn/",
       "used_fallback": false,
@@ -2665,14 +2602,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:33:06.887677+00:00"
+      "previous_last_success_at": "2026-12-02T14:37:51.828068+00:00"
     },
     {
       "id": "zhuiju-dbku",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:37:52.227897+00:00",
-      "last_success_at": "2026-12-02T14:37:52.227897+00:00",
+      "checked_at": "2026-12-03T18:58:18.826662+00:00",
+      "last_success_at": "2026-12-03T18:58:18.826662+00:00",
       "configured_url": "https://www.dbku.tv",
       "used_endpoint": "https://www.dbku.tv",
       "used_fallback": false,
@@ -2683,13 +2620,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:33:07.101962+00:00"
+      "previous_last_success_at": "2026-12-02T14:37:52.227897+00:00"
     },
     {
       "id": "zhuiju-bubu-zhuiju",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:37:52.567636+00:00",
+      "checked_at": "2026-12-03T18:58:19.286920+00:00",
       "last_success_at": null,
       "configured_url": "https://bubuzhuiju.com",
       "used_endpoint": null,
@@ -2720,8 +2657,8 @@
       "id": "zhuiju-yingmao-cangku",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:38:32.296342+00:00",
-      "last_success_at": "2026-12-02T14:38:32.296342+00:00",
+      "checked_at": "2026-12-03T18:58:59.047564+00:00",
+      "last_success_at": "2026-12-03T18:58:59.047564+00:00",
       "configured_url": "https://www.ymck.pro",
       "used_endpoint": "https://www.ymck.pro",
       "used_fallback": false,
@@ -2732,14 +2669,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:33:47.004873+00:00"
+      "previous_last_success_at": "2026-12-02T14:38:32.296342+00:00"
     },
     {
       "id": "zhuiju-aikanbot",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:38:32.837129+00:00",
-      "last_success_at": "2026-12-02T14:38:32.837129+00:00",
+      "checked_at": "2026-12-03T18:59:00.336727+00:00",
+      "last_success_at": "2026-12-03T18:59:00.336727+00:00",
       "configured_url": "https://www1.aikanbot.com",
       "used_endpoint": "https://www1.aikanbot.com",
       "used_fallback": false,
@@ -2750,13 +2687,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:33:47.340424+00:00"
+      "previous_last_success_at": "2026-12-02T14:38:32.837129+00:00"
     },
     {
       "id": "zhuiju-duse91",
       "status": "failed",
       "stale": true,
-      "checked_at": "2026-12-02T14:38:33.200053+00:00",
+      "checked_at": "2026-12-03T18:59:00.704178+00:00",
       "last_success_at": "2026-11-28T22:56:06.548787+00:00",
       "configured_url": "https://www.duse0.com/",
       "used_endpoint": null,
@@ -2775,8 +2712,8 @@
       "id": "zhuiju-guangsu-yingshi",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:38:35.141642+00:00",
-      "last_success_at": "2026-12-02T14:38:35.141642+00:00",
+      "checked_at": "2026-12-03T18:59:02.191111+00:00",
+      "last_success_at": "2026-12-03T18:59:02.191111+00:00",
       "configured_url": "https://www.yingshiso.link/",
       "used_endpoint": "https://www.yingshiso.link/",
       "used_fallback": false,
@@ -2787,13 +2724,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:33:48.690532+00:00"
+      "previous_last_success_at": "2026-12-02T14:38:35.141642+00:00"
     },
     {
       "id": "zhuiju-haohaokan",
       "status": "failed",
       "stale": true,
-      "checked_at": "2026-12-02T14:38:36.399963+00:00",
+      "checked_at": "2026-12-03T18:59:03.455522+00:00",
       "last_success_at": "2026-11-28T22:56:09.383825+00:00",
       "configured_url": "https://www.hhkan2.com/",
       "used_endpoint": null,
@@ -2812,8 +2749,8 @@
       "id": "zhuiju-ifn",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:38:37.587010+00:00",
-      "last_success_at": "2026-12-02T14:38:37.587010+00:00",
+      "checked_at": "2026-12-03T18:59:06.121274+00:00",
+      "last_success_at": "2026-12-03T18:59:06.121274+00:00",
       "configured_url": "https://ifn.watch/register?code=8B1EF6",
       "used_endpoint": "https://ifn.watch/register?code=8B1EF6",
       "used_fallback": false,
@@ -2824,13 +2761,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:33:51.057475+00:00"
+      "previous_last_success_at": "2026-12-02T14:38:37.587010+00:00"
     },
     {
       "id": "zhuiju-4kvm-cc-18",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:38:38.171340+00:00",
+      "checked_at": "2026-12-03T18:59:06.991818+00:00",
       "last_success_at": null,
       "configured_url": "https://www.4kvm.cc/",
       "used_endpoint": null,
@@ -2849,8 +2786,8 @@
       "id": "zhuiju-fdzys",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:38:39.821267+00:00",
-      "last_success_at": "2026-12-02T14:38:39.821267+00:00",
+      "checked_at": "2026-12-03T18:59:08.562880+00:00",
+      "last_success_at": "2026-12-03T18:59:08.562880+00:00",
       "configured_url": "https://fdzys.com",
       "used_endpoint": "https://fdzys.com",
       "used_fallback": false,
@@ -2861,13 +2798,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:33:52.601313+00:00"
+      "previous_last_success_at": "2026-12-02T14:38:39.821267+00:00"
     },
     {
       "id": "zhuiju-sa-video",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:38:40.667673+00:00",
+      "checked_at": "2026-12-03T18:59:09.861738+00:00",
       "last_success_at": null,
       "configured_url": "https://www.lsjys11.com/",
       "used_endpoint": null,
@@ -2886,7 +2823,7 @@
       "id": "zhuiju-naifei-fyi-19",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:38:42.045974+00:00",
+      "checked_at": "2026-12-03T18:59:11.203655+00:00",
       "last_success_at": null,
       "configured_url": "https://naifei.fyi/",
       "used_endpoint": null,
@@ -2917,7 +2854,7 @@
       "id": "zhuiju-juok",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:38:45.766646+00:00",
+      "checked_at": "2026-12-03T18:59:14.704750+00:00",
       "last_success_at": null,
       "configured_url": "https://juok3.top/",
       "used_endpoint": null,
@@ -2948,7 +2885,7 @@
       "id": "zhuiju-dandanqi",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:39:26.276210+00:00",
+      "checked_at": "2026-12-03T18:59:54.361142+00:00",
       "last_success_at": null,
       "configured_url": "https://www.dandanqi.cc/",
       "used_endpoint": null,
@@ -2967,8 +2904,8 @@
       "id": "zhuiju-zndy",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:39:27.182073+00:00",
-      "last_success_at": "2026-12-02T14:39:27.182073+00:00",
+      "checked_at": "2026-12-03T18:59:55.200317+00:00",
+      "last_success_at": "2026-12-03T18:59:55.200317+00:00",
       "configured_url": "https://zndy.top/",
       "used_endpoint": "https://zndy.top/",
       "used_fallback": false,
@@ -2979,14 +2916,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:34:38.412262+00:00"
+      "previous_last_success_at": "2026-12-02T14:39:27.182073+00:00"
     },
     {
       "id": "zhuiju-yingshidaquan",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:39:28.194471+00:00",
-      "last_success_at": "2026-12-02T14:39:28.194471+00:00",
+      "checked_at": "2026-12-03T18:59:56.166393+00:00",
+      "last_success_at": "2026-12-03T18:59:56.166393+00:00",
       "configured_url": "https://yingshidaquan.top/",
       "used_endpoint": "https://yingshidaquan.top/",
       "used_fallback": false,
@@ -2997,13 +2934,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:34:39.440490+00:00"
+      "previous_last_success_at": "2026-12-02T14:39:28.194471+00:00"
     },
     {
       "id": "zhuiju-juzong",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:39:29.154961+00:00",
+      "checked_at": "2026-12-03T18:59:57.131564+00:00",
       "last_success_at": null,
       "configured_url": "https://www.juzong01.me/",
       "used_endpoint": null,
@@ -3022,8 +2959,8 @@
       "id": "zhuiju-jianyunys",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:39:30.156358+00:00",
-      "last_success_at": "2026-12-02T14:39:30.156358+00:00",
+      "checked_at": "2026-12-03T18:59:57.646710+00:00",
+      "last_success_at": "2026-12-03T18:59:57.646710+00:00",
       "configured_url": "https://jianyunys.com/",
       "used_endpoint": "https://jianyunys.com/",
       "used_fallback": false,
@@ -3034,14 +2971,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:34:40.568087+00:00"
+      "previous_last_success_at": "2026-12-02T14:39:30.156358+00:00"
     },
     {
       "id": "zhuiju-pianku",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:39:32.925853+00:00",
-      "last_success_at": "2026-12-02T14:39:32.925853+00:00",
+      "checked_at": "2026-12-03T19:00:00.176346+00:00",
+      "last_success_at": "2026-12-03T19:00:00.176346+00:00",
       "configured_url": "https://4k01.pianku.online/",
       "used_endpoint": "https://4k01.pianku.online/",
       "used_fallback": false,
@@ -3052,45 +2989,32 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:34:45.800924+00:00"
+      "previous_last_success_at": "2026-12-02T14:39:32.925853+00:00"
     },
     {
       "id": "zhuiju-66-dapianwang",
-      "status": "failed",
-      "stale": true,
-      "checked_at": "2026-12-02T14:39:33.693235+00:00",
-      "last_success_at": "2026-12-01T12:34:46.048995+00:00",
+      "status": "ok",
+      "stale": false,
+      "checked_at": "2026-12-03T19:00:01.078506+00:00",
+      "last_success_at": "2026-12-03T19:00:01.078506+00:00",
       "configured_url": "https://www.77dpw.vip/",
-      "used_endpoint": null,
+      "used_endpoint": "https://www.77dpw.vip/",
       "used_fallback": false,
       "attempts": [
         {
           "endpoint": "https://www.77dpw.vip/",
           "attempt": 1,
-          "result": "failed",
-          "error": "TimeoutError: The read operation timed out"
-        },
-        {
-          "endpoint": "https://www.77dpw.vip/",
-          "attempt": 2,
-          "result": "failed",
-          "error": "TimeoutError: The read operation timed out"
-        },
-        {
-          "endpoint": "https://www.77dpw.vip/",
-          "attempt": 3,
-          "result": "failed",
-          "error": "TimeoutError: The read operation timed out"
+          "result": "ok"
         }
       ],
-      "error": "https://www.77dpw.vip/: TimeoutError: The read operation timed out"
+      "previous_last_success_at": "2026-12-01T12:34:46.048995+00:00"
     },
     {
       "id": "zhuiju-didahd",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:40:13.993684+00:00",
-      "last_success_at": "2026-12-02T14:40:13.993684+00:00",
+      "checked_at": "2026-12-03T19:00:01.823926+00:00",
+      "last_success_at": "2026-12-03T19:00:01.823926+00:00",
       "configured_url": "https://www.didahd.xyz/",
       "used_endpoint": "https://www.didahd.xyz/",
       "used_fallback": false,
@@ -3101,13 +3025,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:34:52.317441+00:00"
+      "previous_last_success_at": "2026-12-02T14:40:13.993684+00:00"
     },
     {
       "id": "zhuiju-zhuiying",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:40:14.624189+00:00",
+      "checked_at": "2026-12-03T19:00:02.510580+00:00",
       "last_success_at": null,
       "configured_url": "https://zhuiying3.cc/",
       "used_endpoint": null,
@@ -3138,7 +3062,7 @@
       "id": "zhuiju-wbbb",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:40:19.957984+00:00",
+      "checked_at": "2026-12-03T19:00:07.913152+00:00",
       "last_success_at": null,
       "configured_url": "https://wbbb1.com/",
       "used_endpoint": null,
@@ -3157,7 +3081,7 @@
       "id": "zhuiju-kxyy",
       "status": "failed",
       "stale": true,
-      "checked_at": "2026-12-02T14:40:21.341154+00:00",
+      "checked_at": "2026-12-03T19:00:09.245084+00:00",
       "last_success_at": "2026-11-28T00:41:26.349306+00:00",
       "configured_url": "https://www.kxyy1.cc/",
       "used_endpoint": null,
@@ -3188,8 +3112,8 @@
       "id": "zhuiju-dhvideo",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:40:26.612509+00:00",
-      "last_success_at": "2026-12-02T14:40:26.612509+00:00",
+      "checked_at": "2026-12-03T19:00:14.497076+00:00",
+      "last_success_at": "2026-12-03T19:00:14.497076+00:00",
       "configured_url": "https://dhvideo.cc/",
       "used_endpoint": "https://dhvideo.cc/",
       "used_fallback": false,
@@ -3200,14 +3124,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:35:03.527995+00:00"
+      "previous_last_success_at": "2026-12-02T14:40:26.612509+00:00"
     },
     {
       "id": "zhuiju-zip0",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:40:27.273701+00:00",
-      "last_success_at": "2026-12-02T14:40:27.273701+00:00",
+      "checked_at": "2026-12-03T19:00:16.758809+00:00",
+      "last_success_at": "2026-12-03T19:00:16.758809+00:00",
       "configured_url": "https://zip0.com/?r=KBDIG8",
       "used_endpoint": "https://zip0.com/?r=KBDIG8",
       "used_fallback": false,
@@ -3218,14 +3142,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:35:03.926851+00:00"
+      "previous_last_success_at": "2026-12-02T14:40:27.273701+00:00"
     },
     {
       "id": "zhuiju-aipan-me-25",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:40:27.852328+00:00",
-      "last_success_at": "2026-12-02T14:40:27.852328+00:00",
+      "checked_at": "2026-12-03T19:00:17.220033+00:00",
+      "last_success_at": "2026-12-03T19:00:17.220033+00:00",
       "configured_url": "https://www.aipan.me/",
       "used_endpoint": "https://www.aipan.me/",
       "used_fallback": false,
@@ -3236,13 +3160,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:35:04.096698+00:00"
+      "previous_last_success_at": "2026-12-02T14:40:27.852328+00:00"
     },
     {
       "id": "zhuiju-103-39-111-180-29",
       "status": "failed",
       "stale": true,
-      "checked_at": "2026-12-02T14:40:28.387933+00:00",
+      "checked_at": "2026-12-03T19:00:17.838735+00:00",
       "last_success_at": "2026-11-28T22:57:06.536648+00:00",
       "configured_url": "https://www.kkys14.com/",
       "used_endpoint": null,
@@ -3261,7 +3185,7 @@
       "id": "zhuiju-skr-skr1-cc-9",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:40:29.874885+00:00",
+      "checked_at": "2026-12-03T19:00:19.621963+00:00",
       "last_success_at": null,
       "configured_url": "https://skr.skr1.cc:666/",
       "used_endpoint": null,
@@ -3280,8 +3204,8 @@
       "id": "zhuiju-tv-lxyy-club-36",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:40:33.202216+00:00",
-      "last_success_at": "2026-12-02T14:40:33.202216+00:00",
+      "checked_at": "2026-12-03T19:00:20.792120+00:00",
+      "last_success_at": "2026-12-03T19:00:20.792120+00:00",
       "configured_url": "https://tv.lxyy.club/",
       "used_endpoint": "https://tv.lxyy.club/",
       "used_fallback": false,
@@ -3292,14 +3216,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:35:07.381983+00:00"
+      "previous_last_success_at": "2026-12-02T14:40:33.202216+00:00"
     },
     {
       "id": "zhuiju-kanmovie-com-34",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:40:33.341582+00:00",
-      "last_success_at": "2026-12-02T14:40:33.341582+00:00",
+      "checked_at": "2026-12-03T19:00:21.946600+00:00",
+      "last_success_at": "2026-12-03T19:00:21.946600+00:00",
       "configured_url": "https://www.kanmovie.com/",
       "used_endpoint": "https://www.kanmovie.com/",
       "used_fallback": false,
@@ -3307,22 +3231,16 @@
         {
           "endpoint": "https://www.kanmovie.com/",
           "attempt": 1,
-          "result": "failed",
-          "error": "TimeoutError: The read operation timed out"
-        },
-        {
-          "endpoint": "https://www.kanmovie.com/",
-          "attempt": 2,
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:35:07.461592+00:00"
+      "previous_last_success_at": "2026-12-02T14:40:33.341582+00:00"
     },
     {
       "id": "zhuiju-ys-cxkjg-cn-39",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:40:51.996652+00:00",
+      "checked_at": "2026-12-03T19:00:24.763080+00:00",
       "last_success_at": null,
       "configured_url": "https://cxys1.top/",
       "used_endpoint": null,
@@ -3347,8 +3265,8 @@
       "id": "zhuiju-yingxivod-com-53",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:41:09.714449+00:00",
-      "last_success_at": "2026-12-02T14:41:09.714449+00:00",
+      "checked_at": "2026-12-03T19:00:37.385997+00:00",
+      "last_success_at": "2026-12-03T19:00:37.385997+00:00",
       "configured_url": "https://yingxivod.com/",
       "used_endpoint": "https://yingxivod.com/",
       "used_fallback": false,
@@ -3359,14 +3277,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:00.318073+00:00"
+      "previous_last_success_at": "2026-12-02T14:41:09.714449+00:00"
     },
     {
       "id": "zhuiju-101movies-pages-dev-62",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:41:12.368569+00:00",
-      "last_success_at": "2026-12-02T14:41:12.368569+00:00",
+      "checked_at": "2026-12-03T19:00:40.997086+00:00",
+      "last_success_at": "2026-12-03T19:00:40.997086+00:00",
       "configured_url": "https://101movies.pages.dev/",
       "used_endpoint": "https://101movies.pages.dev/",
       "used_fallback": false,
@@ -3377,14 +3295,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:20.577416+00:00"
+      "previous_last_success_at": "2026-12-02T14:41:12.368569+00:00"
     },
     {
       "id": "zhuiju-duoduo-yingshi",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:41:12.512582+00:00",
-      "last_success_at": "2026-12-02T14:41:12.512582+00:00",
+      "checked_at": "2026-12-03T19:00:41.150018+00:00",
+      "last_success_at": "2026-12-03T19:00:41.150018+00:00",
       "configured_url": "https://dduotv01.top/",
       "used_endpoint": "https://dduotv01.top/",
       "used_fallback": false,
@@ -3395,14 +3313,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:20.674221+00:00"
+      "previous_last_success_at": "2026-12-02T14:41:12.512582+00:00"
     },
     {
       "id": "zhuiju-haopianwang",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:41:12.927091+00:00",
-      "last_success_at": "2026-12-02T14:41:12.927091+00:00",
+      "checked_at": "2026-12-03T19:00:41.607758+00:00",
+      "last_success_at": "2026-12-03T19:00:41.607758+00:00",
       "configured_url": "https://haopianwang.com",
       "used_endpoint": "https://haopianwang.com",
       "used_fallback": false,
@@ -3413,14 +3331,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:21.205298+00:00"
+      "previous_last_success_at": "2026-12-02T14:41:12.927091+00:00"
     },
     {
       "id": "zhuiju-magnet-kuake-so-1",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:41:13.958004+00:00",
-      "last_success_at": "2026-12-02T14:41:13.958004+00:00",
+      "checked_at": "2026-12-03T19:00:43.476206+00:00",
+      "last_success_at": "2026-12-03T19:00:43.476206+00:00",
       "configured_url": "https://pansou.de",
       "used_endpoint": "https://pansou.de",
       "used_fallback": false,
@@ -3431,14 +3349,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:21.711289+00:00"
+      "previous_last_success_at": "2026-12-02T14:41:13.958004+00:00"
     },
     {
       "id": "zhuiju-magnet-kuakeso",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:41:14.827681+00:00",
-      "last_success_at": "2026-12-02T14:41:14.827681+00:00",
+      "checked_at": "2026-12-03T19:00:44.973192+00:00",
+      "last_success_at": "2026-12-03T19:00:44.973192+00:00",
       "configured_url": "https://kkso.net",
       "used_endpoint": "https://kkso.net",
       "used_fallback": false,
@@ -3449,14 +3367,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:22.520155+00:00"
+      "previous_last_success_at": "2026-12-02T14:41:14.827681+00:00"
     },
     {
       "id": "zhuiju-magnet-zhuiju-us",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:41:15.839370+00:00",
-      "last_success_at": "2026-12-02T14:41:15.839370+00:00",
+      "checked_at": "2026-12-03T19:00:45.952870+00:00",
+      "last_success_at": "2026-12-03T19:00:45.952870+00:00",
       "configured_url": "https://www.zhuiju.us/",
       "used_endpoint": "https://www.zhuiju.us/",
       "used_fallback": false,
@@ -3467,14 +3385,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:23.325553+00:00"
+      "previous_last_success_at": "2026-12-02T14:41:15.839370+00:00"
     },
     {
       "id": "zhuiju-magnet-gugeso",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:41:17.015252+00:00",
-      "last_success_at": "2026-12-02T14:41:17.015252+00:00",
+      "checked_at": "2026-12-03T19:00:47.148879+00:00",
+      "last_success_at": "2026-12-03T19:00:47.148879+00:00",
       "configured_url": "https://gugeso.com/",
       "used_endpoint": "https://gugeso.com/",
       "used_fallback": false,
@@ -3485,13 +3403,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:24.240001+00:00"
+      "previous_last_success_at": "2026-12-02T14:41:17.015252+00:00"
     },
     {
       "id": "zhuiju-magnet-juhebd",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:41:20.468010+00:00",
+      "checked_at": "2026-12-03T19:00:50.439439+00:00",
       "last_success_at": null,
       "configured_url": "https://www.juhebd.com/",
       "used_endpoint": null,
@@ -3510,8 +3428,8 @@
       "id": "zhuiju-magnet-ainunu",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:41:20.565429+00:00",
-      "last_success_at": "2026-12-02T14:41:20.565429+00:00",
+      "checked_at": "2026-12-03T19:00:50.633714+00:00",
+      "last_success_at": "2026-12-03T19:00:50.633714+00:00",
       "configured_url": "https://video.ainunu.com/",
       "used_endpoint": "https://video.ainunu.com/",
       "used_fallback": false,
@@ -3522,14 +3440,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:27.360352+00:00"
+      "previous_last_success_at": "2026-12-02T14:41:20.565429+00:00"
     },
     {
       "id": "zhuiju-magnet-bdflixs",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:41:21.589013+00:00",
-      "last_success_at": "2026-12-02T14:41:21.589013+00:00",
+      "checked_at": "2026-12-03T19:00:51.595341+00:00",
+      "last_success_at": "2026-12-03T19:00:51.595341+00:00",
       "configured_url": "https://www.bdflixs.com/",
       "used_endpoint": "https://www.bdflixs.com/",
       "used_fallback": false,
@@ -3540,14 +3458,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:28.037005+00:00"
+      "previous_last_success_at": "2026-12-02T14:41:21.589013+00:00"
     },
     {
       "id": "zhuiju-magnet-ldysg",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:41:23.467748+00:00",
-      "last_success_at": "2026-12-02T14:41:23.467748+00:00",
+      "checked_at": "2026-12-03T19:00:53.339409+00:00",
+      "last_success_at": "2026-12-03T19:00:53.339409+00:00",
       "configured_url": "https://www.ldysg.win/",
       "used_endpoint": "https://www.ldysg.win/",
       "used_fallback": false,
@@ -3558,14 +3476,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:29.247970+00:00"
+      "previous_last_success_at": "2026-12-02T14:41:23.467748+00:00"
     },
     {
       "id": "zhuiju-magnet-meijufen",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:41:24.442715+00:00",
-      "last_success_at": "2026-12-02T14:41:24.442715+00:00",
+      "checked_at": "2026-12-03T19:00:56.946969+00:00",
+      "last_success_at": "2026-12-03T19:00:56.946969+00:00",
       "configured_url": "https://www.mjf2020.com",
       "used_endpoint": "https://www.mjf2020.com",
       "used_fallback": false,
@@ -3576,14 +3494,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:30.364677+00:00"
+      "previous_last_success_at": "2026-12-02T14:41:24.442715+00:00"
     },
     {
       "id": "zhuiju-magnet-cilixiong",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:41:25.905858+00:00",
-      "last_success_at": "2026-12-02T14:41:25.905858+00:00",
+      "checked_at": "2026-12-03T19:00:58.254555+00:00",
+      "last_success_at": "2026-12-03T19:00:58.254555+00:00",
       "configured_url": "https://www.cilixiong.org",
       "used_endpoint": "https://www.cilixiong.org",
       "used_fallback": false,
@@ -3594,13 +3512,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:31.617440+00:00"
+      "previous_last_success_at": "2026-12-02T14:41:25.905858+00:00"
     },
     {
       "id": "zhuiju-magnet-ciligou",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:41:26.377390+00:00",
+      "checked_at": "2026-12-03T19:00:58.600581+00:00",
       "last_success_at": null,
       "configured_url": "https://ciligou.net",
       "used_endpoint": null,
@@ -3631,7 +3549,7 @@
       "id": "zhuiju-magnet-cilidi",
       "status": "failed",
       "stale": true,
-      "checked_at": "2026-12-02T14:41:30.567565+00:00",
+      "checked_at": "2026-12-03T19:01:02.835353+00:00",
       "last_success_at": "2026-11-23T11:35:06.424907+00:00",
       "configured_url": "https://www.cld123.com",
       "used_endpoint": null,
@@ -3650,8 +3568,8 @@
       "id": "zhuiju-magnet-bt-yingshi",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:41:30.662713+00:00",
-      "last_success_at": "2026-12-02T14:41:30.662713+00:00",
+      "checked_at": "2026-12-03T19:01:02.973767+00:00",
+      "last_success_at": "2026-12-03T19:01:02.973767+00:00",
       "configured_url": "https://www.btbtla.com",
       "used_endpoint": "https://www.btbtla.com",
       "used_fallback": false,
@@ -3662,45 +3580,32 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:35.791035+00:00"
+      "previous_last_success_at": "2026-12-02T14:41:30.662713+00:00"
     },
     {
       "id": "zhuiju-magnet-4k-yuanpan",
-      "status": "failed",
-      "stale": true,
-      "checked_at": "2026-12-02T14:41:31.340796+00:00",
-      "last_success_at": "2026-12-01T12:36:36.540028+00:00",
+      "status": "ok",
+      "stale": false,
+      "checked_at": "2026-12-03T19:01:03.741774+00:00",
+      "last_success_at": "2026-12-03T19:01:03.741774+00:00",
       "configured_url": "https://pomo.mom/",
-      "used_endpoint": null,
+      "used_endpoint": "https://pomo.mom/",
       "used_fallback": false,
       "attempts": [
         {
           "endpoint": "https://pomo.mom/",
           "attempt": 1,
-          "result": "failed",
-          "error": "RemoteDisconnected: Remote end closed connection without response"
-        },
-        {
-          "endpoint": "https://pomo.mom/",
-          "attempt": 2,
-          "result": "failed",
-          "error": "URLError: <urlopen error timed out>"
-        },
-        {
-          "endpoint": "https://pomo.mom/",
-          "attempt": 3,
-          "result": "failed",
-          "error": "URLError: <urlopen error timed out>"
+          "result": "ok"
         }
       ],
-      "error": "https://pomo.mom/: URLError: <urlopen error timed out>"
+      "previous_last_success_at": "2026-12-01T12:36:36.540028+00:00"
     },
     {
       "id": "zhuiju-magnet-dianyinggang",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:41:59.890837+00:00",
-      "last_success_at": "2026-12-02T14:41:59.890837+00:00",
+      "checked_at": "2026-12-03T19:01:05.976622+00:00",
+      "last_success_at": "2026-12-03T19:01:05.976622+00:00",
       "configured_url": "https://www.dyg22.com",
       "used_endpoint": "https://www.dyg22.com",
       "used_fallback": false,
@@ -3711,14 +3616,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:39.214956+00:00"
+      "previous_last_success_at": "2026-12-02T14:41:59.890837+00:00"
     },
     {
       "id": "zhuiju-magnet-btshijiewang",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:42:01.689371+00:00",
-      "last_success_at": "2026-12-02T14:42:01.689371+00:00",
+      "checked_at": "2026-12-03T19:01:07.889828+00:00",
+      "last_success_at": "2026-12-03T19:01:07.889828+00:00",
       "configured_url": "https://www.btsj6.com",
       "used_endpoint": "https://www.btsj6.com",
       "used_fallback": false,
@@ -3729,13 +3634,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:40.739871+00:00"
+      "previous_last_success_at": "2026-12-02T14:42:01.689371+00:00"
     },
     {
       "id": "zhuiju-magnet-gaoqing-mp4",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:42:03.466216+00:00",
+      "checked_at": "2026-12-03T19:01:09.590337+00:00",
       "last_success_at": null,
       "configured_url": "https://www.mp4ba.vip",
       "used_endpoint": null,
@@ -3754,7 +3659,7 @@
       "id": "zhuiju-magnet-gaoqingzu",
       "status": "failed",
       "stale": true,
-      "checked_at": "2026-12-02T14:42:05.059284+00:00",
+      "checked_at": "2026-12-03T19:01:11.603656+00:00",
       "last_success_at": "2026-12-01T08:45:04.329754+00:00",
       "configured_url": "https://hdzu.org",
       "used_endpoint": null,
@@ -3773,7 +3678,7 @@
       "id": "zhuiju-magnet-sidhub",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:42:06.076751+00:00",
+      "checked_at": "2026-12-03T19:01:13.260151+00:00",
       "last_success_at": null,
       "configured_url": "https://sidhub.cc/",
       "used_endpoint": null,
@@ -3792,8 +3697,8 @@
       "id": "zhuiju-magnet-acg-rip",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:42:06.174068+00:00",
-      "last_success_at": "2026-12-02T14:42:06.174068+00:00",
+      "checked_at": "2026-12-03T19:01:13.405104+00:00",
+      "last_success_at": "2026-12-03T19:01:13.405104+00:00",
       "configured_url": "https://acg.rip/",
       "used_endpoint": "https://acg.rip/",
       "used_fallback": false,
@@ -3804,13 +3709,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:45.158602+00:00"
+      "previous_last_success_at": "2026-12-02T14:42:06.174068+00:00"
     },
     {
       "id": "zhuiju-zimuku",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:42:07.469319+00:00",
+      "checked_at": "2026-12-03T19:01:14.386955+00:00",
       "last_success_at": null,
       "configured_url": "https://zimuku.org",
       "used_endpoint": null,
@@ -3829,8 +3734,8 @@
       "id": "zhuiju-assrt",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:42:08.451086+00:00",
-      "last_success_at": "2026-12-02T14:42:08.451086+00:00",
+      "checked_at": "2026-12-03T19:01:14.716697+00:00",
+      "last_success_at": "2026-12-03T19:01:14.716697+00:00",
       "configured_url": "https://assrt.net",
       "used_endpoint": "https://assrt.net",
       "used_fallback": false,
@@ -3841,14 +3746,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:46.683115+00:00"
+      "previous_last_success_at": "2026-12-02T14:42:08.451086+00:00"
     },
     {
       "id": "zhuiju-subhd",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:42:09.656264+00:00",
-      "last_success_at": "2026-12-02T14:42:09.656264+00:00",
+      "checked_at": "2026-12-03T19:01:16.061089+00:00",
+      "last_success_at": "2026-12-03T19:01:16.061089+00:00",
       "configured_url": "https://subhd.tv",
       "used_endpoint": "https://subhd.tv",
       "used_fallback": false,
@@ -3859,13 +3764,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:47.956789+00:00"
+      "previous_last_success_at": "2026-12-02T14:42:09.656264+00:00"
     },
     {
       "id": "zhuiju-juhebd",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:42:10.556274+00:00",
+      "checked_at": "2026-12-03T19:01:16.742102+00:00",
       "last_success_at": null,
       "configured_url": "https://www.juhebd.com/",
       "used_endpoint": null,
@@ -3884,8 +3789,8 @@
       "id": "zhuiju-ainunu",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:42:10.600124+00:00",
-      "last_success_at": "2026-12-02T14:42:10.600124+00:00",
+      "checked_at": "2026-12-03T19:01:17.119590+00:00",
+      "last_success_at": "2026-12-03T19:01:17.119590+00:00",
       "configured_url": "https://video.ainunu.com/",
       "used_endpoint": "https://video.ainunu.com/",
       "used_fallback": false,
@@ -3896,14 +3801,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:48.276309+00:00"
+      "previous_last_success_at": "2026-12-02T14:42:10.600124+00:00"
     },
     {
       "id": "zhuiju-bdflixs",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:42:11.512148+00:00",
-      "last_success_at": "2026-12-02T14:42:11.512148+00:00",
+      "checked_at": "2026-12-03T19:01:17.993943+00:00",
+      "last_success_at": "2026-12-03T19:01:17.993943+00:00",
       "configured_url": "https://www.bdflixs.com/",
       "used_endpoint": "https://www.bdflixs.com/",
       "used_fallback": false,
@@ -3914,14 +3819,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:48.945435+00:00"
+      "previous_last_success_at": "2026-12-02T14:42:11.512148+00:00"
     },
     {
       "id": "zhuiju-ldysg",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:42:13.217147+00:00",
-      "last_success_at": "2026-12-02T14:42:13.217147+00:00",
+      "checked_at": "2026-12-03T19:01:19.358625+00:00",
+      "last_success_at": "2026-12-03T19:01:19.358625+00:00",
       "configured_url": "https://www.ldysg.win/",
       "used_endpoint": "https://www.ldysg.win/",
       "used_fallback": false,
@@ -3932,14 +3837,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:50.197667+00:00"
+      "previous_last_success_at": "2026-12-02T14:42:13.217147+00:00"
     },
     {
       "id": "zhuiju-meijufen",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:42:13.731536+00:00",
-      "last_success_at": "2026-12-02T14:42:13.731536+00:00",
+      "checked_at": "2026-12-03T19:01:19.978511+00:00",
+      "last_success_at": "2026-12-03T19:01:19.978511+00:00",
       "configured_url": "https://www.mjf2020.com",
       "used_endpoint": "https://www.mjf2020.com",
       "used_fallback": false,
@@ -3950,14 +3855,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:50.868017+00:00"
+      "previous_last_success_at": "2026-12-02T14:42:13.731536+00:00"
     },
     {
       "id": "zhuiju-cilixiong",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:42:15.156313+00:00",
-      "last_success_at": "2026-12-02T14:42:15.156313+00:00",
+      "checked_at": "2026-12-03T19:01:21.141890+00:00",
+      "last_success_at": "2026-12-03T19:01:21.141890+00:00",
       "configured_url": "https://www.cilixiong.org",
       "used_endpoint": "https://www.cilixiong.org",
       "used_fallback": false,
@@ -3968,13 +3873,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:51.955301+00:00"
+      "previous_last_success_at": "2026-12-02T14:42:15.156313+00:00"
     },
     {
       "id": "zhuiju-ciligou",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:42:15.390715+00:00",
+      "checked_at": "2026-12-03T19:01:21.568849+00:00",
       "last_success_at": null,
       "configured_url": "https://ciligou.net",
       "used_endpoint": null,
@@ -4005,7 +3910,7 @@
       "id": "zhuiju-cilidi",
       "status": "failed",
       "stale": true,
-      "checked_at": "2026-12-02T14:42:19.393328+00:00",
+      "checked_at": "2026-12-03T19:01:25.416183+00:00",
       "last_success_at": "2026-11-23T11:35:50.703026+00:00",
       "configured_url": "https://www.cld123.com",
       "used_endpoint": null,
@@ -4024,8 +3929,8 @@
       "id": "zhuiju-bt-yingshi",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:42:19.472886+00:00",
-      "last_success_at": "2026-12-02T14:42:19.472886+00:00",
+      "checked_at": "2026-12-03T19:01:25.776100+00:00",
+      "last_success_at": "2026-12-03T19:01:25.776100+00:00",
       "configured_url": "https://www.btbtla.com",
       "used_endpoint": "https://www.btbtla.com",
       "used_fallback": false,
@@ -4033,48 +3938,41 @@
         {
           "endpoint": "https://www.btbtla.com",
           "attempt": 1,
+          "result": "failed",
+          "error": "TimeoutError: The read operation timed out"
+        },
+        {
+          "endpoint": "https://www.btbtla.com",
+          "attempt": 2,
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:55.748451+00:00"
+      "previous_last_success_at": "2026-12-02T14:42:19.472886+00:00"
     },
     {
       "id": "zhuiju-4k-yuanpan",
-      "status": "failed",
-      "stale": true,
-      "checked_at": "2026-12-02T14:42:26.838324+00:00",
-      "last_success_at": "2026-12-01T12:36:56.459694+00:00",
+      "status": "ok",
+      "stale": false,
+      "checked_at": "2026-12-03T19:01:41.993917+00:00",
+      "last_success_at": "2026-12-03T19:01:41.993917+00:00",
       "configured_url": "https://pomo.mom/",
-      "used_endpoint": null,
+      "used_endpoint": "https://pomo.mom/",
       "used_fallback": false,
       "attempts": [
         {
           "endpoint": "https://pomo.mom/",
           "attempt": 1,
-          "result": "failed",
-          "error": "URLError: <urlopen error timed out>"
-        },
-        {
-          "endpoint": "https://pomo.mom/",
-          "attempt": 2,
-          "result": "failed",
-          "error": "URLError: <urlopen error timed out>"
-        },
-        {
-          "endpoint": "https://pomo.mom/",
-          "attempt": 3,
-          "result": "failed",
-          "error": "URLError: <urlopen error timed out>"
+          "result": "ok"
         }
       ],
-      "error": "https://pomo.mom/: URLError: <urlopen error timed out>"
+      "previous_last_success_at": "2026-12-01T12:36:56.459694+00:00"
     },
     {
       "id": "zhuiju-dianyinggang",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:06.677604+00:00",
-      "last_success_at": "2026-12-02T14:43:06.677604+00:00",
+      "checked_at": "2026-12-03T19:01:43.572209+00:00",
+      "last_success_at": "2026-12-03T19:01:43.572209+00:00",
       "configured_url": "https://www.dyg22.com",
       "used_endpoint": "https://www.dyg22.com",
       "used_fallback": false,
@@ -4085,14 +3983,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:57.623380+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:06.677604+00:00"
     },
     {
       "id": "zhuiju-btshijiewang",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:08.470801+00:00",
-      "last_success_at": "2026-12-02T14:43:08.470801+00:00",
+      "checked_at": "2026-12-03T19:01:45.240833+00:00",
+      "last_success_at": "2026-12-03T19:01:45.240833+00:00",
       "configured_url": "https://www.btsj6.com",
       "used_endpoint": "https://www.btsj6.com",
       "used_fallback": false,
@@ -4103,13 +4001,13 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:36:59.139226+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:08.470801+00:00"
     },
     {
       "id": "zhuiju-gaoqing-mp4",
       "status": "failed",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:10.289255+00:00",
+      "checked_at": "2026-12-03T19:01:46.887754+00:00",
       "last_success_at": null,
       "configured_url": "https://www.mp4ba.vip",
       "used_endpoint": null,
@@ -4128,7 +4026,7 @@
       "id": "zhuiju-gaoqingzu",
       "status": "failed",
       "stale": true,
-      "checked_at": "2026-12-02T14:43:11.587178+00:00",
+      "checked_at": "2026-12-03T19:01:47.902096+00:00",
       "last_success_at": "2026-12-01T08:46:03.413516+00:00",
       "configured_url": "https://hdzu.org",
       "used_endpoint": null,
@@ -4147,8 +4045,8 @@
       "id": "zhuiju-github-com-66",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:12.930672+00:00",
-      "last_success_at": "2026-12-02T14:43:12.930672+00:00",
+      "checked_at": "2026-12-03T19:01:48.710698+00:00",
+      "last_success_at": "2026-12-03T19:01:48.710698+00:00",
       "configured_url": "https://github.com/yuxino/mimi",
       "used_endpoint": "https://github.com/yuxino/mimi",
       "used_fallback": false,
@@ -4159,14 +4057,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:02.170162+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:12.930672+00:00"
     },
     {
       "id": "zhuiju-tv-xn-yhqu5zs87a-top-3",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:13.462080+00:00",
-      "last_success_at": "2026-12-02T14:43:13.462080+00:00",
+      "checked_at": "2026-12-03T19:01:49.370861+00:00",
+      "last_success_at": "2026-12-03T19:01:49.370861+00:00",
       "configured_url": "https://tv.xn--yhqu5zs87a.top/",
       "used_endpoint": "https://tv.xn--yhqu5zs87a.top/",
       "used_fallback": false,
@@ -4174,23 +4072,17 @@
         {
           "endpoint": "https://tv.xn--yhqu5zs87a.top/",
           "attempt": 1,
-          "result": "failed",
-          "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
-        },
-        {
-          "endpoint": "https://tv.xn--yhqu5zs87a.top/",
-          "attempt": 2,
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:02.725730+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:13.462080+00:00"
     },
     {
       "id": "app-j4uq-tvboxosc",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:26.842362+00:00",
-      "last_success_at": "2026-12-02T14:43:26.842362+00:00",
+      "checked_at": "2026-12-03T19:01:50.366648+00:00",
+      "last_success_at": "2026-12-03T19:01:50.366648+00:00",
       "configured_url": "https://github.com/j4Uq/TVBoxOSC",
       "used_endpoint": "https://github.com/j4Uq/TVBoxOSC",
       "used_fallback": false,
@@ -4201,14 +4093,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:02.886823+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:26.842362+00:00"
     },
     {
       "id": "app-liu673cn-bug",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:27.338906+00:00",
-      "last_success_at": "2026-12-02T14:43:27.338906+00:00",
+      "checked_at": "2026-12-03T19:01:50.898594+00:00",
+      "last_success_at": "2026-12-03T19:01:50.898594+00:00",
       "configured_url": "https://github.com/liu673cn/bug",
       "used_endpoint": "https://github.com/liu673cn/bug",
       "used_fallback": false,
@@ -4219,14 +4111,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:03.221540+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:27.338906+00:00"
     },
     {
       "id": "app-takagen99-box",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:27.849151+00:00",
-      "last_success_at": "2026-12-02T14:43:27.849151+00:00",
+      "checked_at": "2026-12-03T19:01:51.479192+00:00",
+      "last_success_at": "2026-12-03T19:01:51.479192+00:00",
       "configured_url": "https://github.com/takagen99/Box",
       "used_endpoint": "https://github.com/takagen99/Box",
       "used_fallback": false,
@@ -4237,14 +4129,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:03.702538+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:27.849151+00:00"
     },
     {
       "id": "app-q215613905-tvboxos",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:28.494948+00:00",
-      "last_success_at": "2026-12-02T14:43:28.494948+00:00",
+      "checked_at": "2026-12-03T19:01:52.108756+00:00",
+      "last_success_at": "2026-12-03T19:01:52.108756+00:00",
       "configured_url": "https://github.com/q215613905/TVBoxOS",
       "used_endpoint": "https://github.com/q215613905/TVBoxOS",
       "used_fallback": false,
@@ -4255,14 +4147,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:04.201053+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:28.494948+00:00"
     },
     {
       "id": "app-webhtv-webhtv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:29.054265+00:00",
-      "last_success_at": "2026-12-02T14:43:29.054265+00:00",
+      "checked_at": "2026-12-03T19:01:52.750064+00:00",
+      "last_success_at": "2026-12-03T19:01:52.750064+00:00",
       "configured_url": "https://github.com/webhtv/webhtv",
       "used_endpoint": "https://github.com/webhtv/webhtv",
       "used_fallback": false,
@@ -4273,14 +4165,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:04.559627+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:29.054265+00:00"
     },
     {
       "id": "app-xiaoranliu3119-tvboxos-mobile",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:29.589759+00:00",
-      "last_success_at": "2026-12-02T14:43:29.589759+00:00",
+      "checked_at": "2026-12-03T19:01:53.361965+00:00",
+      "last_success_at": "2026-12-03T19:01:53.361965+00:00",
       "configured_url": "https://github.com/XiaoRanLiu3119/TVBoxOS-Mobile",
       "used_endpoint": "https://github.com/XiaoRanLiu3119/TVBoxOS-Mobile",
       "used_fallback": false,
@@ -4291,14 +4183,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:04.583793+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:29.589759+00:00"
     },
     {
       "id": "app-xiaochangxu-avbox",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:30.247810+00:00",
-      "last_success_at": "2026-12-02T14:43:30.247810+00:00",
+      "checked_at": "2026-12-03T19:01:54.053204+00:00",
+      "last_success_at": "2026-12-03T19:01:54.053204+00:00",
       "configured_url": "https://github.com/XiaochangXu/AVBox",
       "used_endpoint": "https://github.com/XiaochangXu/AVBox",
       "used_fallback": false,
@@ -4309,14 +4201,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:05.014659+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:30.247810+00:00"
     },
     {
       "id": "app-motao123-webtv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:30.795665+00:00",
-      "last_success_at": "2026-12-02T14:43:30.795665+00:00",
+      "checked_at": "2026-12-03T19:01:54.637294+00:00",
+      "last_success_at": "2026-12-03T19:01:54.637294+00:00",
       "configured_url": "https://github.com/motao123/webtv",
       "used_endpoint": "https://github.com/motao123/webtv",
       "used_fallback": false,
@@ -4327,14 +4219,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:05.643232+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:30.795665+00:00"
     },
     {
       "id": "app-zongchenghuan0318-tvbox-fashion-ui",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:31.748688+00:00",
-      "last_success_at": "2026-12-02T14:43:31.748688+00:00",
+      "checked_at": "2026-12-03T19:01:55.422328+00:00",
+      "last_success_at": "2026-12-03T19:01:55.422328+00:00",
       "configured_url": "https://github.com/zongchenghuan0318/TVBox-fashion-UI",
       "used_endpoint": "https://github.com/zongchenghuan0318/TVBox-fashion-UI",
       "used_fallback": false,
@@ -4345,14 +4237,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:06.103587+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:31.748688+00:00"
     },
     {
       "id": "app-xixu-me-fongmi-tv-actions-builder",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:32.387116+00:00",
-      "last_success_at": "2026-12-02T14:43:32.387116+00:00",
+      "checked_at": "2026-12-03T19:01:56.141518+00:00",
+      "last_success_at": "2026-12-03T19:01:56.141518+00:00",
       "configured_url": "https://github.com/xixu-me/fongmi-tv-actions-builder",
       "used_endpoint": "https://github.com/xixu-me/fongmi-tv-actions-builder",
       "used_fallback": false,
@@ -4363,14 +4255,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:06.648820+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:32.387116+00:00"
     },
     {
       "id": "app-cyj265-lanxing-vod",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:32.985126+00:00",
-      "last_success_at": "2026-12-02T14:43:32.985126+00:00",
+      "checked_at": "2026-12-03T19:01:56.960411+00:00",
+      "last_success_at": "2026-12-03T19:01:56.960411+00:00",
       "configured_url": "https://github.com/cyj265/lanxing-vod",
       "used_endpoint": "https://github.com/cyj265/lanxing-vod",
       "used_fallback": false,
@@ -4381,14 +4273,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:07.242846+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:32.985126+00:00"
     },
     {
       "id": "app-dhicoc-fusiontv-kitkat",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:34.112664+00:00",
-      "last_success_at": "2026-12-02T14:43:34.112664+00:00",
+      "checked_at": "2026-12-03T19:01:57.735741+00:00",
+      "last_success_at": "2026-12-03T19:01:57.735741+00:00",
       "configured_url": "https://github.com/dhicoc/FusionTV-KitKat",
       "used_endpoint": "https://github.com/dhicoc/FusionTV-KitKat",
       "used_fallback": false,
@@ -4399,14 +4291,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:07.761493+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:34.112664+00:00"
     },
     {
       "id": "app-gstory0404-cinetry",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:35.009175+00:00",
-      "last_success_at": "2026-12-02T14:43:35.009175+00:00",
+      "checked_at": "2026-12-03T19:01:58.618709+00:00",
+      "last_success_at": "2026-12-03T19:01:58.618709+00:00",
       "configured_url": "https://github.com/gstory0404/Cinetry",
       "used_endpoint": "https://github.com/gstory0404/Cinetry",
       "used_fallback": false,
@@ -4417,14 +4309,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:08.251891+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:35.009175+00:00"
     },
     {
       "id": "app-kknifer7-freebox",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:35.532057+00:00",
-      "last_success_at": "2026-12-02T14:43:35.532057+00:00",
+      "checked_at": "2026-12-03T19:01:59.148950+00:00",
+      "last_success_at": "2026-12-03T19:01:59.148950+00:00",
       "configured_url": "https://github.com/kknifer7/FreeBox",
       "used_endpoint": "https://github.com/kknifer7/FreeBox",
       "used_fallback": false,
@@ -4435,14 +4327,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:08.701434+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:35.532057+00:00"
     },
     {
       "id": "app-greatwallcorner-tv-multiplatform",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:36.031596+00:00",
-      "last_success_at": "2026-12-02T14:43:36.031596+00:00",
+      "checked_at": "2026-12-03T19:01:59.956234+00:00",
+      "last_success_at": "2026-12-03T19:01:59.956234+00:00",
       "configured_url": "https://github.com/Greatwallcorner/TV-Multiplatform",
       "used_endpoint": "https://github.com/Greatwallcorner/TV-Multiplatform",
       "used_fallback": false,
@@ -4453,14 +4345,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:09.156090+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:36.031596+00:00"
     },
     {
       "id": "app-hgtuj5688-tvbox-desktop",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:36.964107+00:00",
-      "last_success_at": "2026-12-02T14:43:36.964107+00:00",
+      "checked_at": "2026-12-03T19:02:00.648140+00:00",
+      "last_success_at": "2026-12-03T19:02:00.648140+00:00",
       "configured_url": "https://github.com/hgtuj5688/tvbox-desktop",
       "used_endpoint": "https://github.com/hgtuj5688/tvbox-desktop",
       "used_fallback": false,
@@ -4471,14 +4363,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:09.722757+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:36.964107+00:00"
     },
     {
       "id": "app-ainanya21-ainanplayer",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:37.497976+00:00",
-      "last_success_at": "2026-12-02T14:43:37.497976+00:00",
+      "checked_at": "2026-12-03T19:02:01.355217+00:00",
+      "last_success_at": "2026-12-03T19:02:01.355217+00:00",
       "configured_url": "https://github.com/Ainanya21/AinanPlayer",
       "used_endpoint": "https://github.com/Ainanya21/AinanPlayer",
       "used_fallback": false,
@@ -4489,14 +4381,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:10.138919+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:37.497976+00:00"
     },
     {
       "id": "app-jo32-tvbox-silicon",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:38.072057+00:00",
-      "last_success_at": "2026-12-02T14:43:38.072057+00:00",
+      "checked_at": "2026-12-03T19:02:02.089204+00:00",
+      "last_success_at": "2026-12-03T19:02:02.089204+00:00",
       "configured_url": "https://github.com/jo32/tvbox-silicon",
       "used_endpoint": "https://github.com/jo32/tvbox-silicon",
       "used_fallback": false,
@@ -4507,14 +4399,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:10.667721+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:38.072057+00:00"
     },
     {
       "id": "app-yagami-hue-win-box",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:38.668693+00:00",
-      "last_success_at": "2026-12-02T14:43:38.668693+00:00",
+      "checked_at": "2026-12-03T19:02:02.790162+00:00",
+      "last_success_at": "2026-12-03T19:02:02.790162+00:00",
       "configured_url": "https://github.com/yagami-hue/Win-box",
       "used_endpoint": "https://github.com/yagami-hue/Win-box",
       "used_fallback": false,
@@ -4525,14 +4417,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:11.075295+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:38.668693+00:00"
     },
     {
       "id": "app-yuluoos-tvbox-tvs",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:39.408066+00:00",
-      "last_success_at": "2026-12-02T14:43:39.408066+00:00",
+      "checked_at": "2026-12-03T19:02:03.802501+00:00",
+      "last_success_at": "2026-12-03T19:02:03.802501+00:00",
       "configured_url": "https://github.com/yuluoos/TVBox-tvs",
       "used_endpoint": "https://github.com/yuluoos/TVBox-tvs",
       "used_fallback": false,
@@ -4543,14 +4435,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:11.498823+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:39.408066+00:00"
     },
     {
       "id": "app-jstrom2022-tvbox-swift",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:40.032445+00:00",
-      "last_success_at": "2026-12-02T14:43:40.032445+00:00",
+      "checked_at": "2026-12-03T19:02:04.427885+00:00",
+      "last_success_at": "2026-12-03T19:02:04.427885+00:00",
       "configured_url": "https://github.com/Jstrom2022/tvbox-Swift",
       "used_endpoint": "https://github.com/Jstrom2022/tvbox-Swift",
       "used_fallback": false,
@@ -4561,14 +4453,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:11.881592+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:40.032445+00:00"
     },
     {
       "id": "app-teagod-s-unbox",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:40.674921+00:00",
-      "last_success_at": "2026-12-02T14:43:40.674921+00:00",
+      "checked_at": "2026-12-03T19:02:05.115962+00:00",
+      "last_success_at": "2026-12-03T19:02:05.115962+00:00",
       "configured_url": "https://github.com/teaGod-s/UnBox",
       "used_endpoint": "https://github.com/teaGod-s/UnBox",
       "used_fallback": false,
@@ -4579,14 +4471,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:12.439957+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:40.674921+00:00"
     },
     {
       "id": "app-yaolin-dev-okvideomac",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:41.278345+00:00",
-      "last_success_at": "2026-12-02T14:43:41.278345+00:00",
+      "checked_at": "2026-12-03T19:02:05.751649+00:00",
+      "last_success_at": "2026-12-03T19:02:05.751649+00:00",
       "configured_url": "https://github.com/yaolin-dev/OKVideoMac",
       "used_endpoint": "https://github.com/yaolin-dev/OKVideoMac",
       "used_fallback": false,
@@ -4597,14 +4489,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:12.840708+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:41.278345+00:00"
     },
     {
       "id": "app-cwe88108-free-new-desk-public",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:42.081555+00:00",
-      "last_success_at": "2026-12-02T14:43:42.081555+00:00",
+      "checked_at": "2026-12-03T19:02:06.586742+00:00",
+      "last_success_at": "2026-12-03T19:02:06.586742+00:00",
       "configured_url": "https://github.com/cwe88108/free-new-desk-public",
       "used_endpoint": "https://github.com/cwe88108/free-new-desk-public",
       "used_fallback": false,
@@ -4615,14 +4507,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:13.589458+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:42.081555+00:00"
     },
     {
       "id": "app-zhujinrun-fongmi-player",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:42.813758+00:00",
-      "last_success_at": "2026-12-02T14:43:42.813758+00:00",
+      "checked_at": "2026-12-03T19:02:07.485047+00:00",
+      "last_success_at": "2026-12-03T19:02:07.485047+00:00",
       "configured_url": "https://github.com/zhujinrun/FongMi-Player",
       "used_endpoint": "https://github.com/zhujinrun/FongMi-Player",
       "used_fallback": false,
@@ -4633,14 +4525,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:14.045254+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:42.813758+00:00"
     },
     {
       "id": "app-lanlanff-flytv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:43.921157+00:00",
-      "last_success_at": "2026-12-02T14:43:43.921157+00:00",
+      "checked_at": "2026-12-03T19:02:08.484647+00:00",
+      "last_success_at": "2026-12-03T19:02:08.484647+00:00",
       "configured_url": "https://github.com/LanLanff/FlyTV",
       "used_endpoint": "https://github.com/LanLanff/FlyTV",
       "used_fallback": false,
@@ -4651,14 +4543,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:14.489037+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:43.921157+00:00"
     },
     {
       "id": "app-jianbinzhang1987-okplayer",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:44.580179+00:00",
-      "last_success_at": "2026-12-02T14:43:44.580179+00:00",
+      "checked_at": "2026-12-03T19:02:09.162393+00:00",
+      "last_success_at": "2026-12-03T19:02:09.162393+00:00",
       "configured_url": "https://github.com/jianbinzhang1987/OKPlayer",
       "used_endpoint": "https://github.com/jianbinzhang1987/OKPlayer",
       "used_fallback": false,
@@ -4669,14 +4561,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:15.054806+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:44.580179+00:00"
     },
     {
       "id": "app-tengdechun-tvbox-desktop",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:45.392864+00:00",
-      "last_success_at": "2026-12-02T14:43:45.392864+00:00",
+      "checked_at": "2026-12-03T19:02:10.422091+00:00",
+      "last_success_at": "2026-12-03T19:02:10.422091+00:00",
       "configured_url": "https://github.com/tengdechun/tvbox-desktop",
       "used_endpoint": "https://github.com/tengdechun/tvbox-desktop",
       "used_fallback": false,
@@ -4687,14 +4579,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:15.403535+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:45.392864+00:00"
     },
     {
       "id": "app-shareu007-tvbox-swift-macos",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:45.877081+00:00",
-      "last_success_at": "2026-12-02T14:43:45.877081+00:00",
+      "checked_at": "2026-12-03T19:02:11.185790+00:00",
+      "last_success_at": "2026-12-03T19:02:11.185790+00:00",
       "configured_url": "https://github.com/shareu007/tvbox-Swift-macOS",
       "used_endpoint": "https://github.com/shareu007/tvbox-Swift-macOS",
       "used_fallback": false,
@@ -4705,14 +4597,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:15.796593+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:45.877081+00:00"
     },
     {
       "id": "app-wj5403293-kotv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:46.680563+00:00",
-      "last_success_at": "2026-12-02T14:43:46.680563+00:00",
+      "checked_at": "2026-12-03T19:02:12.048172+00:00",
+      "last_success_at": "2026-12-03T19:02:12.048172+00:00",
       "configured_url": "https://github.com/wj5403293/KOTV",
       "used_endpoint": "https://github.com/wj5403293/KOTV",
       "used_fallback": false,
@@ -4723,14 +4615,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:16.366172+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:46.680563+00:00"
     },
     {
       "id": "app-lizongying-my-tv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:47.387368+00:00",
-      "last_success_at": "2026-12-02T14:43:47.387368+00:00",
+      "checked_at": "2026-12-03T19:02:12.876535+00:00",
+      "last_success_at": "2026-12-03T19:02:12.876535+00:00",
       "configured_url": "https://github.com/lizongying/my-tv",
       "used_endpoint": "https://github.com/lizongying/my-tv",
       "used_fallback": false,
@@ -4741,14 +4633,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:16.913947+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:47.387368+00:00"
     },
     {
       "id": "app-4gray-iptvnator",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:47.921449+00:00",
-      "last_success_at": "2026-12-02T14:43:47.921449+00:00",
+      "checked_at": "2026-12-03T19:02:13.513643+00:00",
+      "last_success_at": "2026-12-03T19:02:13.513643+00:00",
       "configured_url": "https://github.com/4gray/iptvnator",
       "used_endpoint": "https://github.com/4gray/iptvnator",
       "used_fallback": false,
@@ -4759,14 +4651,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:17.353002+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:47.921449+00:00"
     },
     {
       "id": "app-hxh19950701-webviewtvlive",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:48.418619+00:00",
-      "last_success_at": "2026-12-02T14:43:48.418619+00:00",
+      "checked_at": "2026-12-03T19:02:14.140540+00:00",
+      "last_success_at": "2026-12-03T19:02:14.140540+00:00",
       "configured_url": "https://github.com/hxh19950701/WebViewTvLive",
       "used_endpoint": "https://github.com/hxh19950701/WebViewTvLive",
       "used_fallback": false,
@@ -4777,14 +4669,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:17.768039+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:48.418619+00:00"
     },
     {
       "id": "app-lizongying-my-tv-0",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:48.949936+00:00",
-      "last_success_at": "2026-12-02T14:43:48.949936+00:00",
+      "checked_at": "2026-12-03T19:02:14.786294+00:00",
+      "last_success_at": "2026-12-03T19:02:14.786294+00:00",
       "configured_url": "https://github.com/lizongying/my-tv-0",
       "used_endpoint": "https://github.com/lizongying/my-tv-0",
       "used_fallback": false,
@@ -4795,14 +4687,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:18.222878+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:48.949936+00:00"
     },
     {
       "id": "app-mytv-android-mytv-android",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:49.508755+00:00",
-      "last_success_at": "2026-12-02T14:43:49.508755+00:00",
+      "checked_at": "2026-12-03T19:02:15.478524+00:00",
+      "last_success_at": "2026-12-03T19:02:15.478524+00:00",
       "configured_url": "https://github.com/mytv-android/mytv-android",
       "used_endpoint": "https://github.com/mytv-android/mytv-android",
       "used_fallback": false,
@@ -4813,14 +4705,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:18.721528+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:49.508755+00:00"
     },
     {
       "id": "app-eanya-tonic-cctv-viewer",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:50.027693+00:00",
-      "last_success_at": "2026-12-02T14:43:50.027693+00:00",
+      "checked_at": "2026-12-03T19:02:16.295349+00:00",
+      "last_success_at": "2026-12-03T19:02:16.295349+00:00",
       "configured_url": "https://github.com/Eanya-Tonic/CCTV_Viewer",
       "used_endpoint": "https://github.com/Eanya-Tonic/CCTV_Viewer",
       "used_fallback": false,
@@ -4831,14 +4723,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:19.127966+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:50.027693+00:00"
     },
     {
       "id": "app-kimentanm-aptv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:50.917088+00:00",
-      "last_success_at": "2026-12-02T14:43:50.917088+00:00",
+      "checked_at": "2026-12-03T19:02:16.891332+00:00",
+      "last_success_at": "2026-12-03T19:02:16.891332+00:00",
       "configured_url": "https://github.com/Kimentanm/aptv",
       "used_endpoint": "https://github.com/Kimentanm/aptv",
       "used_fallback": false,
@@ -4849,14 +4741,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:19.747418+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:50.917088+00:00"
     },
     {
       "id": "app-yaoxieyoulei-mytv-android",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:51.427328+00:00",
-      "last_success_at": "2026-12-02T14:43:51.427328+00:00",
+      "checked_at": "2026-12-03T19:02:17.707741+00:00",
+      "last_success_at": "2026-12-03T19:02:17.707741+00:00",
       "configured_url": "https://github.com/yaoxieyoulei/mytv-android",
       "used_endpoint": "https://github.com/yaoxieyoulei/mytv-android",
       "used_fallback": false,
@@ -4867,14 +4759,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:20.141254+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:51.427328+00:00"
     },
     {
       "id": "app-htwmedia-htv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:51.924458+00:00",
-      "last_success_at": "2026-12-02T14:43:51.924458+00:00",
+      "checked_at": "2026-12-03T19:02:18.342590+00:00",
+      "last_success_at": "2026-12-03T19:02:18.342590+00:00",
       "configured_url": "https://github.com/HTWMedia/HTV",
       "used_endpoint": "https://github.com/HTWMedia/HTV",
       "used_fallback": false,
@@ -4885,14 +4777,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:20.580886+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:51.924458+00:00"
     },
     {
       "id": "app-ahxn00-owntv",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:52.530511+00:00",
-      "last_success_at": "2026-12-02T14:43:52.530511+00:00",
+      "checked_at": "2026-12-03T19:02:19.119796+00:00",
+      "last_success_at": "2026-12-03T19:02:19.119796+00:00",
       "configured_url": "https://github.com/ahXN00/OwnTV",
       "used_endpoint": "https://github.com/ahXN00/OwnTV",
       "used_fallback": false,
@@ -4903,14 +4795,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:21.208827+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:52.530511+00:00"
     },
     {
       "id": "zhuiju-animeko-app",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:53.218376+00:00",
-      "last_success_at": "2026-12-02T14:43:53.218376+00:00",
+      "checked_at": "2026-12-03T19:02:19.790714+00:00",
+      "last_success_at": "2026-12-03T19:02:19.790714+00:00",
       "configured_url": "https://animeko.org/downloads/",
       "used_endpoint": "https://animeko.org/downloads/",
       "used_fallback": false,
@@ -4921,14 +4813,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:21.655711+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:53.218376+00:00"
     },
     {
       "id": "zhuiju-kazumi",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:53.518447+00:00",
-      "last_success_at": "2026-12-02T14:43:53.518447+00:00",
+      "checked_at": "2026-12-03T19:02:20.237823+00:00",
+      "last_success_at": "2026-12-03T19:02:20.237823+00:00",
       "configured_url": "https://kazumi.app/download",
       "used_endpoint": "https://kazumi.app/download",
       "used_fallback": false,
@@ -4939,14 +4831,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:21.739296+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:53.518447+00:00"
     },
     {
       "id": "zhuiju-fongmi-fengmi",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:53.746523+00:00",
-      "last_success_at": "2026-12-02T14:43:53.746523+00:00",
+      "checked_at": "2026-12-03T19:02:20.500314+00:00",
+      "last_success_at": "2026-12-03T19:02:20.500314+00:00",
       "configured_url": "https://b.zhuiju.me/p/16",
       "used_endpoint": "https://b.zhuiju.me/p/16",
       "used_fallback": false,
@@ -4957,14 +4849,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:22.036112+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:53.746523+00:00"
     },
     {
       "id": "zhuiju-yingshicang-player",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:54.540986+00:00",
-      "last_success_at": "2026-12-02T14:43:54.540986+00:00",
+      "checked_at": "2026-12-03T19:02:21.289379+00:00",
+      "last_success_at": "2026-12-03T19:02:21.289379+00:00",
       "configured_url": "https://b.zhuiju.me/p/15",
       "used_endpoint": "https://b.zhuiju.me/p/15",
       "used_fallback": false,
@@ -4975,14 +4867,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:22.556949+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:54.540986+00:00"
     },
     {
       "id": "zhuiju-selenetv-app",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:54.831011+00:00",
-      "last_success_at": "2026-12-02T14:43:54.831011+00:00",
+      "checked_at": "2026-12-03T19:02:21.582154+00:00",
+      "last_success_at": "2026-12-03T19:02:21.582154+00:00",
       "configured_url": "https://b.zhuiju.me/p/4",
       "used_endpoint": "https://b.zhuiju.me/p/4",
       "used_fallback": false,
@@ -4993,14 +4885,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:22.740448+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:54.831011+00:00"
     },
     {
       "id": "zhuiju-android-yingshi-app",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:55.119846+00:00",
-      "last_success_at": "2026-12-02T14:43:55.119846+00:00",
+      "checked_at": "2026-12-03T19:02:21.886098+00:00",
+      "last_success_at": "2026-12-03T19:02:21.886098+00:00",
       "configured_url": "https://b.zhuiju.me/p/27",
       "used_endpoint": "https://b.zhuiju.me/p/27",
       "used_fallback": false,
@@ -5011,14 +4903,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:22.914233+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:55.119846+00:00"
     },
     {
       "id": "zhuiju-yangke-peekpro",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:55.407142+00:00",
-      "last_success_at": "2026-12-02T14:43:55.407142+00:00",
+      "checked_at": "2026-12-03T19:02:22.204544+00:00",
+      "last_success_at": "2026-12-03T19:02:22.204544+00:00",
       "configured_url": "https://b.zhuiju.me/p/19",
       "used_endpoint": "https://b.zhuiju.me/p/19",
       "used_fallback": false,
@@ -5029,14 +4921,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:23.089008+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:55.407142+00:00"
     },
     {
       "id": "zhuiju-webhometv-player",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:55.696067+00:00",
-      "last_success_at": "2026-12-02T14:43:55.696067+00:00",
+      "checked_at": "2026-12-03T19:02:22.505988+00:00",
+      "last_success_at": "2026-12-03T19:02:22.505988+00:00",
       "configured_url": "https://b.zhuiju.me/p/18",
       "used_endpoint": "https://b.zhuiju.me/p/18",
       "used_fallback": false,
@@ -5047,14 +4939,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:23.259579+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:55.696067+00:00"
     },
     {
       "id": "zhuiju-ok-yingshi-player",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:55.994996+00:00",
-      "last_success_at": "2026-12-02T14:43:55.994996+00:00",
+      "checked_at": "2026-12-03T19:02:22.792856+00:00",
+      "last_success_at": "2026-12-03T19:02:22.792856+00:00",
       "configured_url": "https://b.zhuiju.me/p/17",
       "used_endpoint": "https://b.zhuiju.me/p/17",
       "used_fallback": false,
@@ -5065,14 +4957,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:23.429411+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:55.994996+00:00"
     },
     {
       "id": "voyatv-iptv-player",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:56.287408+00:00",
-      "last_success_at": "2026-12-02T14:43:56.287408+00:00",
+      "checked_at": "2026-12-03T19:02:23.079048+00:00",
+      "last_success_at": "2026-12-03T19:02:23.079048+00:00",
       "configured_url": "https://xptv.nb9.xyz/",
       "used_endpoint": "https://xptv.nb9.xyz/",
       "used_fallback": false,
@@ -5083,14 +4975,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:23.604978+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:56.287408+00:00"
     },
     {
       "id": "app-kodi-media-center",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:56.436629+00:00",
-      "last_success_at": "2026-12-02T14:43:56.436629+00:00",
+      "checked_at": "2026-12-03T19:02:23.551190+00:00",
+      "last_success_at": "2026-12-03T19:02:23.551190+00:00",
       "configured_url": "https://github.com/xbmc/xbmc",
       "used_endpoint": "https://github.com/xbmc/xbmc",
       "used_fallback": false,
@@ -5101,14 +4993,14 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:23.697065+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:56.436629+00:00"
     },
     {
       "id": "zhuiju-yingshi-box-collection",
       "status": "ok",
       "stale": false,
-      "checked_at": "2026-12-02T14:43:56.934915+00:00",
-      "last_success_at": "2026-12-02T14:43:56.934915+00:00",
+      "checked_at": "2026-12-03T19:02:24.259396+00:00",
+      "last_success_at": "2026-12-03T19:02:24.259396+00:00",
       "configured_url": "https://b.zhuiju.me/p/34",
       "used_endpoint": "https://b.zhuiju.me/p/34",
       "used_fallback": false,
@@ -5119,7 +5011,7 @@
           "result": "ok"
         }
       ],
-      "previous_last_success_at": "2026-12-01T12:37:24.166509+00:00"
+      "previous_last_success_at": "2026-12-02T14:43:56.934915+00:00"
     }
   ]
 }
