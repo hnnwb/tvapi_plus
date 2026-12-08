@@ -1087,5 +1087,47 @@
       "status": "verified",
       "checked_at": "2026-11-27"
     }
+  },
+  {
+    "id": "app-margbug01-mydouyin",
+    "name": "MyDouyin 桌面端",
+    "url": "https://github.com/margbug01/MyDouyin",
+    "format": "project",
+    "source": "https://github.com/margbug01/MyDouyin",
+    "license": "Apache-2.0. This catalog only links to the repository; it does not mirror or host any build.",
+    "notes": "开源原生八合一桌面客户端（抖音、红果短剧、TikTok、哔哩哔哩、YouTube、人人视频、TVBox 影视、番茄小说），Go + MyGo 自绘界面，非 Electron、免安卓模拟器；其中 MyTV 模式可直接导入 TVBox 订阅、OpenList/WebDAV 网盘与直播源。 平台：macOS 13+·Windows 10/11 x64。README 标称 macOS 13 Ventura 及以上（Apple Silicon 与 Intel）与 Windows 10/11 64 位，Releases 里另有 linux/amd64 增量更新包。 GitHub 星标 2.9k（2869，2026-12-08 实读），不代表可用或好用。 安装包在 Releases；本仓库只做链接，未审阅也不托管安装包。",
+    "rating": {
+      "average": 4.0,
+      "scores": {
+        "more": 4.0,
+        "speed": 4.0,
+        "clean": 4.0,
+        "stable": 4.0,
+        "ease": 4.0
+      },
+      "status": "github-stars",
+      "checked_at": "2026-12-08"
+    }
+  },
+  {
+    "id": "app-pilipala9919-marcomovie",
+    "name": "MarcoMovie 影视仓",
+    "url": "https://github.com/Pilipala9919/MarcoMovie",
+    "format": "project",
+    "source": "https://github.com/Pilipala9919/MarcoMovie",
+    "license": "GPL-3.0-only. This catalog only links to the repository; it does not mirror or host any build.",
+    "notes": "多端开源播放器客户端，仿 TVBox 的订阅与线路模型：多仓、直播源、csp_ JAR/JS/Python/T4 均支持，不内置资源与订阅地址，配置由用户自行导入；各端在同一个仓库里是彼此独立的工程，版本号各走各的。 平台：Android TV·手机·平板、iOS·tvOS、macOS、Windows、鸿蒙。具体为 Android TV 版与手机版（另有覆盖 Android 4.0 老机型的 lite 版）、iOS/iPadOS 与 tvOS、macOS、Windows、HarmonyOS NEXT。 GitHub 星标 1.9k（1851，2026-12-08 实读），不代表可用或好用。 安装包在 Releases；本仓库只做链接，未审阅也不托管安装包。",
+    "rating": {
+      "average": 4.0,
+      "scores": {
+        "more": 4.0,
+        "speed": 4.0,
+        "clean": 4.0,
+        "stable": 4.0,
+        "ease": 4.0
+      },
+      "status": "github-stars",
+      "checked_at": "2026-12-08"
+    }
   }
 ]
