@@ -102,6 +102,8 @@ const TEXT = {
     searchSites: '磁力/BT/网盘/字幕', onlineSites: '在线站', apps: '应用', tools: '开源项目', via: '来源',
     searchLabel: '搜索资源', searchPlaceholder: '搜索名称、来源',
     result: (shown, total) => `显示 ${shown} / ${total} 条`,
+    loadMore: (rest) => `再显示 60 条（还有 ${rest} 条）`,
+    showAll: (total) => `全部展开（${total} 条）`,
     hintAll: '单仓、多仓、直播和 XMLTV 节目单可复制到兼容客户端；台标库是频道图片索引，不是节目单。磁力/BT/网盘/字幕与在线站在浏览器使用；应用和开源项目附简介。分类内按检测结果、星级和名称排序。',
     hintImportable: '这一类可以直接复制链接、在客户端里导入。检测只说明当时能取到，不代表能播放。',
     hintEpg: '节目单 XMLTV 可复制到支持 EPG 的客户端；台标库只是频道标识与图片链接索引，并非节目单。台标版权与客户端匹配需另行核实。',
@@ -150,6 +152,8 @@ const TEXT = {
     searchSites: 'Magnet / BT / Cloud / Subs', onlineSites: 'Streaming sites', apps: 'Apps', tools: 'Open source', via: 'via',
     searchLabel: 'Search resources', searchPlaceholder: 'Search name or source',
     result: (shown, total) => `Showing ${shown} of ${total}`,
+    loadMore: (rest) => `Show 60 more (${rest} left)`,
+    showAll: (total) => `Show all ${total}`,
     hintAll: 'Single/multi configs, live playlists and XMLTV guides can be copied into compatible clients; a logo library is an image index, not a programme guide. Magnet/BT/cloud/subtitle and streaming entries are browser sites; apps and open-source projects include short descriptions. Items sort by check, rating, then name.',
     hintImportable: 'Copy the link and import it in a client. A passing check only means it answered once, not that it plays.',
     hintEpg: 'XMLTV guides can be copied into compatible clients. A logo library is only an index of channel identifiers and image URLs, not a programme guide; image rights and client matching need separate review.',
@@ -189,6 +193,9 @@ let upstreamReport = null;
 let candidateCount = 0;
 let lang = localStorage.getItem('tvapi-language') || (navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en');
 let activeCategory = 'all';
+// 252 rows of stacked cards is a very long scroll on a phone, so render in pages.
+const PAGE_SIZE = 60;
+let visibleLimit = PAGE_SIZE;
 
 function t() { return TEXT[lang]; }
 
@@ -395,8 +402,10 @@ function renderRow(entry) {
         ${source}
       </div>
     </div>
-    <div class="row-rating">${rating}</div>
-    <div class="row-state">${probeChip(entry)}</div>
+    <div class="row-meta">
+      <div class="row-rating">${rating}</div>
+      <div class="row-state">${probeChip(entry)}</div>
+    </div>
     <div class="row-actions">${actionsFor(entry)}</div>
   </article>`;
 }
@@ -478,14 +487,25 @@ function render() {
   setNumber('rated-count', dedupe(entries.filter((entry) => ratingOf(entry) !== null)).length);
   setReach(passed.size, totalUnique);
   document.getElementById('checked-at').textContent = formatDate(probeReport?.generated_at, true) || '—';
-  document.getElementById('result-count').textContent = t().result(visible.length, totalUnique);
+  const shown = visible.slice(0, visibleLimit);
+  document.getElementById('result-count').textContent = visible.length > shown.length
+    ? t().result(shown.length, visible.length)
+    : t().result(visible.length, totalUnique);
   document.getElementById('tab-hint').textContent = activeCategory === 'all'
     ? t().hintAll
     : activeCategory === 'apps' ? t().hintApps
       : activeCategory === 'tools' ? t().hintTools
         : activeCategory === 'epg' ? t().hintEpg
           : IMPORTABLE.has(activeCategory) ? t().hintImportable : t().hintWeb;
-  document.getElementById('catalog-list').innerHTML = visible.map(renderRow).join('');
+  document.getElementById('catalog-list').innerHTML = shown.map(renderRow).join('');
+  const footer = document.getElementById('list-footer');
+  const more = document.getElementById('load-more');
+  const rest = visible.length - shown.length;
+  footer.hidden = rest <= 0;
+  if (rest > 0) {
+    more.textContent = rest <= PAGE_SIZE ? t().showAll(visible.length) : t().loadMore(rest);
+    more.dataset.rest = String(rest);
+  }
   document.getElementById('empty-state').hidden = entries.length !== 0;
   document.getElementById('empty-state').querySelector('p').textContent = t().emptyText;
   document.getElementById('no-results').textContent = t().noResults;
@@ -663,10 +683,20 @@ document.getElementById('tabs').addEventListener('click', (event) => {
   const tab = event.target.closest('.tab');
   if (!tab) return;
   activeCategory = tab.dataset.category;
+  visibleLimit = PAGE_SIZE;
   render();
 });
 
-document.getElementById('search').addEventListener('input', render);
+document.getElementById('search').addEventListener('input', () => {
+  visibleLimit = PAGE_SIZE;
+  render();
+});
+
+document.getElementById('load-more').addEventListener('click', () => {
+  const rest = Number(document.getElementById('load-more').dataset.rest || 0);
+  visibleLimit += Math.max(rest, PAGE_SIZE);
+  render();
+});
 document.getElementById('theme-toggle').addEventListener('click', () => {
   const next = currentTheme() === 'dark' ? 'light' : 'dark';
   localStorage.setItem(THEME_KEY, next);
