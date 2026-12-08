@@ -22,6 +22,8 @@
 </head>
 <body>
   <a class="skip" href="#list-panel">跳到资源列表</a>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
 
   <header class="nav">
     <div class="nav-inner">
@@ -52,6 +54,19 @@
       </div>
       <aside class="status-panel" aria-label="目录状态">
         <div class="status-head"><span data-i18n="statusTitle">运行状态</span><i></i></div>
+        <div class="status-meter">
+          <div class="status-ring">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle class="ring-track" cx="32" cy="32" r="27"/>
+              <circle class="ring-value" id="reach-ring" cx="32" cy="32" r="27"/>
+            </svg>
+            <b id="reach-pct">—</b>
+          </div>
+          <div class="status-meter-text">
+            <span data-i18n="statReachable">最近一次可达</span>
+            <em><span id="meter-passed">—</span> / <span id="meter-total">—</span></em>
+          </div>
+        </div>
         <div class="status-row"><span data-i18n="statusReach">可达 / 条目</span><b><span id="verified-count">—</span><em>/</em><span id="total-count">—</span></b></div>
         <div class="status-row"><span data-i18n="statusRated">星级覆盖</span><b id="rated-count">—</b></div>
         <div class="status-row"><span data-i18n="statusChecked">上次检测</span><b class="status-time" id="checked-at">—</b></div>

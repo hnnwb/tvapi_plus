@@ -432,14 +432,53 @@ function currentVisible() {
   })), reachableIds());
 }
 
+function reduceMotion() {
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+// 数字滚动：只在值真的变了时播放，避免每次输入筛选都重跑动画。
+function setNumber(id, value) {
+  const node = document.getElementById(id);
+  if (!node) return;
+  const next = String(value);
+  if (node.textContent === next) return;
+  const from = Number.parseInt(node.textContent, 10);
+  if (reduceMotion() || !Number.isFinite(from) || from === value) {
+    node.textContent = next;
+    return;
+  }
+  const started = performance.now();
+  const step = (now) => {
+    const k = Math.min(1, (now - started) / 520);
+    const eased = 1 - (1 - k) ** 3;
+    node.textContent = String(Math.round(from + (value - from) * eased));
+    if (k < 1) requestAnimationFrame(step);
+    else node.textContent = next;
+  };
+  requestAnimationFrame(step);
+}
+
+// 可达率环形表：周长 2π·27 ≈ 169.6。
+function setReach(passed, total) {
+  const pct = total > 0 ? Math.round((passed / total) * 100) : 0;
+  const ring = document.getElementById('reach-ring');
+  if (ring) ring.style.strokeDashoffset = String(169.6 * (1 - pct / 100));
+  const label = document.getElementById('reach-pct');
+  if (label) label.textContent = `${pct}%`;
+  setNumber('meter-passed', passed);
+  setNumber('meter-total', total);
+}
+
 function render() {
   const visible = currentVisible();
   const passed = reachableIds();
-  document.getElementById('total-count').textContent = String(new Set(entries.map((entry) => entry.url)).size);
-  document.getElementById('verified-count').textContent = String(passed.size);
-  document.getElementById('rated-count').textContent = String(dedupe(entries.filter((entry) => ratingOf(entry) !== null)).length);
+  const totalUnique = new Set(entries.map((entry) => entry.url)).size;
+  setNumber('total-count', totalUnique);
+  setNumber('verified-count', passed.size);
+  setNumber('rated-count', dedupe(entries.filter((entry) => ratingOf(entry) !== null)).length);
+  setReach(passed.size, totalUnique);
   document.getElementById('checked-at').textContent = formatDate(probeReport?.generated_at, true) || '—';
-  document.getElementById('result-count').textContent = t().result(visible.length, new Set(entries.map((entry) => entry.url)).size);
+  document.getElementById('result-count').textContent = t().result(visible.length, totalUnique);
   document.getElementById('tab-hint').textContent = activeCategory === 'all'
     ? t().hintAll
     : activeCategory === 'apps' ? t().hintApps
@@ -667,7 +706,101 @@ function initReveal() {
   blocks.forEach((block) => observer.observe(block));
 }
 
+// 背景星座粒子：纯装饰，标签页隐藏时停帧，减少动态效果时只画一帧。
+function initFx() {
+  const canvas = document.getElementById('fx');
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext('2d');
+  let width = 0;
+  let height = 0;
+  let points = [];
+  let frame = 0;
+
+  const resize = () => {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const count = Math.min(70, Math.round((width * height) / 22000));
+    points = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.22,
+      vy: (Math.random() - 0.5) * 0.22,
+      r: Math.random() * 1.2 + 0.4,
+    }));
+  };
+
+  const draw = () => {
+    ctx.clearRect(0, 0, width, height);
+    const light = document.documentElement.dataset.theme === 'light';
+    const rgb = light ? '12,60,140' : '140,180,255';
+    for (const p of points) {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0) p.x = width; else if (p.x > width) p.x = 0;
+      if (p.y < 0) p.y = height; else if (p.y > height) p.y = 0;
+      ctx.fillStyle = `rgba(${rgb},${light ? 0.26 : 0.4})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    const reach = 130 * 130;
+    for (let i = 0; i < points.length; i++) {
+      for (let j = i + 1; j < points.length; j++) {
+        const dx = points[i].x - points[j].x;
+        const dy = points[i].y - points[j].y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 > reach) continue;
+        ctx.strokeStyle = `rgba(${rgb},${(1 - d2 / reach) * (light ? 0.13 : 0.2)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(points[i].x, points[i].y);
+        ctx.lineTo(points[j].x, points[j].y);
+        ctx.stroke();
+      }
+    }
+  };
+
+  resize();
+  window.addEventListener('resize', resize);
+  if (reduceMotion()) {
+    draw();
+    return;
+  }
+  const tick = () => {
+    draw();
+    frame = requestAnimationFrame(tick);
+  };
+  frame = requestAnimationFrame(tick);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    } else if (!frame) {
+      frame = requestAnimationFrame(tick);
+    }
+  });
+}
+
+function initProgress() {
+  const bar = document.getElementById('progress-bar');
+  if (!bar) return;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const k = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+    bar.style.transform = `scaleX(${k})`;
+  };
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+}
+
 document.body.insertAdjacentHTML('afterbegin', STAR_DEFS);
 applyLanguage();
 initReveal();
+initFx();
+initProgress();
 loadData();
