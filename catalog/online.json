@@ -1198,5 +1198,47 @@
       "status": "pending",
       "checked_at": "2026-11-27"
     }
+  },
+  {
+    "id": "zhuiju-juchangtv-cc-76",
+    "name": "剧场tv",
+    "url": "https://www.juchangtv.cc/",
+    "format": "web",
+    "source": "https://github.com/laoma528/awesome-zhuiju-free",
+    "license": "The upstream directory is CC BY 4.0, which covers its directory text only. This entry links to a third-party site; its operator is solely responsible for content, availability, terms of service, and whether material offered there is licensed for distribution.",
+    "notes": "Upstream description: 热门短剧与剧集（@zuixindizhi001贡献）. Upstream self-assessment status: caution; the rating shown here is the upstream score, not a local measurement. Site entry only: it is not a TVBox configuration, playlist, or EPG feed, and it is not importable by a client. Content, rights, and reachability can change without notice. Bounded GET on 2026-11-23 failed with: not-probed. Upstream self-assessment (more 5 / speed 5 / clean 5 / stable 5 / ease 5); checked 2026-12-11.",
+    "rating": {
+      "average": 5.0,
+      "scores": {
+        "more": 5,
+        "speed": 5,
+        "clean": 5,
+        "stable": 5,
+        "ease": 5
+      },
+      "status": "caution",
+      "checked_at": "2026-12-11"
+    }
+  },
+  {
+    "id": "zhuiju-yxxq25-cc-74",
+    "name": "映像星球",
+    "url": "https://www.yxxq25.cc/",
+    "format": "web",
+    "source": "https://github.com/laoma528/awesome-zhuiju-free",
+    "license": "The upstream directory is CC BY 4.0, which covers its directory text only. This entry links to a third-party site; its operator is solely responsible for content, availability, terms of service, and whether material offered there is licensed for distribution.",
+    "notes": "Upstream description: 蓝光高分电影剧集（@zuixindizhi001贡献）. Upstream self-assessment status: caution; the rating shown here is the upstream score, not a local measurement. Site entry only: it is not a TVBox configuration, playlist, or EPG feed, and it is not importable by a client. Content, rights, and reachability can change without notice. Bounded GET on 2026-11-23 failed with: not-probed. Upstream self-assessment (more 4 / speed 4 / clean 4 / stable 4 / ease 4); checked 2026-12-11.",
+    "rating": {
+      "average": 4.0,
+      "scores": {
+        "more": 4,
+        "speed": 4,
+        "clean": 4,
+        "stable": 4,
+        "ease": 4
+      },
+      "status": "caution",
+      "checked_at": "2026-12-11"
+    }
   }
 ]

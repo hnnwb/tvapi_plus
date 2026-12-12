@@ -1,8 +1,65 @@
 {
-  "generated_at": "2026-12-11T08:35:35.342811+00:00",
+  "generated_at": "2026-12-12T08:51:31.190365+00:00",
   "errors": [],
   "changed": [],
-  "added": [],
+  "added": [
+    {
+      "id": "juchangtv-cc-76",
+      "name": "剧场tv",
+      "url": "https://www.juchangtv.cc/",
+      "source": "awesome-zhuiju-free",
+      "probe": {
+        "status": "failed",
+        "reason": "KeyError: 'format'"
+      }
+    },
+    {
+      "id": "github-com-72",
+      "name": "猫窝 Meow",
+      "url": "https://github.com/upchr/meow",
+      "source": "awesome-zhuiju-free",
+      "probe": {
+        "status": "failed",
+        "reason": "KeyError: 'format'"
+      }
+    },
+    {
+      "id": "uulook-top-70",
+      "name": "UU影视",
+      "url": "https://uulook.top/",
+      "source": "awesome-zhuiju-free",
+      "probe": {
+        "status": "failed",
+        "reason": "KeyError: 'format'"
+      }
+    },
+    {
+      "id": "yxxq25-cc-74",
+      "name": "映像星球",
+      "url": "https://www.yxxq25.cc/",
+      "source": "awesome-zhuiju-free",
+      "probe": {
+        "status": "failed",
+        "reason": "KeyError: 'format'"
+      }
+    }
+  ],
   "removed": [],
-  "imported": []
+  "imported": [
+    {
+      "source": "awesome-zhuiju-free",
+      "file": "online.json",
+      "rows": 2
+    },
+    {
+      "source": "awesome-zhuiju-free",
+      "file": "apps.json",
+      "rows": 1
+    },
+    {
+      "source": "awesome-zhuiju-free",
+      "file": "tools.json",
+      "rows": 1
+    }
+  ]
 }
