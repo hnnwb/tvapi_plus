@@ -1150,5 +1150,26 @@
       "status": "caution",
       "checked_at": "2026-12-06"
     }
+  },
+  {
+    "id": "zhuiju-dahuangya",
+    "name": "大黄鸭影院",
+    "url": "https://dahuangya.cc/",
+    "format": "web",
+    "source": "https://github.com/laoma528/awesome-zhuiju-free",
+    "license": "The upstream directory is CC BY 4.0, which covers its directory text only. This entry links to a third-party site; its operator is solely responsible for content, availability, terms of service, and whether material offered there is licensed for distribution.",
+    "notes": "Upstream description: 老白宣称永久免费. Upstream self-assessment status: caution; the rating shown here is the upstream score, not a local measurement. Landing page for an app/download bundle; the packages behind it are not reviewed, and this project does not redistribute or host them. Bounded GET on 2026-11-23 failed with: not-probed. Upstream self-assessment (more 3 / speed 3 / clean 3 / stable 3 / ease 3); checked 2026-12-13.",
+    "rating": {
+      "average": 3.0,
+      "scores": {
+        "more": 3,
+        "speed": 3,
+        "clean": 3,
+        "stable": 3,
+        "ease": 3
+      },
+      "status": "caution",
+      "checked_at": "2026-12-13"
+    }
   }
 ]
