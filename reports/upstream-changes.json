@@ -1,40 +1,8 @@
 {
-  "generated_at": "2026-12-14T07:05:54.696508+00:00",
+  "generated_at": "2026-12-15T13:21:49.468009+00:00",
   "errors": [],
   "changed": [],
-  "added": [
-    {
-      "id": "gy4k",
-      "name": "4k观影",
-      "url": "https://gy4k.top",
-      "source": "awesome-zhuiju-free",
-      "probe": {
-        "status": "failed",
-        "reason": "KeyError: 'format'"
-      }
-    },
-    {
-      "id": "dahuangya",
-      "name": "大黄鸭影院",
-      "url": "https://dahuangya.cc/",
-      "source": "awesome-zhuiju-free",
-      "probe": {
-        "status": "failed",
-        "reason": "KeyError: 'format'"
-      }
-    }
-  ],
+  "added": [],
   "removed": [],
-  "imported": [
-    {
-      "source": "awesome-zhuiju-free",
-      "file": "search.json",
-      "rows": 1
-    },
-    {
-      "source": "awesome-zhuiju-free",
-      "file": "apps.json",
-      "rows": 1
-    }
-  ]
+  "imported": []
 }
