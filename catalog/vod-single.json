@@ -434,15 +434,6 @@
     "notes": "Listed in the 点播 (VOD) tab of the tvbox-api-backup index; re-checked 2026-11-27 with one bounded GET: HTTP 200, 35203 bytes, parsed as a TVBox configuration with 25 sites. Children's-channel oriented site list. Reachability and shape only: the row is neither a quality nor a legality verdict, its spider is hosted elsewhere and was not run, and no client import or playback was tested."
   },
   {
-    "id": "sub-moyuer",
-    "name": "摸鱼儿",
-    "url": "http://xn--ihqu10cn4c.xn--v4q818bf34b.top",
-    "format": "tvbox-json",
-    "source": "http://xn--ihqu10cn4c.xn--v4q818bf34b.top",
-    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
-    "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：连接超时（7 秒）。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
-  },
-  {
     "id": "sub-wangxiaosan",
     "name": "王二小放牛娃",
     "url": "http://tvbox.xn--4kq62z5rby2qupq9ub.top",
@@ -461,15 +452,6 @@
     "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：HTTP 200，application/json。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
   },
   {
-    "id": "sub-daozhang",
-    "name": "道长",
-    "url": "https://cdn.gitmirror.com/bb/xduo/libs/master/index.json",
-    "format": "tvbox-json",
-    "source": "https://cdn.gitmirror.com",
-    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
-    "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：代理返回 502，未能取到内容。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
-  },
-  {
     "id": "sub-nanfeng",
     "name": "南风",
     "url": "https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json",
@@ -486,15 +468,6 @@
     "source": "https://tv.xn--yhqu5zs87a.top",
     "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
     "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：HTTP 200，返回 text/html（非 JSON 配置）。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
-  },
-  {
-    "id": "sub-hg",
-    "name": "HG",
-    "url": "https://api.hgyx.vip/hgyx.json",
-    "format": "tvbox-json",
-    "source": "https://api.hgyx.vip",
-    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
-    "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：连接超时（7 秒）。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
   },
   {
     "id": "sub-dxawi",

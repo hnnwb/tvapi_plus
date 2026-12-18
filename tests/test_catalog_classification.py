@@ -22,7 +22,6 @@ class CatalogClassificationTests(unittest.TestCase):
         submitted = {
             "sub-iyouhun-dc",
             "sub-iyouhun-yh",
-            "sub-xiaosa",
             "sub-xiaohezi-dc-alt",
         }
         indexed = {row["id"]: row for row in rows}

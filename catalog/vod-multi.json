@@ -108,15 +108,6 @@
     "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：HTTP 200，返回 text/html（非多仓 JSON）。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
   },
   {
-    "id": "sub-xiaosa",
-    "name": "潇洒",
-    "url": "https://9877.kstore.space/AnotherDS/api.json",
-    "format": "tvbox-multi",
-    "source": "https://9877.kstore.space",
-    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
-    "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：HTTP 404；用户标注为单仓，按提交时分入多仓。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
-  },
-  {
     "id": "sub-xiaohezi-dc-alt",
     "name": "小盒子多仓（备）",
     "url": "http://xhztv.top/DC.txt",
