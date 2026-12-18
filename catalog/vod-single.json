@@ -567,5 +567,41 @@
     "source": "https://pastebin.com",
     "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
     "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：HTTP 200，text/plain。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
+  },
+  {
+    "id": "moon-tvbox-merged",
+    "name": "Moon TVBox 合并配置",
+    "url": "https://raw.githubusercontent.com/heart1016/tvbox/refs/heads/main/moon_tvbox_sites_merged.json",
+    "format": "tvbox-json",
+    "source": "https://github.com/heart1016/tvbox",
+    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
+    "notes": "用户提供接口，2026-12-18 收录。单仓配置，248 个 sites。有界 GET：HTTP 200，text/plain JSON。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
+  },
+  {
+    "id": "qist-fty",
+    "name": "饭太硬（GitHub 镜像）",
+    "url": "https://raw.githubusercontent.com/qist/tvbox/master/fty.json",
+    "format": "tvbox-json",
+    "source": "https://github.com/qist/tvbox",
+    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
+    "notes": "用户提供接口，2026-12-18 收录。单仓配置，49 sites + 5 lives；与现有饭太硬官网地址为同一接口的不同来源。有界 GET：HTTP 200，text/plain JSON。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
+  },
+  {
+    "id": "davidaurora-welfare",
+    "name": "福利线路（DAVIDAURORA）",
+    "url": "https://raw.githubusercontent.com/ddavidaurora/TVbox-interface/99cc2162519721d023843f230deaa453cf8d0570/tvbox-%E7%A6%8F%E5%88%A9.json",
+    "format": "tvbox-json",
+    "source": "https://github.com/ddavidaurora/TVbox-interface",
+    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
+    "notes": "用户提供接口，2026-12-18 收录。单仓配置，含 sites 数组；文件带 UTF-8 BOM。有界 GET：HTTP 200，raw 原 URL 可达。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
+  },
+  {
+    "id": "cluntop-fun",
+    "name": "Fun 线路（cluntop）",
+    "url": "https://raw.githubusercontent.com/cluntop/tvbox/refs/heads/main/fun.json",
+    "format": "tvbox-json",
+    "source": "https://github.com/cluntop/tvbox",
+    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
+    "notes": "用户提供接口，2026-12-18 收录。单仓配置，87 sites + 40 lives，含 spider/hosts/rules。有界 GET：HTTP 200，raw 原 URL 可达。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
   }
 ]
