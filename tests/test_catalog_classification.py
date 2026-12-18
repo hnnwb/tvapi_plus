@@ -17,8 +17,22 @@ class CatalogClassificationTests(unittest.TestCase):
             "noimank-multi-subscription": "14 urls entries",
             "lightconer-multi-subscription": "9 urls entries",
         }
+        # User-submitted rows are included for completeness but have not been audited
+        # with the bounded parser run, so they carry no "urls entries" count.
+        submitted = {
+            "sub-iyouhun-dc",
+            "sub-iyouhun-yh",
+            "sub-xiaosa",
+            "sub-xiaohezi-dc-alt",
+        }
         indexed = {row["id"]: row for row in rows}
-        self.assertEqual(set(indexed), set(expected))
+        self.assertEqual(set(indexed), set(expected) | submitted)
+        for entry_id in submitted:
+            with self.subTest(entry=entry_id):
+                row = indexed[entry_id]
+                self.assertEqual(row["format"], "tvbox-multi")
+                self.assertTrue(row["license"])
+                self.assertTrue(row["source"])
         for entry_id, count_note in expected.items():
             with self.subTest(entry=entry_id):
                 row = indexed[entry_id]

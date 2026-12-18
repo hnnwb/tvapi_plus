@@ -432,5 +432,167 @@
     "source": "https://lubin776.github.io/tvbox-api-backup/",
     "license": "No licence found for this configuration. The backup index only relinks a third-party URL; the host, the spider/parser components the config references, and everything it points at stay under their own maintainers' terms.",
     "notes": "Listed in the 点播 (VOD) tab of the tvbox-api-backup index; re-checked 2026-11-27 with one bounded GET: HTTP 200, 35203 bytes, parsed as a TVBox configuration with 25 sites. Children's-channel oriented site list. Reachability and shape only: the row is neither a quality nor a legality verdict, its spider is hosted elsewhere and was not run, and no client import or playback was tested."
+  },
+  {
+    "id": "sub-moyuer",
+    "name": "摸鱼儿",
+    "url": "http://xn--ihqu10cn4c.xn--v4q818bf34b.top",
+    "format": "tvbox-json",
+    "source": "http://xn--ihqu10cn4c.xn--v4q818bf34b.top",
+    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
+    "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：连接超时（7 秒）。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
+  },
+  {
+    "id": "sub-wangxiaosan",
+    "name": "王二小放牛娃",
+    "url": "http://tvbox.xn--4kq62z5rby2qupq9ub.top",
+    "format": "tvbox-json",
+    "source": "http://tvbox.xn--4kq62z5rby2qupq9ub.top",
+    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
+    "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：HTTP 200，返回 text/html（非 JSON 配置）。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
+  },
+  {
+    "id": "sub-wangxiaosan-new",
+    "name": "王小二新接口",
+    "url": "https://9280.kstore.vip/newwex.json",
+    "format": "tvbox-json",
+    "source": "https://9280.kstore.vip",
+    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
+    "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：HTTP 200，application/json。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
+  },
+  {
+    "id": "sub-daozhang",
+    "name": "道长",
+    "url": "https://cdn.gitmirror.com/bb/xduo/libs/master/index.json",
+    "format": "tvbox-json",
+    "source": "https://cdn.gitmirror.com",
+    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
+    "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：代理返回 502，未能取到内容。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
+  },
+  {
+    "id": "sub-nanfeng",
+    "name": "南风",
+    "url": "https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json",
+    "format": "tvbox-json",
+    "source": "https://github.com/yoursmile66/TVBox",
+    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
+    "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：HTTP 200，text/plain。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
+  },
+  {
+    "id": "sub-cainisi",
+    "name": "菜妮丝",
+    "url": "https://tv.xn--yhqu5zs87a.top",
+    "format": "tvbox-json",
+    "source": "https://tv.xn--yhqu5zs87a.top",
+    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
+    "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：HTTP 200，返回 text/html（非 JSON 配置）。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
+  },
+  {
+    "id": "sub-hg",
+    "name": "HG",
+    "url": "https://api.hgyx.vip/hgyx.json",
+    "format": "tvbox-json",
+    "source": "https://api.hgyx.vip",
+    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
+    "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：连接超时（7 秒）。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
+  },
+  {
+    "id": "sub-dxawi",
+    "name": "dxawi",
+    "url": "https://dxawi.github.io/0/0.json",
+    "format": "tvbox-json",
+    "source": "https://github.com/dxawi",
+    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
+    "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：HTTP 200，application/json。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
+  },
+  {
+    "id": "sub-xiangyaqing",
+    "name": "香雅情",
+    "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json",
+    "format": "tvbox-json",
+    "source": "https://github.com/xyq254245/xyqonlinerule",
+    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
+    "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：HTTP 200，text/plain。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
+  },
+  {
+    "id": "sub-baohe-vip",
+    "name": "宝盒VIP",
+    "url": "https://raw.githubusercontent.com/guot55/YGBH/main/vip2.json",
+    "format": "tvbox-json",
+    "source": "https://github.com/guot55/YGBH",
+    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
+    "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：HTTP 200，text/plain。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
+  },
+  {
+    "id": "sub-zhenxin",
+    "name": "真心",
+    "url": "https://www.252035.xyz/z/FongMi.json",
+    "format": "tvbox-json",
+    "source": "https://www.252035.xyz",
+    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
+    "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：HTTP 200，application/json。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
+  },
+  {
+    "id": "sub-gaotianliuyun-raw",
+    "name": "高天流云（原始入口）",
+    "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json",
+    "format": "tvbox-json",
+    "source": "https://github.com/gaotianliuyun/gao",
+    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
+    "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：HTTP 200，text/plain；与现有 backup-gaotianliuyun 为同一配置的不同入口。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
+  },
+  {
+    "id": "sub-fenxiang",
+    "name": "分享",
+    "url": "https://raw.githubusercontent.com/maoystv/6/main/000.json",
+    "format": "tvbox-json",
+    "source": "https://github.com/maoystv/6",
+    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
+    "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：HTTP 200，text/plain。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
+  },
+  {
+    "id": "sub-duanju",
+    "name": "短剧",
+    "url": "http://box.ufuzi.com/tv/qq/%E7%9F%AD%E5%89%A7%E9%A2%91%E9%81%93/api.json",
+    "format": "tvbox-json",
+    "source": "http://box.ufuzi.com",
+    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
+    "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：HTTP 200，application/json。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
+  },
+  {
+    "id": "sub-dongli",
+    "name": "东篱",
+    "url": "https://raw.githubusercontent.com/chitue/dongliTV/main/api.json",
+    "format": "tvbox-json",
+    "source": "https://github.com/chitue/dongliTV",
+    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
+    "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：HTTP 200，text/plain。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
+  },
+  {
+    "id": "sub-aowu-line",
+    "name": "嗷呜线路",
+    "url": "https://9763.kstore.vip/aowu.json",
+    "format": "tvbox-json",
+    "source": "https://9763.kstore.vip",
+    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
+    "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：HTTP 200，application/json。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
+  },
+  {
+    "id": "sub-l-lao",
+    "name": "L佬",
+    "url": "https://android.lushunming.qzz.io/json/index.json",
+    "format": "tvbox-json",
+    "source": "https://android.lushunming.qzz.io",
+    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
+    "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：HTTP 200，application/json。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
+  },
+  {
+    "id": "sub-applecms",
+    "name": "苹果CMS资源站",
+    "url": "https://pastebin.com/raw/gtbKvnE1",
+    "format": "tvbox-json",
+    "source": "https://pastebin.com",
+    "license": "This entry links to a third-party configuration endpoint. Its maintainer alone controls its contents, availability, and any plugins or media it references; this catalog neither hosts nor audits them.",
+    "notes": "用户提供接口，2026-12-18 收录。有界 GET 结果：HTTP 200，text/plain。仅检查可达性与响应形态，未验证播放，也未测试其中的站点。本目录不托管、不背书该接口；内容、可用性与插件均由其维护者控制。"
   }
 ]
