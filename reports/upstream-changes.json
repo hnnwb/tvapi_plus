@@ -1,8 +1,25 @@
 {
-  "generated_at": "2026-12-18T08:30:20.126607+00:00",
+  "generated_at": "2026-12-18T21:14:22.911807+00:00",
   "errors": [],
   "changed": [],
-  "added": [],
+  "added": [
+    {
+      "id": "juxiaoman-com-77",
+      "name": "剧小满",
+      "url": "https://juxiaoman.com/",
+      "source": "awesome-zhuiju-free",
+      "probe": {
+        "status": "failed",
+        "reason": "KeyError: 'format'"
+      }
+    }
+  ],
   "removed": [],
-  "imported": []
+  "imported": [
+    {
+      "source": "awesome-zhuiju-free",
+      "file": "online.json",
+      "rows": 1
+    }
+  ]
 }
