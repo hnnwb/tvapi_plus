@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-18T21:14:22.911807+00:00",
+  "generated_at": "2026-12-19T20:21:15.138544+00:00",
   "errors": [],
   "changed": [],
   "added": [
     {
-      "id": "juxiaoman-com-77",
-      "name": "剧小满",
-      "url": "https://juxiaoman.com/",
+      "id": "btgoogle",
+      "name": "BtGoogle",
+      "url": "https://btgoogle.com/",
       "source": "awesome-zhuiju-free",
       "probe": {
         "status": "failed",
@@ -14,11 +14,18 @@
       }
     }
   ],
-  "removed": [],
+  "removed": [
+    {
+      "id": "bdflixs",
+      "name": "BD电影首发",
+      "url": "https://www.bdflixs.com/",
+      "source": "awesome-zhuiju-free"
+    }
+  ],
   "imported": [
     {
       "source": "awesome-zhuiju-free",
-      "file": "online.json",
+      "file": "search.json",
       "rows": 1
     }
   ]

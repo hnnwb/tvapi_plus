@@ -232,6 +232,10 @@
       "name": "小盒子",
       "url": "https://www.xhztv.pro/"
     },
+    "btgoogle": {
+      "name": "BtGoogle",
+      "url": "https://btgoogle.com/"
+    },
     "gy4k": {
       "name": "4k观影",
       "url": "https://gy4k.top"
@@ -243,10 +247,6 @@
     "ainunu": {
       "name": "爱努努",
       "url": "https://video.ainunu.com/"
-    },
-    "bdflixs": {
-      "name": "BD电影首发",
-      "url": "https://www.bdflixs.com/"
     },
     "ldysg": {
       "name": "找电影时光",
